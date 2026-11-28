@@ -943,6 +943,12 @@ Maui.ScrollColumn
                                        : root.controller.connectSavedNetwork(modelData.connectionUuid, modelData.devicePath)
                         }
 
+                        ToolSeparator
+                        {
+                            topPadding: 10
+                            bottomPadding: 10
+                        }
+
                         ToolButton
                         {
                             icon.name: "configure"
