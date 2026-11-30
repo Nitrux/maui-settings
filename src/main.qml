@@ -784,6 +784,20 @@ Maui.ApplicationWindow
     Maui.InfoDialog
     {
         id: _resetSettingsDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        Binding {
+            target: _resetSettingsDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _resetSettingsDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _resetSettingsDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
         title: i18n("Reset settings")
         message: i18n("Restore this module's default settings? The changes will be staged until you save them.")
         standardButtons: Dialog.Discard | Dialog.Cancel

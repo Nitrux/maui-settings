@@ -892,6 +892,20 @@ Maui.ScrollColumn
 
     Maui.InfoDialog {
         id: passwordDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        Binding {
+            target: passwordDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + passwordDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: passwordDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
         title: passwordUser.currentText
             ? i18n("Change Password for %1", passwordUser.currentText) : i18n("Change Password")
         modal: true
@@ -921,128 +935,151 @@ Maui.ScrollColumn
             root.manager.updateUser(passwordUser.currentText, accountPassword.text, "")
             feedback = root.manager.errorMessage
         }
-        ColumnLayout {
+        Maui.FlexSectionItem {
             Layout.fillWidth: true
-            spacing: Maui.Style.space.medium
-            Maui.FlexSectionItem {
-                Layout.fillWidth: true
-                wide: false
-                label1.text: i18n("Local account")
-                label2.text: i18n("Choose whose password to change.")
-                ComboBox {
-                    id: passwordUser
-                    popup.enter: Transition {
-                        PropertyAction { property: "scale"; value: 1 }
-                        NumberAnimation {
-                            property: "opacity"
-                            from: 0
-                            to: 1
-                            duration: Maui.Style.enableEffects ? Maui.Style.units.shortDuration : 0
-                        }
+            wide: false
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            label2.wrapMode: Text.WordWrap
+            label1.text: i18n("Local account")
+            label2.text: i18n("Choose whose password to change.")
+            ComboBox {
+                id: passwordUser
+                popup.enter: Transition {
+                    PropertyAction { property: "scale"; value: 1 }
+                    NumberAnimation {
+                        property: "opacity"
+                        from: 0
+                        to: 1
+                        duration: Maui.Style.enableEffects ? Maui.Style.units.shortDuration : 0
                     }
-                    Layout.fillWidth: true
-                    enabled: root.manager && !root.manager.busy
-                    model: {
-                        if (!root.manager) return []
-                        const current = root.manager.credentialUser()
-                        const accounts = Array.from(root.manager.users, user => user.username)
-                        return current ? [current, ...accounts.filter(name => name !== current)] : accounts
+                }
+                Layout.fillWidth: true
+                enabled: root.manager && !root.manager.busy
+                model: {
+                    if (!root.manager) return []
+                    const current = root.manager.credentialUser()
+                    const accounts = Array.from(root.manager.users, user => user.username)
+                    return current ? [current, ...accounts.filter(name => name !== current)] : accounts
+                }
+                onCurrentIndexChanged: if (confirmPassword) passwordDialog.clearForm()
+            }
+        }
+        Maui.FlexSectionItem {
+            Layout.fillWidth: true
+            wide: false
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            label2.wrapMode: Text.WordWrap
+            label1.text: i18n("New password")
+            label2.text: i18n("Enter a new sign-in password.")
+            Maui.PasswordField {
+                id: accountPassword
+                inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhHiddenText | Qt.ImhSensitiveData
+                passwordMaskDelay: 0
+                actions: []
+                Layout.fillWidth: true
+            }
+        }
+        RowLayout {
+            id: strength
+            Layout.fillWidth: true
+            visible: accountPassword.length > 0
+            readonly property int score: visible && root.manager
+                ? root.manager.passwordScore(accountPassword.text, passwordUser.currentText) : -1
+            readonly property int level: score < 34 ? 1 : score < 67 ? 2 : 3
+            readonly property color tint: level === 1 ? Maui.Theme.negativeTextColor
+                : level === 2 ? Maui.Theme.neutralTextColor : Maui.Theme.positiveTextColor
+            ProgressBar {
+                Layout.fillWidth: true
+                to: 3
+                value: strength.level
+                id: strengthBar
+                contentItem: Rectangle {
+                    implicitHeight: Maui.Style.space.small
+                    radius: height / 2
+                    color: Maui.Theme.alternateBackgroundColor
+                    Rectangle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        x: strengthBar.mirrored ? parent.width - width : 0
+                        width: parent.width * strengthBar.position
+                        height: parent.height
+                        radius: parent.radius
+                        color: strength.tint
                     }
-                    onCurrentIndexChanged: if (confirmPassword) passwordDialog.clearForm()
                 }
-            }
-            Maui.FlexSectionItem {
-                Layout.fillWidth: true
-                wide: false
-                label1.text: i18n("New password")
-                label2.text: i18n("Enter a new sign-in password.")
-                Maui.PasswordField {
-                    id: accountPassword
-                    passwordMaskDelay: 0
-                    actions: []
-                    Layout.fillWidth: true
-                }
-            }
-            RowLayout {
-                id: strength
-                Layout.fillWidth: true
-                visible: accountPassword.length > 0
-                readonly property int score: visible && root.manager
-                    ? root.manager.passwordScore(accountPassword.text, passwordUser.currentText) : -1
-                readonly property int level: score < 34 ? 1 : score < 67 ? 2 : 3
-                readonly property color tint: level === 1 ? Maui.Theme.negativeTextColor
-                    : level === 2 ? Maui.Theme.neutralTextColor : Maui.Theme.positiveTextColor
-                ProgressBar {
-                    Layout.fillWidth: true
-                    to: 3
-                    value: strength.level
-                    id: strengthBar
-                    contentItem: Rectangle {
-                        implicitHeight: Maui.Style.space.small
-                        radius: height / 2
-                        color: Maui.Theme.alternateBackgroundColor
-                        Rectangle {
-                            anchors.verticalCenter: parent.verticalCenter
-                            x: strengthBar.mirrored ? parent.width - width : 0
-                            width: parent.width * strengthBar.position
-                            height: parent.height
-                            radius: parent.radius
-                            color: strength.tint
-                        }
-                    }
-                    background: null
-                    Accessible.name: i18n("Password strength")
-                }
-                Label {
-                    color: strength.tint
-                    text: strength.level === 1 ? i18n("Weak")
-                        : strength.level === 2 ? i18n("Medium") : i18n("Strong")
-                }
-            }
-            Maui.FlexSectionItem {
-                Layout.fillWidth: true
-                wide: false
-                label1.text: i18n("Confirm password")
-                label2.text: i18n("Enter the new password again.")
-                Maui.PasswordField {
-                    id: confirmPassword
-                    passwordMaskDelay: 0
-                    actions: []
-                    Layout.fillWidth: true
-                }
+                background: null
+                Accessible.name: i18n("Password strength")
             }
             Label {
-                Layout.fillWidth: true
-                visible: confirmPassword.length > 0 && confirmPassword.text !== accountPassword.text
-                text: i18n("Passwords do not match.")
-                color: Maui.Theme.negativeTextColor
-                wrapMode: Text.WordWrap
+                color: strength.tint
+                text: strength.level === 1 ? i18n("Weak")
+                    : strength.level === 2 ? i18n("Medium") : i18n("Strong")
             }
-            Label {
+        }
+        Maui.FlexSectionItem {
+            Layout.fillWidth: true
+            wide: false
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            label2.wrapMode: Text.WordWrap
+            label1.text: i18n("Confirm password")
+            label2.text: i18n("Enter the new password again.")
+            Maui.PasswordField {
+                id: confirmPassword
+                inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhHiddenText | Qt.ImhSensitiveData
+                Maui.Controls.status: length > 0 && text !== accountPassword.text
+                    ? Maui.Controls.Negative : Maui.Controls.Normal
+                Maui.Controls.subtitle: length > 0 && text !== accountPassword.text
+                    ? i18n("Passwords do not match.") : ""
+                passwordMaskDelay: 0
+                actions: []
                 Layout.fillWidth: true
-                visible: text.length > 0
-                wrapMode: Text.WordWrap
-                color: Maui.Theme.negativeTextColor
-                text: passwordDialog.feedback
             }
-            Connections {
-                target: root.manager
-                function onErrorMessageChanged() {
-                    if (passwordDialog.visible) passwordDialog.feedback = root.manager.errorMessage
-                }
-                function onOperationSucceeded(message) {
-                    if (passwordDialog.visible && message === "User updated.") passwordDialog.close()
-                }
+        }
+        Maui.FlexSectionItem {
+            Layout.fillWidth: true
+            visible: passwordDialog.feedback.length > 0
+            flat: false
+            iconSource: "emblem-error"
+            label1.text: i18n("Password change failed")
+            label2.text: passwordDialog.feedback
+            label2.wrapMode: Text.WordWrap
+        }
+        Connections {
+            target: root.manager
+            function onErrorMessageChanged() {
+                if (passwordDialog.visible) passwordDialog.feedback = root.manager.errorMessage
+            }
+            function onOperationSucceeded(message) {
+                if (passwordDialog.visible && message === "User updated.") passwordDialog.close()
             }
         }
     }
 
     Maui.InfoDialog {
         id: fingerprintDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        Binding {
+            target: fingerprintDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + fingerprintDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: fingerprintDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
         title: step !== "list" ? selectedName : root.manager
             ? i18n("Fingerprints for %1", root.manager.credentialUser()) : i18n("Fingerprints")
         modal: true
-        standardButtons: Dialog.Close | Dialog.Apply
+        standardButtons: Dialog.Cancel | Dialog.Apply
         property bool readerAvailable: false
         property var fingers: []
         property bool available: false
@@ -1098,7 +1135,7 @@ Maui.ScrollColumn
         onOpened: showList()
         onAboutToHide: if (root.manager) root.manager.cancelFingerprintEnrollment()
         Component.onCompleted: {
-            standardButton(Dialog.Close).visible = Qt.binding(() => step === "list")
+            standardButton(Dialog.Cancel).visible = Qt.binding(() => step === "list")
             const action = standardButton(Dialog.Apply)
             action.text = Qt.binding(() => {
                 switch (step) {
@@ -1109,7 +1146,8 @@ Maui.ScrollColumn
                 }
             })
             action.Maui.Controls.status = Qt.binding(() => step === "list" && (removingOne || removingAll)
-                ? Maui.Controls.Negative : Maui.Controls.Positive)
+                ? Maui.Controls.Negative : step === "list" || step === "complete"
+                    ? Maui.Controls.Positive : Maui.Controls.Normal)
             action.enabled = Qt.binding(() => step !== "list" || (root.manager && !root.manager.busy && available
                 && (removingAll ? root.manager.credentialToolAvailable("removePrints") : fingerSelector.currentIndex >= 0)))
             if (root.manager) root.manager.refreshFingerprints()
@@ -1128,173 +1166,192 @@ Maui.ScrollColumn
             }
         }
 
-        ColumnLayout {
+        Maui.FlexSectionItem {
             Layout.fillWidth: true
-            spacing: Maui.Style.space.medium
-            Maui.FlexSectionItem {
-                Layout.fillWidth: true
-                wide: false
-                visible: fingerprintDialog.step === "list"
-                label1.text: i18n("Fingerprint action")
-                label2.text: {
-                    if (!fingerprintDialog.readerAvailable) return i18n("No fingerprint reader available.")
-                    if (!fingerprintDialog.available) return i18n("Fingerprint list unavailable.")
-                    if (!fingerprintDialog.fingers.length) return i18n("No fingerprints enrolled. Choose a finger below to add your first fingerprint.")
-                    return i18n("Enrolled: %1", fingerprintDialog.fingers.map(key => fingerprintDialog.fingerName(key)).join(i18n(", ")))
-                }
-                ComboBox {
-                    id: fingerprintAction
-                    Layout.fillWidth: true
-                    enabled: root.manager && !root.manager.busy && fingerprintDialog.available
-                    model: fingerprintDialog.fingers.length
-                        ? [i18n("Enroll Fingerprint"), i18n("Remove Fingerprint"), i18n("Remove All Fingerprints")] : [i18n("Enroll Fingerprint")]
-                }
+            wide: false
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            label2.wrapMode: Text.WordWrap
+            visible: fingerprintDialog.step === "list"
+            label1.text: i18n("Fingerprint action")
+            label2.text: {
+                if (!fingerprintDialog.readerAvailable) return i18n("No fingerprint reader available.")
+                if (!fingerprintDialog.available) return i18n("Fingerprint list unavailable.")
+                if (!fingerprintDialog.fingers.length) return i18n("No fingerprints enrolled. Choose a finger below to add your first fingerprint.")
+                return i18n("Enrolled: %1", fingerprintDialog.fingers.map(key => fingerprintDialog.fingerName(key)).join(i18n(", ")))
             }
-            Item {
+            ComboBox {
+                id: fingerprintAction
                 Layout.fillWidth: true
-                implicitHeight: Math.max(fingerField.implicitHeight, removalWarning.visible ? removalWarning.implicitHeight : 0)
-                visible: fingerprintDialog.step === "list" && fingerprintDialog.available
-                    && (fingerprintDialog.remaining.length > 0 || fingerprintDialog.removingOne || fingerprintDialog.removingAll)
+                enabled: root.manager && !root.manager.busy && fingerprintDialog.available
+                model: fingerprintDialog.fingers.length
+                    ? [i18n("Enroll Fingerprint"), i18n("Remove Fingerprint"), i18n("Remove All Fingerprints")] : [i18n("Enroll Fingerprint")]
+            }
+        }
+        Maui.FlexSectionItem {
+            id: removalWarning
+            Layout.fillWidth: true
+            wide: false
+            flat: false
+            iconSource: "emblem-warning"
+            visible: fingerprintDialog.step === "list" && fingerprintDialog.available
+                && fingerprintDialog.removingAll
+            label1.text: i18n("All fingerprints for this account will be deleted.")
+            label1.color: Maui.Theme.negativeTextColor
+            label2.text: i18n("You’ll need to enroll a finger again to use fingerprint authentication.")
+            label1.wrapMode: Text.WordWrap
+            label2.wrapMode: Text.WordWrap
+        }
+        Maui.FlexSectionItem {
+            id: fingerField
+            Layout.fillWidth: true
+            wide: false
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            label2.wrapMode: Text.WordWrap
+            visible: fingerprintDialog.step === "list" && fingerprintDialog.available
+                && !fingerprintDialog.removingAll
+                && (fingerprintDialog.remaining.length > 0 || fingerprintDialog.removingOne)
+            label1.text: fingerprintDialog.removingOne ? i18n("Finger to remove") : i18n("Finger to enroll")
+            label2.text: fingerprintDialog.removingOne ? i18n("Choose the enrolled fingerprint to remove.") : i18n("Choose the finger you will scan.")
+            ComboBox {
+                id: fingerSelector
+                Layout.fillWidth: true
+                model: fingerprintDialog.removingOne ? fingerprintDialog.fingers.map(key => fingerprintDialog.fingerName(key))
+                        : fingerprintDialog.remaining.map(finger => finger.name)
+                Accessible.name: fingerField.label1.text
+            }
+        }
+        Maui.FlexSectionItem {
+            Layout.fillWidth: true
+            visible: fingerprintDialog.step === "list" && fingerprintDialog.feedback.length > 0
+            flat: false
+            iconSource: "emblem-information"
+            label1.text: i18n("Fingerprints")
+            label2.text: fingerprintDialog.feedback
+            label2.wrapMode: Text.WordWrap
+        }
 
-                Maui.FlexSectionItem {
-                    id: removalWarning
-                    width: parent.width
-                    wide: false
-                    visible: fingerprintDialog.removingAll
-                    label1.text: i18n("All fingerprints for this account will be deleted.")
-                    label1.color: Maui.Theme.negativeTextColor
-                    label2.text: i18n("You’ll need to enroll a finger again to use fingerprint authentication.")
-                    label1.wrapMode: Text.WordWrap
-                    label2.wrapMode: Text.WordWrap
-                }
-                Maui.FlexSectionItem {
-                    id: fingerField
-                    width: parent.width
-                    wide: false
-                    visible: !fingerprintDialog.removingAll
-                    label1.text: fingerprintDialog.removingOne ? i18n("Finger to remove") : i18n("Finger to enroll")
-                    label2.text: fingerprintDialog.removingOne ? i18n("Choose the enrolled fingerprint to remove.") : i18n("Choose the finger you will scan.")
-                    ComboBox {
-                        id: fingerSelector
-                        Layout.fillWidth: true
-                        model: fingerprintDialog.removingOne ? fingerprintDialog.fingers.map(key => fingerprintDialog.fingerName(key))
-                                : fingerprintDialog.remaining.map(finger => finger.name)
-                        Accessible.name: fingerField.label1.text
-                    }
-                }
-            }
-            Label {
-                Layout.fillWidth: true
-                visible: fingerprintDialog.step === "list" && text.length > 0
-                text: fingerprintDialog.feedback
-                wrapMode: Text.WordWrap
-            }
-
-            Maui.GridItemTemplate {
-                Layout.fillWidth: true
-                visible: fingerprintDialog.step !== "list"
-                iconComponent: Component {
-                    Item {
-                        implicitHeight: Maui.Style.iconSizes.big
-                        implicitWidth: implicitHeight
-                        Canvas {
-                            anchors.centerIn: parent
-                            width: Math.min(parent.width, Maui.Style.iconSizes.big)
-                            height: width
-                            readonly property color ink: Maui.Theme.textColor
-                            onInkChanged: requestPaint()
-                            onPaint: {
-                                const ctx = getContext("2d")
-                                ctx.reset()
-                                // Normalized ridge coordinates scale with the theme icon size.
-                                ctx.scale(width, height)
-                                ctx.strokeStyle = ink
-                                ctx.lineWidth = 0.045
-                                ctx.lineCap = "round"
-                                ctx.beginPath()
-                                ctx.moveTo(0.14, 0.30)
-                                ctx.bezierCurveTo(0.31, 0.04, 0.68, 0.03, 0.86, 0.30)
-                                ctx.moveTo(0.09, 0.53)
-                                ctx.bezierCurveTo(0.10, 0.14, 0.77, 0.04, 0.89, 0.51)
-                                ctx.moveTo(0.12, 0.73)
-                                ctx.bezierCurveTo(0.24, 0.58, 0.13, 0.36, 0.43, 0.30)
-                                ctx.bezierCurveTo(0.69, 0.24, 0.79, 0.44, 0.81, 0.62)
-                                ctx.moveTo(0.22, 0.82)
-                                ctx.bezierCurveTo(0.40, 0.63, 0.23, 0.45, 0.46, 0.41)
-                                ctx.bezierCurveTo(0.71, 0.36, 0.64, 0.70, 0.84, 0.76)
-                                ctx.moveTo(0.32, 0.89)
-                                ctx.bezierCurveTo(0.52, 0.69, 0.36, 0.54, 0.49, 0.52)
-                                ctx.bezierCurveTo(0.59, 0.51, 0.53, 0.75, 0.74, 0.85)
-                                ctx.moveTo(0.49, 0.64)
-                                ctx.bezierCurveTo(0.49, 0.78, 0.54, 0.87, 0.63, 0.93)
-                                ctx.stroke()
-                            }
+        Maui.GridItemTemplate {
+            Layout.fillWidth: true
+            visible: fingerprintDialog.step !== "list"
+            iconComponent: Component {
+                Item {
+                    implicitHeight: Maui.Style.iconSizes.big
+                    implicitWidth: implicitHeight
+                    Canvas {
+                        anchors.centerIn: parent
+                        width: Math.min(parent.width, Maui.Style.iconSizes.big)
+                        height: width
+                        readonly property color ink: Maui.Theme.textColor
+                        onInkChanged: requestPaint()
+                        onPaint: {
+                            const ctx = getContext("2d")
+                            ctx.reset()
+                            // Normalized ridge coordinates scale with the theme icon size.
+                            ctx.scale(width, height)
+                            ctx.strokeStyle = ink
+                            ctx.lineWidth = 0.045
+                            ctx.lineCap = "round"
+                            ctx.beginPath()
+                            ctx.moveTo(0.14, 0.30)
+                            ctx.bezierCurveTo(0.31, 0.04, 0.68, 0.03, 0.86, 0.30)
+                            ctx.moveTo(0.09, 0.53)
+                            ctx.bezierCurveTo(0.10, 0.14, 0.77, 0.04, 0.89, 0.51)
+                            ctx.moveTo(0.12, 0.73)
+                            ctx.bezierCurveTo(0.24, 0.58, 0.13, 0.36, 0.43, 0.30)
+                            ctx.bezierCurveTo(0.69, 0.24, 0.79, 0.44, 0.81, 0.62)
+                            ctx.moveTo(0.22, 0.82)
+                            ctx.bezierCurveTo(0.40, 0.63, 0.23, 0.45, 0.46, 0.41)
+                            ctx.bezierCurveTo(0.71, 0.36, 0.64, 0.70, 0.84, 0.76)
+                            ctx.moveTo(0.32, 0.89)
+                            ctx.bezierCurveTo(0.52, 0.69, 0.36, 0.54, 0.49, 0.52)
+                            ctx.bezierCurveTo(0.59, 0.51, 0.53, 0.75, 0.74, 0.85)
+                            ctx.moveTo(0.49, 0.64)
+                            ctx.bezierCurveTo(0.49, 0.78, 0.54, 0.87, 0.63, 0.93)
+                            ctx.stroke()
                         }
                     }
                 }
-                label1.font: Maui.Style.h1Font
-                label2.wrapMode: Text.WordWrap
-                labelSizeHint: label1.implicitHeight + label2.implicitHeight + Maui.Style.space.medium
-                text1: {
-                    if (fingerprintDialog.step === "complete") return i18n("100%")
-                    if (fingerprintDialog.step === "scanning" && fingerprintDialog.totalScans > 0)
-                        return i18n("%1%", Math.min(99, Math.floor(100 * fingerprintDialog.acceptedScans / fingerprintDialog.totalScans)))
-                    return ""
-                }
-                text2: {
-                    if (fingerprintDialog.feedback) return fingerprintDialog.feedback
-                    switch (fingerprintDialog.step) {
-                    case "starting": return i18n("Preparing the reader…")
-                    case "scanning":
-                        if (fingerprintDialog.scanType === "swipe") return i18n("Swipe your finger across the reader, then repeat.")
-                        if (fingerprintDialog.scanType === "press") return i18n("Touch the reader, then lift your finger and repeat.")
-                        return i18n("Scan your finger again until enrollment is complete.")
-                    case "complete": return i18n("Fingerprint added.")
-                    default: return ""
-                    }
+            }
+            label1.font: Maui.Style.h1Font
+            label2.wrapMode: Text.WordWrap
+            labelSizeHint: label1.implicitHeight + label2.implicitHeight + Maui.Style.space.medium
+            text1: {
+                if (fingerprintDialog.step === "complete") return i18n("100%")
+                if (fingerprintDialog.step === "scanning" && fingerprintDialog.totalScans > 0)
+                    return i18n("%1%", Math.min(99, Math.floor(100 * fingerprintDialog.acceptedScans / fingerprintDialog.totalScans)))
+                return ""
+            }
+            text2: {
+                if (fingerprintDialog.feedback) return fingerprintDialog.feedback
+                switch (fingerprintDialog.step) {
+                case "starting": return i18n("Preparing the reader…")
+                case "scanning":
+                    if (fingerprintDialog.scanType === "swipe") return i18n("Swipe your finger across the reader, then repeat.")
+                    if (fingerprintDialog.scanType === "press") return i18n("Touch the reader, then lift your finger and repeat.")
+                    return i18n("Scan your finger again until enrollment is complete.")
+                case "complete": return i18n("Fingerprint added.")
+                default: return ""
                 }
             }
-            ProgressBar {
-                Layout.fillWidth: true
-                visible: fingerprintDialog.step === "scanning" && fingerprintDialog.totalScans > 0
-                indeterminate: false
-                to: Math.max(1, fingerprintDialog.totalScans)
-                value: fingerprintDialog.acceptedScans
+        }
+        ProgressBar {
+            Layout.fillWidth: true
+            visible: fingerprintDialog.step === "scanning" && fingerprintDialog.totalScans > 0
+            indeterminate: false
+            to: Math.max(1, fingerprintDialog.totalScans)
+            value: fingerprintDialog.acceptedScans
+        }
+        Connections {
+            target: root.manager
+            function onFingerprintReaderChanged(available) { fingerprintDialog.readerAvailable = available }
+            function onFingerprintsListed(fingers, available) {
+                fingerprintDialog.fingers = fingers
+                fingerprintDialog.available = available
             }
-            Connections {
-                target: root.manager
-                function onFingerprintReaderChanged(available) { fingerprintDialog.readerAvailable = available }
-                function onFingerprintsListed(fingers, available) {
-                    fingerprintDialog.fingers = fingers
-                    fingerprintDialog.available = available
-                }
-                function onEnrollmentReady(scanType, stages) {
-                    fingerprintDialog.scanType = scanType
-                    fingerprintDialog.totalScans = stages
-                    fingerprintDialog.step = "scanning"
-                }
-                function onEnrollmentScanAccepted() {
-                    fingerprintDialog.acceptedScans++
-                    fingerprintDialog.feedback = ""
-                }
-                function onEnrollmentFeedback(message) { fingerprintDialog.feedback = message }
-                function onEnrollmentFinished(success, message) {
-                    fingerprintDialog.feedback = message
-                    fingerprintDialog.step = success ? "complete" : "failed"
-                }
-                function onCredentialMessage(message) {
-                    if (fingerprintDialog.visible && fingerprintDialog.step === "list") fingerprintDialog.feedback = message
-                }
+            function onEnrollmentReady(scanType, stages) {
+                fingerprintDialog.scanType = scanType
+                fingerprintDialog.totalScans = stages
+                fingerprintDialog.step = "scanning"
+            }
+            function onEnrollmentScanAccepted() {
+                fingerprintDialog.acceptedScans++
+                fingerprintDialog.feedback = ""
+            }
+            function onEnrollmentFeedback(message) { fingerprintDialog.feedback = message }
+            function onEnrollmentFinished(success, message) {
+                fingerprintDialog.feedback = message
+                fingerprintDialog.step = success ? "complete" : "failed"
+            }
+            function onCredentialMessage(message) {
+                if (fingerprintDialog.visible && fingerprintDialog.step === "list") fingerprintDialog.feedback = message
             }
         }
     }
 
     Maui.InfoDialog {
         id: pinDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        Binding {
+            target: pinDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + pinDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: pinDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
         title: root.manager ? i18n("PIN for %1", root.manager.credentialUser())
                             : i18n("PIN")
         modal: true
-        standardButtons: Dialog.Close | Dialog.Apply
+        standardButtons: Dialog.Cancel | Dialog.Apply
         onClosed: credentialCard.resetFields()
         Component.onCompleted: {
             const apply = standardButton(Dialog.Apply)
@@ -1312,103 +1369,120 @@ Maui.ScrollColumn
             newPin.clear()
             confirmPin.clear()
         }
-        ColumnLayout {
+        Maui.FlexSectionItem {
             Layout.fillWidth: true
-            spacing: Maui.Style.space.medium
-            Maui.FlexSectionItem {
-                Layout.fillWidth: true
-                wide: false
-                label1.text: i18n("PIN action")
-                label2.text: i18n("Choose how to manage your PIN.")
-                ComboBox
-                {
-                    id: method
-                    popup.enter: Transition {
-                        PropertyAction { property: "scale"; value: 1 }
-                        NumberAnimation {
-                            property: "opacity"
-                            from: 0
-                            to: 1
-                            duration: Maui.Style.enableEffects ? Maui.Style.units.shortDuration : 0
-                        }
+            wide: false
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            label2.wrapMode: Text.WordWrap
+            label1.text: i18n("PIN action")
+            label2.text: i18n("Choose how to manage your PIN.")
+            ComboBox
+            {
+                id: method
+                popup.enter: Transition {
+                    PropertyAction { property: "scale"; value: 1 }
+                    NumberAnimation {
+                        property: "opacity"
+                        from: 0
+                        to: 1
+                        duration: Maui.Style.enableEffects ? Maui.Style.units.shortDuration : 0
                     }
-                    Layout.fillWidth: true
-                    enabled: root.manager && !root.manager.busy
-                    model: [i18n("Set PIN"), i18n("Change PIN"), i18n("Remove PIN")]
-                    onCurrentIndexChanged: credentialCard.resetFields()
                 }
-            }
-            Maui.FlexSectionItem {
                 Layout.fillWidth: true
-                wide: false
-                visible: method.currentIndex === 1 || method.currentIndex === 2
-                label1.text: i18n("Current PIN")
-                label2.text: i18n("Enter the PIN you use now.")
-                Maui.PasswordField {
-                    id: oldPin
-                    passwordMaskDelay: 0
-                    actions: []
-                    Layout.fillWidth: true
-                    validator: RegularExpressionValidator { regularExpression: /[0-9]+/ }
-                }
+                enabled: root.manager && !root.manager.busy
+                model: [i18n("Set PIN"), i18n("Change PIN"), i18n("Remove PIN")]
+                onCurrentIndexChanged: credentialCard.resetFields()
             }
-            Maui.FlexSectionItem {
+        }
+        Maui.FlexSectionItem {
+            Layout.fillWidth: true
+            wide: false
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            label2.wrapMode: Text.WordWrap
+            visible: method.currentIndex === 1 || method.currentIndex === 2
+            label1.text: i18n("Current PIN")
+            label2.text: i18n("Enter the PIN you use now.")
+            Maui.PasswordField {
+                id: oldPin
+                inputMethodHints: Qt.ImhDigitsOnly | Qt.ImhHiddenText | Qt.ImhSensitiveData
+                passwordMaskDelay: 0
+                actions: []
                 Layout.fillWidth: true
-                wide: false
-                visible: method.currentIndex < 2
-                label1.text: i18n("New PIN")
-                label2.text: i18n("Enter a new numeric PIN.")
-                Maui.PasswordField {
-                    id: newPin
-                    passwordMaskDelay: 0
-                    actions: []
-                    Layout.fillWidth: true
-                    validator: RegularExpressionValidator { regularExpression: /[0-9]+/ }
-                }
+                validator: RegularExpressionValidator { regularExpression: /[0-9]+/ }
             }
-            Maui.FlexSectionItem {
+        }
+        Maui.FlexSectionItem {
+            Layout.fillWidth: true
+            wide: false
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            label2.wrapMode: Text.WordWrap
+            visible: method.currentIndex < 2
+            label1.text: i18n("New PIN")
+            label2.text: i18n("Enter a new numeric PIN.")
+            Maui.PasswordField {
+                id: newPin
+                inputMethodHints: Qt.ImhDigitsOnly | Qt.ImhHiddenText | Qt.ImhSensitiveData
+                passwordMaskDelay: 0
+                actions: []
                 Layout.fillWidth: true
-                wide: false
-                visible: method.currentIndex < 2
-                label1.text: i18n("Confirm PIN")
-                label2.text: i18n("Enter the new PIN again.")
-                Maui.PasswordField {
-                    id: confirmPin
-                    passwordMaskDelay: 0
-                    actions: []
-                    Layout.fillWidth: true
-                    validator: RegularExpressionValidator { regularExpression: /[0-9]+/ }
-                }
+                validator: RegularExpressionValidator { regularExpression: /[0-9]+/ }
             }
-            Label {
+        }
+        Maui.FlexSectionItem {
+            Layout.fillWidth: true
+            wide: false
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            label2.wrapMode: Text.WordWrap
+            visible: method.currentIndex < 2
+            label1.text: i18n("Confirm PIN")
+            label2.text: i18n("Enter the new PIN again.")
+            Maui.PasswordField {
+                id: confirmPin
+                inputMethodHints: Qt.ImhDigitsOnly | Qt.ImhHiddenText | Qt.ImhSensitiveData
+                Maui.Controls.status: length > 0 && text !== newPin.text
+                    ? Maui.Controls.Negative : Maui.Controls.Normal
+                Maui.Controls.subtitle: length > 0 && text !== newPin.text
+                    ? i18n("PINs do not match.") : ""
+                passwordMaskDelay: 0
+                actions: []
                 Layout.fillWidth: true
-                visible: method.currentIndex < 2 && confirmPin.length > 0 && confirmPin.text !== newPin.text
-                text: i18n("PINs do not match.")
-                color: Maui.Theme.negativeTextColor
-                wrapMode: Text.WordWrap
+                validator: RegularExpressionValidator { regularExpression: /[0-9]+/ }
             }
-            Label
-            {
-                Layout.fillWidth: true
-                visible: root.manager && !root.manager.credentialToolAvailable(credentialCard.operation)
-                text: i18n("PIN setup requires pinpam.")
-                wrapMode: Text.WordWrap
-            }
+        }
+        Maui.FlexSectionItem {
+            Layout.fillWidth: true
+            visible: root.manager && !root.manager.credentialToolAvailable(credentialCard.operation)
+            flat: false
+            iconSource: "emblem-warning"
+            label1.text: i18n("PIN unavailable")
+            label2.text: i18n("PIN setup requires pinpam.")
+            label2.wrapMode: Text.WordWrap
+        }
 
-            Label
-            {
-                id: status
-                visible: text.length > 0
-                Layout.fillWidth: true
-                wrapMode: Text.WordWrap
-            }
+        Maui.FlexSectionItem {
+            id: status
+            visible: text.length > 0
+            Layout.fillWidth: true
+            flat: false
+            iconSource: "emblem-information"
+            label1.text: i18n("PIN")
+            label2.text: status.text
+            label2.wrapMode: Text.WordWrap
+        }
 
-            Connections
-            {
-                target: root.manager
-                function onPinOperationSucceeded() { pinDialog.close() }
-                function onCredentialMessage(message) { if (pinDialog.visible) status.text = message }
-            }
+        Connections
+        {
+            target: root.manager
+            function onPinOperationSucceeded() { pinDialog.close() }
+            function onCredentialMessage(message) { if (pinDialog.visible) status.text = message }
         }
     }
 
