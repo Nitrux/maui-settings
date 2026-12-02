@@ -4,6 +4,8 @@
 #include <QDate>
 #include <QDir>
 #include <QIcon>
+#include <QFileInfo>
+#include <QImageReader>
 #include <QLoggingCategory>
 #include <QLockFile>
 #include <QQmlApplicationEngine>
@@ -107,6 +109,45 @@ QtObject {
     return 0;
 }
 
+static int setWallpaperColors(bool enabled)
+{
+    MauiMan::ThemeManager theme;
+    BackgroundInfo background;
+    KdeGlobalsInfo kde;
+    HyprlandInfo hyprland;
+    WallpaperColorsController controller(&theme, &background, &kde, &hyprland);
+    theme.setAdaptiveColorSchemeEnabled(enabled);
+    controller.setKdeSynchronizationEnabled(enabled);
+    controller.synchronize();
+    return enabled ? 0 : synchronizeVicinaeColorScheme();
+}
+
+static int setWallpaper(const QString &path)
+{
+    const QString source = QFileInfo(path).canonicalFilePath();
+    QImageReader reader(source);
+    if (source.isEmpty() || !reader.canRead()) {
+        qWarning() << "The wallpaper image is unavailable" << path;
+        return 1;
+    }
+
+    BackgroundInfo background;
+    background.setWallpaperPath(source);
+    background.setWallpaperTimeout(0);
+    background.setWallpaperOrder(QStringLiteral("default"));
+    background.setWallpaperRecursive(false);
+    if (!background.save()) {
+        qWarning() << "Could not save the wallpaper";
+        return 1;
+    }
+
+    MauiMan::ThemeManager theme;
+    KdeGlobalsInfo kde;
+    HyprlandInfo hyprland;
+    WallpaperColorsController controller(&theme, &background, &kde, &hyprland);
+    return 0;
+}
+
 Q_DECL_EXPORT int main(int argc, char *argv[])
 {
     QSurfaceFormat format;
@@ -124,6 +165,26 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
 
     if (app.arguments().contains(QStringLiteral("--synchronize-vicinae")))
         return synchronizeVicinaeColorScheme();
+
+    const int wallpaperOption = app.arguments().indexOf(QStringLiteral("--set-wallpaper-colors"));
+    if (wallpaperOption >= 0) {
+        const QString value = app.arguments().value(wallpaperOption + 1);
+        if (value != QStringLiteral("on") && value != QStringLiteral("off")) {
+            qWarning() << "--set-wallpaper-colors requires on or off";
+            return 1;
+        }
+        return setWallpaperColors(value == QStringLiteral("on"));
+    }
+
+    const int wallpaperPathOption = app.arguments().indexOf(QStringLiteral("--set-wallpaper"));
+    if (wallpaperPathOption >= 0) {
+        const QString path = app.arguments().value(wallpaperPathOption + 1);
+        if (path.isEmpty()) {
+            qWarning() << "--set-wallpaper requires an image path";
+            return 1;
+        }
+        return setWallpaper(path);
+    }
 
     QString instanceDirectory =
         QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);

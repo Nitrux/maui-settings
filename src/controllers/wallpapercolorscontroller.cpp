@@ -6,6 +6,9 @@
 
 #include <MauiKit4/Core/colorutils.h>
 #include <MauiMan4/thememanager.h>
+#include <KColorScheme>
+#include <KConfig>
+#include <KSharedConfig>
 
 #include <QByteArray>
 #include <QDir>
@@ -17,6 +20,7 @@
 #include <QImage>
 #include <QImageReader>
 #include <QProcess>
+#include <QPalette>
 #include <QDebug>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -301,7 +305,21 @@ void WallpaperColorsController::setKdeSynchronizationEnabled(bool enabled)
     else
     {
         m_kdeSynchronizationEnabled = false;
-        restorePreviousScheme();
+        m_kde->setColorScheme(QStringLiteral("CatppuccinMochaNitrux"));
+        if (m_kde->save())
+        {
+            const auto config = KSharedConfig::openConfig(m_kde->configPath(), KConfig::SimpleConfig);
+            config->reparseConfiguration();
+            const QPalette colors = KColorScheme::createApplicationPalette(config);
+            MauiKit::AdaptivePalette palette;
+            palette.valid = true;
+            palette.highlightColor = colors.color(QPalette::Highlight);
+            palette.disabledTextColor = colors.color(QPalette::PlaceholderText);
+            synchronizeHyprlandBorders(palette);
+            scheduleVicinaeSynchronization();
+            m_previousKdeScheme.clear();
+            m_hasPreviousKdeScheme = false;
+        }
         persistSettings();
     }
 
