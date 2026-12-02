@@ -218,13 +218,10 @@ WallpaperColorsController::WallpaperColorsController(MauiMan::ThemeManager *them
                                                        KdeGlobalsInfo *kde,
                                                        HyprlandInfo *hyprland,
                                                        QObject *parent)
-    : QObject(parent)
-    , m_theme(theme)
-    , m_background(background)
-    , m_kde(kde)
-    , m_hyprland(hyprland)
+    : WallpaperColorsController(theme, kde, parent)
 {
-    m_vicinaeAvailable = !QStandardPaths::findExecutable(QStringLiteral("vicinae")).isEmpty();
+    m_background = background;
+    m_hyprland = hyprland;
     m_sourceWatcher = new QFileSystemWatcher(this);
     m_sourceSyncTimer = new QTimer(this);
     m_sourceSyncTimer->setSingleShot(true);
@@ -239,8 +236,6 @@ WallpaperColorsController::WallpaperColorsController(MauiMan::ThemeManager *them
     QSettings settings;
     settings.beginGroup(QStringLiteral("WallpaperColors"));
     const bool legacySynchronizationEnabled = settings.value(QStringLiteral("SynchronizeKde"), false).toBool();
-    m_vicinaeSynchronizationEnabled = settings.value(
-        QStringLiteral("SynchronizeVicinae"), false).toBool();
     m_kdeSynchronizationEnabled = m_theme->adaptiveColorSchemeEnabled();
     m_previousKdeScheme = settings.value(QStringLiteral("PreviousKdeScheme")).toString();
     m_hasPreviousKdeScheme = settings.value(QStringLiteral("PreviousKdeSchemeSet"), settings.contains(QStringLiteral("PreviousKdeScheme"))).toBool();
@@ -260,6 +255,27 @@ WallpaperColorsController::WallpaperColorsController(MauiMan::ThemeManager *them
     connect(m_theme, &MauiMan::ThemeManager::adaptiveColorSchemeSourceChanged, this, &WallpaperColorsController::onThemeSourceChanged);
 
     updateWallpaperSource(m_background->wallpaperPath(), false);
+}
+
+WallpaperColorsController::WallpaperColorsController(MauiMan::ThemeManager *theme, KdeGlobalsInfo *kde, QObject *parent)
+    : QObject(parent)
+    , m_theme(theme)
+    , m_kde(kde)
+{
+    m_vicinaeAvailable = !QStandardPaths::findExecutable(QStringLiteral("vicinae")).isEmpty();
+    const QSettings settings;
+    m_vicinaeSynchronizationEnabled = settings.value(QStringLiteral("WallpaperColors/SynchronizeVicinae"), false).toBool();
+    m_vicinaeSyncTimer = new QTimer(this);
+    m_vicinaeSyncTimer->setSingleShot(true);
+    m_vicinaeSyncTimer->setInterval(100);
+    connect(m_vicinaeSyncTimer, &QTimer::timeout, this, [this] { synchronizeVicinae(m_currentSource); });
+}
+
+void WallpaperColorsController::synchronizeVicinaeColorScheme()
+{
+    if (!m_theme->adaptiveColorSchemeEnabled()
+        && static_cast<MauiStyleType>(m_theme->styleType()) != MauiStyleType::Adaptive)
+        synchronizeVicinae(QString());
 }
 
 bool WallpaperColorsController::kdeSynchronizationEnabled() const
@@ -316,6 +332,8 @@ void WallpaperColorsController::setVicinaeSynchronizationEnabled(bool enabled)
         return;
 
     m_vicinaeSynchronizationEnabled = enabled;
+    if (enabled)
+        scheduleVicinaeSynchronization();
     persistSettings();
     Q_EMIT vicinaeSynchronizationEnabledChanged();
 }
@@ -460,6 +478,77 @@ void WallpaperColorsController::synchronizeKde(const QString &source, bool synch
         m_kde->synchronizeGreeter();
 }
 
+void WallpaperColorsController::setVicinaePaletteSources(QObject *window, QObject *view, QObject *button,
+                                                        QObject *selection, QObject *tooltip)
+{
+    for (const auto &source : m_vicinaePaletteSources) {
+        if (source)
+            disconnect(source.data(), SIGNAL(colorsChanged()), this, SLOT(scheduleVicinaeSynchronization()));
+    }
+    m_vicinaePaletteSources = {window, view, button, selection, tooltip};
+    for (const auto &source : m_vicinaePaletteSources) {
+        if (source)
+            connect(source.data(), SIGNAL(colorsChanged()), this, SLOT(scheduleVicinaeSynchronization()));
+    }
+    scheduleVicinaeSynchronization();
+}
+
+void WallpaperColorsController::scheduleVicinaeSynchronization()
+{
+    if (m_vicinaeSynchronizationEnabled)
+        m_vicinaeSyncTimer->start();
+}
+
+MauiKit::AdaptivePalette WallpaperColorsController::vicinaePalette() const
+{
+    MauiKit::AdaptivePalette palette;
+    for (const auto &source : m_vicinaePaletteSources) {
+        if (!source)
+            return palette;
+    }
+    palette.valid = true;
+    const auto color = [&palette](QObject *source, const char *name) {
+        const QColor value = source->property(name).value<QColor>();
+        palette.valid = palette.valid && value.isValid();
+        return value;
+    };
+    auto *window = m_vicinaePaletteSources[0].data();
+    auto *view = m_vicinaePaletteSources[1].data();
+    auto *button = m_vicinaePaletteSources[2].data();
+    auto *selection = m_vicinaePaletteSources[3].data();
+    auto *tooltip = m_vicinaePaletteSources[4].data();
+    palette.hoverColor = color(window, "hoverColor");
+    palette.highlightColor = color(window, "highlightColor");
+    palette.highlightedTextColor = color(window, "highlightedTextColor");
+    palette.backgroundColor = color(window, "backgroundColor");
+    palette.textColor = color(window, "textColor");
+    palette.disabledTextColor = color(window, "disabledTextColor");
+    palette.alternateBackgroundColor = color(window, "alternateBackgroundColor");
+    palette.linkColor = color(window, "linkColor");
+    palette.positiveBackgroundColor = color(window, "positiveBackgroundColor");
+    palette.negativeBackgroundColor = color(window, "negativeBackgroundColor");
+    palette.neutralBackgroundColor = color(window, "neutralBackgroundColor");
+    palette.activeTextColor = color(window, "activeTextColor");
+    palette.visitedLinkColor = color(window, "visitedLinkColor");
+    palette.negativeTextColor = color(window, "negativeTextColor");
+    palette.positiveTextColor = color(window, "positiveTextColor");
+    palette.viewBackgroundColor = color(view, "backgroundColor");
+    palette.viewAlternateBackgroundColor = color(view, "alternateBackgroundColor");
+    palette.viewFocusColor = color(view, "focusColor");
+    palette.buttonTextColor = color(button, "textColor");
+    palette.buttonBackgroundColor = color(button, "backgroundColor");
+    palette.buttonHoverColor = color(button, "hoverColor");
+    palette.buttonFocusColor = color(button, "focusColor");
+    palette.selectionTextColor = color(selection, "textColor");
+    palette.selectionBackgroundColor = color(selection, "backgroundColor");
+    palette.selectionAlternateBackgroundColor = color(selection, "alternateBackgroundColor");
+    palette.selectionFocusColor = color(selection, "focusColor");
+    palette.tooltipTextColor = color(tooltip, "textColor");
+    palette.tooltipBackgroundColor = color(tooltip, "backgroundColor");
+    palette.tooltipFocusColor = color(tooltip, "focusColor");
+    return palette;
+}
+
 void WallpaperColorsController::synchronizeVicinae(const QString &source)
 {
     if (!m_vicinaeAvailable || !m_vicinaeSynchronizationEnabled)
@@ -467,7 +556,9 @@ void WallpaperColorsController::synchronizeVicinae(const QString &source)
 
     bool generatedThemes = false;
     bool useLightTheme = false;
-    if (!source.isEmpty())
+    const bool wallpaperPalette = !source.isEmpty() && (m_theme->adaptiveColorSchemeEnabled()
+        || static_cast<MauiStyleType>(m_theme->styleType()) == MauiStyleType::Adaptive);
+    if (wallpaperPalette)
     {
         const QImage image(source);
         const MauiKit::AdaptivePalette palette = MauiKit::AdaptivePalette::fromImage(image);
@@ -487,6 +578,16 @@ void WallpaperColorsController::synchronizeVicinae(const QString &source)
         }
     }
 
+    if (!wallpaperPalette) {
+        const auto palette = vicinaePalette();
+        if (palette.valid) {
+            useLightTheme = palette.backgroundColor.lightness() >= 128;
+            generatedThemes = writeGeneratedVicinaeTheme(palette, QString::fromLatin1(generatedVicinaeDarkThemeId),
+                                                         QStringLiteral("dark"), QStringLiteral("vicinae-dark"))
+                && writeGeneratedVicinaeTheme(palette, QString::fromLatin1(generatedVicinaeLightThemeId),
+                                              QStringLiteral("light"), QStringLiteral("vicinae-light"));
+        }
+    }
     if (!generatedThemes)
         return;
 

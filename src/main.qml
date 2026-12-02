@@ -14,6 +14,31 @@ Maui.ApplicationWindow
     color: "transparent"
     background: null
 
+    property QtObject vicinaeWindowColors: QtObject {
+        Maui.Theme.inherit: false
+        Maui.Theme.colorSet: Maui.Theme.Window
+    }
+    property QtObject vicinaeViewColors: QtObject {
+        Maui.Theme.inherit: false
+        Maui.Theme.colorSet: Maui.Theme.View
+    }
+    property QtObject vicinaeButtonColors: QtObject {
+        Maui.Theme.inherit: false
+        Maui.Theme.colorSet: Maui.Theme.Button
+    }
+    property QtObject vicinaeSelectionColors: QtObject {
+        Maui.Theme.inherit: false
+        Maui.Theme.colorSet: Maui.Theme.Selection
+    }
+    property QtObject vicinaeTooltipColors: QtObject {
+        Maui.Theme.inherit: false
+        Maui.Theme.colorSet: Maui.Theme.Tooltip
+    }
+
+    Component.onCompleted: wallpaperColorsController.setVicinaePaletteSources(
+        vicinaeWindowColors.Maui.Theme, vicinaeViewColors.Maui.Theme, vicinaeButtonColors.Maui.Theme,
+        vicinaeSelectionColors.Maui.Theme, vicinaeTooltipColors.Maui.Theme)
+
     property string currentSection: "general-about"
     property string filterQuery: ""
     property var pendingResetPage: null

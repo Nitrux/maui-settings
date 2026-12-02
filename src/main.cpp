@@ -8,6 +8,8 @@
 #include <QLockFile>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QQmlComponent>
+#include <QScopedPointer>
 #include <QStandardPaths>
 #include <QSurfaceFormat>
 #include <QUrl>
@@ -54,6 +56,57 @@
 
 static constexpr auto SETTINGS_URI = "org.maui.settings";
 
+static int synchronizeVicinaeColorScheme()
+{
+    MauiMan::ThemeManager theme;
+    KdeGlobalsInfo kde;
+    WallpaperColorsController controller(&theme, &kde);
+    if (!controller.vicinaeAvailable() || !controller.vicinaeSynchronizationEnabled())
+        return 0;
+
+    QQmlEngine engine;
+    engine.rootContext()->setContextProperty(QStringLiteral("wallpaperColorsController"), &controller);
+    QQmlComponent component(&engine);
+    component.setData(QByteArrayLiteral(R"qml(import QtQuick
+import org.mauikit.controls as Maui
+
+QtObject {
+    property QtObject vicinaeWindowColors: QtObject {
+        Maui.Theme.inherit: false
+        Maui.Theme.colorSet: Maui.Theme.Window
+    }
+    property QtObject vicinaeViewColors: QtObject {
+        Maui.Theme.inherit: false
+        Maui.Theme.colorSet: Maui.Theme.View
+    }
+    property QtObject vicinaeButtonColors: QtObject {
+        Maui.Theme.inherit: false
+        Maui.Theme.colorSet: Maui.Theme.Button
+    }
+    property QtObject vicinaeSelectionColors: QtObject {
+        Maui.Theme.inherit: false
+        Maui.Theme.colorSet: Maui.Theme.Selection
+    }
+    property QtObject vicinaeTooltipColors: QtObject {
+        Maui.Theme.inherit: false
+        Maui.Theme.colorSet: Maui.Theme.Tooltip
+    }
+
+    Component.onCompleted: wallpaperColorsController.setVicinaePaletteSources(
+        vicinaeWindowColors.Maui.Theme, vicinaeViewColors.Maui.Theme, vicinaeButtonColors.Maui.Theme,
+        vicinaeSelectionColors.Maui.Theme, vicinaeTooltipColors.Maui.Theme)
+
+}
+)qml"), QUrl());
+    const QScopedPointer<QObject> palette(component.create());
+    if (!palette) {
+        qWarning() << "Failed to load the Vicinae synchronization palette" << component.errors();
+        return 1;
+    }
+    controller.synchronizeVicinaeColorScheme();
+    return 0;
+}
+
 Q_DECL_EXPORT int main(int argc, char *argv[])
 {
     QSurfaceFormat format;
@@ -68,6 +121,9 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
     app.setApplicationName(QStringLiteral("maui-settings"));
     app.setOrganizationName(QStringLiteral("Maui"));
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("preferences-system")));
+
+    if (app.arguments().contains(QStringLiteral("--synchronize-vicinae")))
+        return synchronizeVicinaeColorScheme();
 
     QString instanceDirectory =
         QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
