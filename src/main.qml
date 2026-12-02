@@ -299,7 +299,15 @@ Maui.ApplicationWindow
                     {
                         icon.name: shell.sideBar.visible ? "sidebar-collapse" : "sidebar-expand"
                         display: ToolButton.IconOnly
-                        checked: shell.sideBar.visible
+                        id: _sidebarToggleButton
+                        checked: sidebarOpen
+                        property bool sidebarOpen: shell.sideBar.visible
+
+                        Connections {
+                            target: shell.sideBar
+                            function onOpened() { _sidebarToggleButton.sidebarOpen = true }
+                            function onClosed() { _sidebarToggleButton.sidebarOpen = false }
+                        }
                         ToolTip.delay: 1000
                         ToolTip.timeout: 5000
                         ToolTip.visible: hovered
