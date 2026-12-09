@@ -5618,7 +5618,7 @@ msgstr "Ancho del OSD en píxeles"
 # "contextual:3e0686890d78691c5110df270c434d94a202c0268f3ad0efd1f1572a56fae249"]]
 #: src/views/sidebar/desktop_shell/NudgeOsdItem.qml:5
 msgid "On-Screen Display"
-msgstr "pantalla en pantalla"
+msgstr "Visualización en pantalla"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
