@@ -552,9 +552,11 @@ Maui.ScrollColumn
             {
                 Layout.fillWidth: true
                 flat: true
-                label1.text: i18n("GPU temperature device")
+                enabled: root.info && root.info.controlCenterGpuAvailable
+                opacity: enabled ? 1.0 : 0.55
+                label1.text: i18n("GPU device")
                 label1.elide: Text.ElideRight
-                label2.text: i18n("GPU used for the Control Center temperature reading.")
+                label2.text: i18n("GPU used for the Control Center usage, temperature, and VRAM readings.")
                 label2.wrapMode: Text.Wrap
                 template.content: ComboBox
                 {

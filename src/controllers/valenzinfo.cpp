@@ -1,6 +1,8 @@
 #include "valenzinfo.h"
 
 #include <QDir>
+#include <QFile>
+#include <QProcess>
 #include <QStandardPaths>
 #include <QSettings>
 #include <QStringList>
@@ -52,6 +54,94 @@ QString ValenzInfo::launcherCommand() const { return m_launcherCommand; }
 QString ValenzInfo::clipboardCommand() const { return m_clipboardCommand; }
 QString ValenzInfo::controlCenterDiskUsagePath() const { return m_controlCenterDiskUsagePath; }
 QString ValenzInfo::controlCenterGpuTemperatureDevice() const { return m_controlCenterGpuTemperatureDevice; }
+bool ValenzInfo::controlCenterGpuAvailable() const
+{
+    const auto readValue = [](const QString &path) {
+        QFile file(path);
+        if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+            return QString();
+        return QString::fromUtf8(file.readAll()).trimmed();
+    };
+    const QDir drm(QStringLiteral("/sys/class/drm"));
+    QStringList devices;
+    for (const QString &card : drm.entryList({QStringLiteral("card*")}, QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name))
+    {
+        bool validCard = false;
+        card.mid(4).toInt(&validCard);
+        if (!validCard)
+            continue;
+        const QString device = drm.filePath(card + QStringLiteral("/device"));
+        if (readValue(device + QStringLiteral("/boot_vga")) == QStringLiteral("1"))
+            devices.prepend(device);
+        else
+            devices.append(device);
+    }
+    if (devices.isEmpty())
+        return false;
+
+    QString selectedDevice = devices.first();
+    for (const QString &candidate : devices)
+    {
+        if (QDir(candidate).canonicalPath().section(QLatin1Char('/'), -1) == m_controlCenterGpuTemperatureDevice)
+        {
+            selectedDevice = candidate;
+            break;
+        }
+    }
+    if (readValue(selectedDevice + QStringLiteral("/vendor")) == QStringLiteral("0x10de"))
+    {
+        QProcess process;
+        process.start(QStringLiteral("nvidia-smi"),
+            {QStringLiteral("--id=") + QDir(selectedDevice).canonicalPath().section(QLatin1Char('/'), -1),
+             QStringLiteral("--query-gpu=utilization.gpu,temperature.gpu,memory.used,memory.total"),
+             QStringLiteral("--format=csv,noheader,nounits")});
+        if (process.waitForFinished(1000) && process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0)
+        {
+            const QStringList values = QString::fromUtf8(process.readAllStandardOutput()).trimmed().split(QLatin1Char(','));
+            if (values.size() == 4)
+            {
+                bool usageOk = false;
+                bool temperatureOk = false;
+                bool usedOk = false;
+                bool totalOk = false;
+                const int usage = values.at(0).trimmed().toInt(&usageOk);
+                const int temperature = values.at(1).trimmed().toInt(&temperatureOk);
+                const int used = values.at(2).trimmed().toInt(&usedOk);
+                const int total = values.at(3).trimmed().toInt(&totalOk);
+                if ((usageOk && usage >= 0) || (temperatureOk && temperature >= 0)
+                    || (usedOk && totalOk && used >= 0 && total > 0))
+                    return true;
+            }
+        }
+    }
+    else
+    {
+        bool usageOk = false;
+        const int usage = readValue(selectedDevice + QStringLiteral("/gpu_busy_percent")).toInt(&usageOk);
+        if (usageOk && usage >= 0 && usage <= 100)
+            return true;
+        bool usedOk = false;
+        bool totalOk = false;
+        readValue(selectedDevice + QStringLiteral("/mem_info_vram_used")).toULongLong(&usedOk);
+        const quint64 total = readValue(selectedDevice + QStringLiteral("/mem_info_vram_total")).toULongLong(&totalOk);
+        if (usedOk && totalOk && total > 0)
+            return true;
+    }
+    const QDir hwmon(selectedDevice + QStringLiteral("/hwmon"));
+    for (const QString &entry : hwmon.entryList({QStringLiteral("hwmon*")}, QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name))
+    {
+        const QDir sensor(hwmon.filePath(entry));
+        for (const QString &input : sensor.entryList({QStringLiteral("temp*_input")}, QDir::Files, QDir::Name))
+        {
+            bool ok = false;
+            const int temperature = readValue(sensor.filePath(input)).toInt(&ok);
+            if (ok && temperature >= 0)
+                return true;
+        }
+    }
+    return false;
+}
+
 bool ValenzInfo::mprisAlwaysVisible() const { return m_mprisAlwaysVisible; }
 double ValenzInfo::weatherLatitude() const { return m_weatherLatitude; }
 double ValenzInfo::weatherLongitude() const { return m_weatherLongitude; }

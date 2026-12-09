@@ -22,6 +22,7 @@ class ValenzInfo : public QObject
     Q_PROPERTY(QString launcherCommand READ launcherCommand WRITE setLauncherCommand NOTIFY settingsChanged)
     Q_PROPERTY(QString clipboardCommand READ clipboardCommand WRITE setClipboardCommand NOTIFY settingsChanged)
     Q_PROPERTY(QString controlCenterDiskUsagePath READ controlCenterDiskUsagePath WRITE setControlCenterDiskUsagePath NOTIFY settingsChanged)
+    Q_PROPERTY(bool controlCenterGpuAvailable READ controlCenterGpuAvailable NOTIFY settingsChanged)
     Q_PROPERTY(QString controlCenterGpuTemperatureDevice READ controlCenterGpuTemperatureDevice WRITE setControlCenterGpuTemperatureDevice NOTIFY settingsChanged)
     Q_PROPERTY(bool mprisAlwaysVisible READ mprisAlwaysVisible WRITE setMprisAlwaysVisible NOTIFY settingsChanged)
     Q_PROPERTY(double weatherLatitude READ weatherLatitude WRITE setWeatherLatitude NOTIFY settingsChanged)
@@ -49,6 +50,7 @@ public:
     QString clipboardCommand() const;
     QString controlCenterDiskUsagePath() const;
     QString controlCenterGpuTemperatureDevice() const;
+    bool controlCenterGpuAvailable() const;
     bool mprisAlwaysVisible() const;
     double weatherLatitude() const;
     double weatherLongitude() const;

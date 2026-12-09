@@ -339,3 +339,6 @@ if(NOT TARGET uninstall)
 endif()
 
 qt_finalize_target(${APP_NAME})
+
+# Generated translation catalogs.
+include("${CMAKE_CURRENT_SOURCE_DIR}/translations/Translations.cmake" OPTIONAL)

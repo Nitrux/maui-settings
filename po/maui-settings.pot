@@ -1,0 +1,4810 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the maui-settings package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: maui-settings\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/maui-settings/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:114
+msgid "%1 (not detected)"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:469
+msgid "%1 V"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:458
+msgid "%1 Wh of %2 Wh"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:457
+msgid "%1 Wh of %2 Wh • %3 Wh design"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:882
+msgid "%1 enrolled fingerprint"
+msgid_plural "%1 enrolled fingerprints"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:26
+msgid "%1 h"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:26
+msgid "%1 h %2 min"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:232
+msgid "%1 is selected and will be applied after restarting."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:27
+msgid "%1 min"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:134
+msgid "%1 remaining"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:133
+msgid "%1 until fully charged"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:1061
+msgid "%1 • %2% signal"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1285
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:445
+msgid "%1%"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:444
+msgid "%1% • %2"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1182
+msgid ", "
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1283
+msgid "100%"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:669
+msgid "A descriptive name for this rule."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3121
+msgid "A palette and interface sample using the selected scheme."
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:267
+#: src/views/sidebar/security_login/GreeterPage.qml:206
+#: src/views/sidebar/security_login/LockScreenPage.qml:219
+msgid "A preview of the selected wallpaper."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2979
+msgid "A sample of Qt Widgets rendered with the selected style."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3021
+msgid "A sample of pointers rendered from the selected theme."
+msgstr ""
+
+#: src/main.cpp:216
+msgid "A simple settings shell built with MauiKit."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:108
+msgid "A simple view of the connected monitor positions."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3069
+msgid "A small sample of icons rendered from the selected theme."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:168
+msgid "AC adapter"
+msgstr ""
+
+#: src/main.qml:163 src/main.qml:571 src/views/sidebar/general/AboutItem.qml:5
+#: src/views/sidebar/general/AboutPage.qml:45
+msgid "About"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3486
+#: src/views/sidebar/general/AccessibilityPage.qml:473
+#: src/views/sidebar/general/SystemPage.qml:282
+#: src/views/sidebar/general/SystemPage.qml:355
+msgid "Accept"
+msgstr ""
+
+#: src/main.qml:197 src/views/sidebar/general/AccessibilityItem.qml:5
+#: src/views/sidebar/general/AccessibilityPage.qml:76
+msgid "Accessibility"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:713
+msgid "Action"
+msgstr ""
+
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:272
+msgid "Action timeout"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:748
+msgid "Actions"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:12
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:18
+msgid "Active screen"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:307
+msgid "Active window opacity"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:359
+msgid "Adaptive"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:178
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:734
+#: src/views/sidebar/general/SystemPage.qml:130
+#: src/views/sidebar/security_login/AutostartPage.qml:94
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:123
+msgid "Add"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:116
+msgid "Add Association"
+msgstr ""
+
+#: src/views/sidebar/security_login/AutostartPage.qml:59
+msgid "Add Autostart Command"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:667
+msgid "Add Device"
+msgstr ""
+
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:63
+msgid "Add Environment Variable"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:668
+msgid "Add Keybind"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:117
+msgid "Add User"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:633
+msgid "Add Window Rule"
+msgstr ""
+
+#: src/views/sidebar/security_login/AutostartPage.qml:193
+msgid "Add a command to run it when the desktop session starts."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:592
+msgid "Add a device with the + button in the header."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:586
+msgid "Add a rule with the + button in the header."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:630
+msgid "Add a shortcut with the + button in the header."
+msgstr ""
+
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:225
+msgid "Add a variable to export it in the Hyprland session."
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:269
+msgid "Add an association below to create the Default Applications group."
+msgstr ""
+
+#: src/main.qml:347
+msgid "Add association"
+msgstr ""
+
+#: src/main.qml:508
+msgid "Add autostart command"
+msgstr ""
+
+#: src/main.qml:538
+msgid "Add environment variable"
+msgstr ""
+
+#: src/main.qml:462
+msgid "Add input device or keybind"
+msgstr ""
+
+#: src/main.qml:481
+msgid "Add user"
+msgstr ""
+
+#: src/main.qml:443
+msgid "Add window rule"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:413
+msgid "Adjust pointer sensitivity from -1.0 to 1.0."
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:208
+msgid "Adjust the environment values passed to the application."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:299
+msgid "Adjust the opacity used for active and inactive windows."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:184
+msgid "Administrator"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:203
+msgid "Aggregate charge level and discharge rate history."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1200
+msgid "All fingerprints for this account will be deleted."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:351
+msgid "All input devices are hidden"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:187
+msgid "All output devices are hidden"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:100
+msgid "All outputs"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:12
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:18
+msgid "All screens"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:168
+msgid "Allow"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:114
+msgid "Allow %1 to pair with this computer?"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:107
+msgid "Allow %1 to use Bluetooth service %2?"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:917
+msgid "Allow custom styling"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:256
+msgid "Allow future connections without another authorization prompt."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:185
+msgid "Allow this account to perform administrative tasks."
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:434
+msgid "Allow this computer to communicate with Bluetooth devices."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:538
+msgid "Allow this computer to join wireless networks."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:878
+msgid "Allow visual effects such as blur and animations."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:864
+msgid "Always show media controls"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1327
+msgid "Angle of the active border color gradient in degrees."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:494
+msgid "Animate window, border, fade, and workspace transitions."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:483
+msgid "Animations"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:30
+msgid "App ID"
+msgstr ""
+
+#: src/views/sidebar/appearance/AppearanceGroup.qml:8
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:68
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:68
+#: src/views/sidebar/security_login/GreeterPage.qml:304
+#: src/views/sidebar/security_login/LockScreenPage.qml:317
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:71
+msgid "Appearance"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:375
+msgid "Application Audio"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultAppsPage.qml:26
+msgid "Application menu"
+msgstr ""
+
+#: src/views/sidebar/applications/ApplicationsGroup.qml:8
+msgid "Applications"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:541
+msgid "Applications will appear here while they use audio."
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:178
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:734
+#: src/views/sidebar/general/SystemPage.qml:230
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:753
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:343
+#: src/views/sidebar/security_login/AutostartPage.qml:94
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:123
+msgid "Apply"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:390
+msgid "Apply blur effects to windows and layer-shell surfaces."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1737
+msgid "Apply the MauiKit theme, font, and icon theme to Vicinae."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:230
+msgid "Applying the selected graphics mode. This may take a moment."
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:241
+msgid "Architecture"
+msgstr ""
+
+#: src/main.qml:187 src/views/sidebar/hardware_sound/AudioItem.qml:5
+#: src/views/sidebar/hardware_sound/AudioPage.qml:35
+msgid "Audio"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1417
+msgid "Audio source"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:376
+msgid "Audio streams currently connected to PipeWire."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:853
+msgid "Authentication"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:360
+msgid "Auto"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:558
+msgid "Auto-hide"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:595
+msgid "Auto-hide delay"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:333
+#: src/views/sidebar/connectivity/NetworkPage.qml:338
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:15
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:27
+#: src/views/sidebar/security_login/GreeterPage.qml:850
+#: src/views/sidebar/security_login/GreeterPage.qml:851
+#: src/views/sidebar/security_login/LockScreenPage.qml:114
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:153
+msgid "Automatic"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:333
+#: src/views/sidebar/connectivity/NetworkPage.qml:338
+msgid "Automatic (addresses only)"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:181
+msgid "Automatic mode lets hyprscreend manage monitor modes and scaling."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:550
+msgid "Automatic timezone lookup"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1697
+msgid "Automatically applies wallpaper colors to KDE applications."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:1132
+msgid "Automatically lock the session after the configured period."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:182
+msgid ""
+"Automatically tile newly opened windows. Disable to open them floating."
+msgstr ""
+
+#: src/main.qml:205 src/views/sidebar/security_login/AutostartItem.qml:5
+#: src/views/sidebar/security_login/AutostartPage.qml:110
+msgid "Autostart"
+msgstr ""
+
+#: src/views/sidebar/security_login/AutostartPage.qml:219
+msgid "Autostart Status"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:661
+msgid "Available Devices"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:1027
+msgid "Available WiFi Networks"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:267
+msgid "Available input • %1"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:110
+msgid "Available output • %1"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:690
+msgid "Available • %1"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:689
+msgid "Available • RSSI %1 dBm"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:145
+#: src/views/sidebar/general/SystemPage.qml:232
+msgid "Avatar"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:847
+#: src/views/sidebar/security_login/LockScreenPage.qml:785
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:121
+msgid "Avatar image"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1144
+msgid "Back"
+msgstr ""
+
+#: src/main.qml:165 src/views/sidebar/appearance/BackgroundItem.qml:5
+#: src/views/sidebar/appearance/BackgroundPage.qml:218
+msgid "Background"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:604
+#: src/views/sidebar/security_login/LockScreenPage.qml:643
+msgid "Background blur"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:641
+#: src/views/sidebar/security_login/LockScreenPage.qml:677
+msgid "Background overlay"
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:714
+msgid "Background overlay opacity as a percentage."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1258
+msgid "Balance recording quality and resource usage."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1287
+msgid "Balanced"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:164
+msgid "Balanced up to"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:202
+msgid "Bar height"
+msgstr ""
+
+#: src/main.qml:189 src/views/sidebar/hardware_sound/BatteryItem.qml:5
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:73
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:168
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:499
+msgid "Battery"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:431
+msgid "Battery Details"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:202
+msgid "Battery History"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:98
+msgid "Battery charge level and estimated time remaining."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:440
+msgid "Battery health"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:961
+#: src/views/sidebar/security_login/LockScreenPage.qml:941
+msgid "Battery indicator"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:188
+msgid "Battery percentage at which performance is selected."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:144
+msgid "Battery percentage at which power saver is selected."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:166
+msgid "Battery percentage below which balanced remains selected."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:427
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:286
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:224
+msgid "Behavior"
+msgstr ""
+
+#: src/main.qml:183 src/views/sidebar/connectivity/BluetoothItem.qml:5
+#: src/views/sidebar/connectivity/BluetoothPage.qml:349
+msgid "Bluetooth"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:372
+msgid "Bluetooth Devices"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:420
+msgid "Bluetooth device name"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:71
+msgid "Bluetooth error"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:92
+msgid "Bluetooth pairing request"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:91
+msgid "Bluetooth service request"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:36
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:379
+msgid "Blur"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:438
+msgid "Blur passes"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:36
+msgid "Blur popups"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:410
+msgid "Blur size"
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:645
+msgid "Blur the selected wallpaper behind the lock screen."
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:606
+msgid "Blur the selected wallpaper behind the login controls."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3336
+msgid "Border Color Gradient"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1291
+msgid "Border color"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1324
+msgid "Border color direction"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1227
+msgid "Border size"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:120
+msgid "Bottom layer-shell margin in pixels"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:286
+msgid "Bottom layer-shell margin in pixels."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:227
+msgid "Bottom offset"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:118
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:284
+msgid "Bottom spacing"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:489
+msgid "Brightness step"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3172
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:28
+msgid "Button"
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:231
+msgid "CPU model"
+msgstr ""
+
+#: src/main.qml:181
+msgid "Cache"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3481
+#: src/views/sidebar/applications/DefaultsPage.qml:94
+#: src/views/sidebar/applications/DefaultsPage.qml:173
+#: src/views/sidebar/connectivity/BluetoothPage.qml:289
+#: src/views/sidebar/connectivity/NetworkPage.qml:187
+#: src/views/sidebar/connectivity/NetworkPage.qml:303
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:611
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:729
+#: src/views/sidebar/general/AccessibilityPage.qml:468
+#: src/views/sidebar/general/SystemPage.qml:125
+#: src/views/sidebar/general/SystemPage.qml:230
+#: src/views/sidebar/general/SystemPage.qml:246
+#: src/views/sidebar/general/SystemPage.qml:277
+#: src/views/sidebar/general/SystemPage.qml:350
+#: src/views/sidebar/general/SystemPage.qml:1145
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:644
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:750
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:337
+#: src/views/sidebar/security_login/AutostartPage.qml:89
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:118
+msgid "Cancel"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:22
+msgid "Celsius"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:34
+msgid "Center"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:159
+#: src/views/sidebar/connectivity/NetworkPage.qml:165
+msgid "Certificate password"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:307
+msgid "Change Graphics Mode"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1395
+msgid "Change PIN"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:864
+#: src/views/sidebar/general/SystemPage.qml:910
+#: src/views/sidebar/general/SystemPage.qml:929
+msgid "Change Password"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:910
+msgid "Change Password for %1"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:862
+msgid "Change the sign-in password for a local account."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:329
+msgid ""
+"Changing the graphics mode modifies system startup configuration and "
+"requires a restart. Continue?"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:97
+msgid "Charge Level"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:488
+msgid "Charge cycles"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:384
+msgid "Charge level"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:38
+msgid "Charging"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:465
+#: src/views/sidebar/applications/DefaultsPage.qml:163
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1149
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1197
+#: src/views/sidebar/general/SystemPage.qml:149
+#: src/views/sidebar/general/SystemPage.qml:232
+#: src/views/sidebar/security_login/GreeterPage.qml:496
+#: src/views/sidebar/security_login/GreeterPage.qml:883
+#: src/views/sidebar/security_login/LockScreenPage.qml:506
+#: src/views/sidebar/security_login/LockScreenPage.qml:817
+msgid "Choose"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3370
+#: src/views/sidebar/appearance/ThemePage.qml:3407
+#: src/views/sidebar/appearance/ThemePage.qml:3444
+msgid "Choose a preset or enter a hex color."
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:356
+#: src/views/sidebar/security_login/LockScreenPage.qml:369
+msgid "Choose a separate wallpaper below."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:225
+msgid "Choose an XKB layout code; this is not a locale or UTF-8 value."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:302
+msgid "Choose an available refresh rate for the selected resolution."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:275
+msgid "Choose an available resolution for the selected display."
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:366
+msgid ""
+"Choose an installed wallpaper or an image from your Pictures folder. You can"
+" also browse for another file."
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:476
+msgid "Choose an output, or apply the wallpaper to all outputs."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:333
+msgid "Choose automatic addressing or enter a fixed IPv4 address below."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:75
+msgid ""
+"Choose automatic display management or configure each monitor manually."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:338
+msgid "Choose automatic, manual, or disabled IPv6 addressing."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1111
+msgid "Choose capture locations and recording options for toma."
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:100
+msgid ""
+"Choose how items are activated and vertical scroll bars are positioned."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:546
+msgid "Choose how many fingers trigger window movement."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:474
+msgid "Choose how many fingers trigger workspace navigation."
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:173
+msgid ""
+"Choose how the application can access its home and system configuration "
+"files."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1380
+msgid "Choose how to manage your PIN."
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultAppsPage.qml:61
+msgid "Choose the applications used by core desktop actions."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:318
+msgid "Choose the background and configure the date and time."
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:305
+msgid "Choose the background, clock formats, theme, and visual effects."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:618
+msgid "Choose the calendar date."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:714
+msgid "Choose the compositor behavior for matching surfaces."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1218
+msgid "Choose the enrolled fingerprint to remove."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1218
+msgid "Choose the finger you will scan."
+msgstr ""
+
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:72
+msgid "Choose the icon style and avatar used by the logout menu."
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:752
+msgid "Choose the initial Wayland session and configure user presentation."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:220
+msgid "Choose the keyboard layout and XKB options used by Hyprland."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:724
+msgid "Choose the name used to identify this computer on the network."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:850
+msgid "Choose the status information shown while the session is locked."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:174
+msgid "Choose the tiling layout and the space around windows."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:662
+msgid "Choose the time."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:457
+msgid "Choose the timezone used by the system clock."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:398
+msgid "Choose when pointer movement changes the focused window."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:178
+msgid "Choose where Marina appears and how its surface is sized."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2568
+msgid ""
+"Choose whether GTK applications prefer the default, dark, or light theme."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:648
+msgid "Choose whether this rule applies to a window or layer."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:682
+msgid "Choose whether to add a keybind or a device override."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:946
+msgid "Choose whose password to change."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:30
+msgid "Class"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:28
+msgid "Click"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:699
+msgid "Click the recorder, press the combination, and release the keys."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:704
+msgid "Click to record"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:797
+msgid "Clipboard command"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:153
+msgid "Close"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3099
+msgid "Color Scheme Preview"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1626
+msgid "Color scheme"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:477
+msgid "Color scheme used when Dark mode is disabled in Valenz."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:517
+msgid "Color scheme used when Dark mode is enabled in Valenz."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:276
+msgid "Comma-separated XKB options, if required."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:715
+#: src/views/sidebar/security_login/AutostartPage.qml:72
+msgid "Command"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:799
+msgid "Command launched by the clipboard action."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:759
+msgid "Command launched by the launcher action."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:652
+msgid "Command launched by the power action."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:692
+msgid "Command launched by the settings action."
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultAppsPage.qml:22
+msgid "Command used to browse files and folders."
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultAppsPage.qml:32
+msgid "Command used to lock the current session."
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultAppsPage.qml:17
+msgid "Command used to open a terminal."
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultAppsPage.qml:27
+msgid "Command used to open the application launcher."
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultAppsPage.qml:37
+msgid "Command used to open web links."
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:138
+msgid "Common access"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:733
+msgid "Computer name"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1314
+msgid "Configure"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2627
+msgid "Configure GTK font rendering, scaling, and sound behavior."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2272
+msgid "Configure GTK themes, icons, cursors, fonts, and theme preferences."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:604
+msgid "Configure MauiKit and desktop integration."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:226
+msgid "Configure User"
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:77
+msgid ""
+"Configure interaction preferences shared by MauiKit and KDE applications."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:203
+msgid "Configure keyboard, pointer, touchpad, and compositor shortcuts."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:428
+msgid "Configure launcher shortcuts and when the dock hides."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:69
+msgid "Configure launcher sizing and spacing from the screen edge."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:574
+msgid "Configure sensitivity for specific input devices."
+msgstr ""
+
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:225
+msgid "Configure session details and action timing."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:426
+msgid "Configure the Control Center presentation and actions."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:219
+msgid "Configure the OSD position on the active screen."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1219
+msgid "Configure the appearance of windows in Hyprland."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:749
+msgid "Configure the commands launched by the bar action buttons."
+msgstr ""
+
+#: src/views/sidebar/security_login/AutostartPage.qml:138
+msgid "Configure the commands used during session startup."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:149
+msgid "Configure the compositor."
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:207
+msgid "Configure the daytime and nighttime profiles."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:129
+msgid "Configure the desktop bar."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:45
+msgid "Configure the desktop dock."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1898
+msgid "Configure the fonts."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:69
+msgid "Configure the icon source and OSD dimensions."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:181
+msgid "Configure the lock screen."
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:168
+msgid "Configure the login screen."
+msgstr ""
+
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:47
+msgid "Configure the logout menu."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:856
+msgid "Configure the media controls shown in the bar."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:45
+msgid "Configure the on-screen display."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:434
+msgid ""
+"Configure the system hostname, locale, timezone, clock, and user accounts."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:777
+msgid "Configure the user identity shown on the lock screen."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:82
+msgid "Configure thresholds that affect the system's performance."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:1089
+msgid "Configure timing values used by the session lock integration."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:812
+msgid "Configure user"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:287
+msgid "Configure visibility and animation timing."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:416
+msgid "Configured mode: %1"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:416
+msgid "Configured monitor entry"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1445
+msgid "Confirm PIN"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1029
+msgid "Confirm password"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:594
+#: src/views/sidebar/connectivity/NetworkPage.qml:198
+#: src/views/sidebar/connectivity/NetworkPage.qml:309
+#: src/views/sidebar/connectivity/NetworkPage.qml:483
+#: src/views/sidebar/connectivity/NetworkPage.qml:753
+#: src/views/sidebar/connectivity/NetworkPage.qml:939
+#: src/views/sidebar/connectivity/NetworkPage.qml:1094
+msgid "Connect"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:135
+msgid "Connect a battery to see its status."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:497
+msgid "Connect an Ethernet adapter or cable to use a wired network."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:348
+msgid "Connect automatically"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:1133
+msgid "Connect once before editing this saved profile."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:252
+msgid "Connect to %1"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:727
+msgid "Connect to imported NetworkManager VPN profiles."
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:530
+msgid "Connect to or manage devices paired with this computer."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:883
+msgid ""
+"Connect to saved Wi-Fi profiles without searching the changing available-"
+"network list."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:745
+#: src/views/sidebar/connectivity/NetworkPage.qml:900
+msgid "Connected"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:560
+#: src/views/sidebar/connectivity/NetworkPage.qml:450
+msgid "Connected • %1"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:809
+#: src/views/sidebar/connectivity/NetworkPage.qml:1058
+msgid "Connected • %1 • %2% signal"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:558
+msgid "Connected • %1 • Battery %2%"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:449
+msgid "Connected • %1 • IP address %2"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:747
+#: src/views/sidebar/connectivity/NetworkPage.qml:902
+#: src/views/sidebar/connectivity/NetworkPage.qml:939
+msgid "Connecting"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:452
+msgid "Connecting • %1"
+msgstr ""
+
+#: src/views/sidebar/connectivity/ConnectivityGroup.qml:8
+msgid "Connectivity"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:79
+msgid "Contain"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1217
+msgid "Container used for recordings."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:425
+msgid "Control Center"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:394
+msgid "Control pointer focus behavior, sensitivity, and touchpad scrolling."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:153
+msgid "Control the bar size, screen placement, and layer-shell margins."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:380
+msgid "Control the blur applied behind transparent surfaces."
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:953
+msgid "Control the information shown alongside the login controls."
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:139
+msgid ""
+"Control the permissions most applications use for networking, sound, "
+"devices, and display output."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:524
+msgid "Control the wireless radio and scan for networks."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:439
+msgid "Controls"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2682
+msgid "Controls how GTK smooths rendered text."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2179
+msgid "Controls how KDE and MauiKit smooth rendered text."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2140
+#: src/views/sidebar/appearance/ThemePage.qml:2638
+msgid "Controls how glyphs are aligned to the pixel grid."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2218
+#: src/views/sidebar/appearance/ThemePage.qml:2726
+msgid "Controls the RGB order used for subpixel rendering."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1393
+msgid "Corner radius"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:961
+msgid "Corner radius for surfaces and controls."
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:295
+msgid "Could Not Update Defaults"
+msgstr ""
+
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:251
+msgid "Could Not Update Environment"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:78
+msgid "Cover"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:554
+msgid "Cover, contain, tile, or fill."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:688
+msgid ""
+"Create a NetworkManager VPN profile from an OpenVPN configuration file."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:140
+msgid ""
+"Create a local user account. Administrator accounts require a password."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1629
+msgid "Current KDE-spec color scheme."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1407
+msgid "Current PIN"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:795
+msgid "Current WiFi Network"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3003
+msgid "Cursor Theme Preview"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1837
+#: src/views/sidebar/appearance/ThemePage.qml:2478
+msgid "Cursor size"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1773
+#: src/views/sidebar/appearance/ThemePage.qml:2413
+msgid "Cursor theme"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:643
+msgid "DNS encryption"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:358
+msgid "Dark"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:515
+msgid "Dark color scheme"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:617
+msgid "Date"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:608
+msgid "Date and Time"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:554
+#: src/views/sidebar/security_login/LockScreenPage.qml:562
+msgid "Date format"
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:298
+msgid "Daytime identity mode"
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:248
+msgid "Daytime profile starts"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:86
+#: src/views/sidebar/appearance/ThemePage.qml:367
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:269
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:339
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:374
+msgid "Default"
+msgstr ""
+
+#: src/main.qml:179 src/views/sidebar/applications/DefaultAppsItem.qml:5
+#: src/views/sidebar/applications/DefaultAppsPage.qml:58
+msgid "Default Applications"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:760
+msgid "Default Wayland session"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:52
+msgid "Default audio source"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1906
+msgid "Default font"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:267
+msgid "Default input • %1"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:110
+msgid "Default output • %1"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:491
+msgid "Default percentage changed by brightness shortcuts."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:450
+msgid "Default percentage changed by volume shortcuts."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:246
+msgid "Delete"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:242
+msgid "Delete User"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:247
+msgid "Delete the user account %1 and its home directory?"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:812
+msgid "Delete user"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:153
+msgid "Deny"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:685
+msgid "Derive the full MauiKit palette from the selected wallpaper."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:178
+msgid "Desklock Settings"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/DesktopShellGroup.qml:8
+msgid "Desktop"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultAppsPage.qml:85
+msgid "Desktop Applications"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:152
+msgid "Desktop Bar"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:146
+msgid "Desktop File or Executable"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1447
+msgid "Desktop Integration"
+msgstr ""
+
+#: src/main.cpp:221
+msgid "Developer"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:27
+msgid "Device"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:124
+msgid "Device address: %1"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:469
+msgid "Device discovery"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:214
+#: src/views/sidebar/connectivity/BluetoothPage.qml:246
+#: src/views/sidebar/connectivity/BluetoothPage.qml:383
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:724
+msgid "Device name"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:574
+msgid "Devices"
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:1175
+msgid "Dim screen timeout"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:338
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:28
+msgid "Disabled"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3264
+msgid "Disabled text"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:403
+msgid "Discharge rate"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:40
+msgid "Discharging"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:594
+#: src/views/sidebar/connectivity/NetworkPage.qml:483
+#: src/views/sidebar/connectivity/NetworkPage.qml:753
+#: src/views/sidebar/connectivity/NetworkPage.qml:839
+#: src/views/sidebar/connectivity/NetworkPage.qml:939
+#: src/views/sidebar/connectivity/NetworkPage.qml:1094
+msgid "Disconnect"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:748
+msgid "Disconnected"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:453
+msgid "Disconnected • %1"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:610
+msgid "Disk usage path"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:303
+#: src/views/sidebar/security_login/AutostartPage.qml:228
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:260
+msgid "Dismiss"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:213
+msgid "Display"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:107
+msgid "Display Arrangement"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:177
+msgid "Display Management"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:67
+#: src/views/sidebar/hardware_sound/AudioPage.qml:223
+msgid "Display devices hidden with the Hide action."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:295
+msgid "Display duration"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1591
+msgid "Display icons beside actions in application menus."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:1268
+msgid "Display off timeout"
+msgstr ""
+
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:235
+msgid "Display the current system uptime in the logout menu."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:611
+msgid "Display the formatted date using lowercase letters."
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:811
+msgid "Display user avatar images in the account list."
+msgstr ""
+
+#: src/main.qml:191 src/views/sidebar/hardware_sound/DisplaysItem.qml:5
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:72
+msgid "Displays"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:229
+msgid "Distance from the bottom edge in pixels."
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:78
+msgid "Distribution"
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:70
+msgid "Distribution and session details."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaItem.qml:5
+msgid "Dock"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:329
+msgid "Dock height"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:284
+msgid "Dock width"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:171
+#: src/views/sidebar/general/SystemPage.qml:1143
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:241
+msgid "Done"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:643
+#: src/views/sidebar/security_login/LockScreenPage.qml:679
+msgid "Draw a theme-colored overlay above the wallpaper."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:26
+msgid "Dwindle"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:322
+msgid "Edit %1"
+msgstr ""
+
+#: src/views/sidebar/security_login/AutostartPage.qml:59
+msgid "Edit Autostart Command"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:200
+msgid "Edit Bluetooth Device"
+msgstr ""
+
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:64
+msgid "Edit Environment Variable"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:243
+msgid "Edit association"
+msgstr ""
+
+#: src/views/sidebar/security_login/AutostartPage.qml:167
+msgid "Edit command"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:587
+msgid "Edit device"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:622
+msgid "Edit keybind"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:564
+msgid "Edit rule"
+msgstr ""
+
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:199
+msgid "Edit variable"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:234
+msgid "Email"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:12
+msgid "Emoji icons"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:44
+msgid "Empty"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:114
+msgid "Enable Automatic mode"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:431
+msgid "Enable Bluetooth"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:833
+msgid "Enable CSD"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:188
+#: src/views/sidebar/hardware_sound/AudioPage.qml:352
+msgid "Enable Show hidden devices to display them."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:533
+msgid "Enable WiFi"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:492
+msgid "Enable animations"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:190
+msgid "Enable automatic display management"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:107
+msgid ""
+"Enable automatic profile changes while keeping battery notifications active."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:388
+msgid "Enable blur"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:875
+msgid "Enable effects"
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:1130
+msgid "Enable idle lock"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:768
+msgid "Enable or disable the splash text overlay."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2816
+msgid "Enable sounds for GTK interface events."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2860
+msgid "Enable sounds for input feedback."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:181
+msgid "Enable tiling"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:484
+msgid "Enable transitions when windows and workspaces change."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3406
+msgid "End Color"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:453
+msgid "Energy"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1189
+msgid "Enroll Fingerprint"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1182
+msgid "Enrolled: %1"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:339
+msgid ""
+"Enter IPv6 addresses using address/prefix notation, such as 2001:db8::20/64."
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:147
+msgid "Enter a desktop file ID or select an executable."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1427
+msgid "Enter a new numeric PIN."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:977
+msgid "Enter a new sign-in password."
+msgstr ""
+
+#: src/views/sidebar/security_login/AutostartPage.qml:73
+msgid ""
+"Enter one command or command chain to run as a user service during the "
+"desktop session."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:334
+msgid ""
+"Enter one or more addresses using address/prefix notation, such as "
+"192.168.1.20/24."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1408
+msgid "Enter the PIN you use now."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:716
+msgid "Enter the command or dispatcher run by this shortcut."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:121
+msgid ""
+"Enter the credentials required to connect to %1. These credentials are not "
+"saved."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1446
+msgid "Enter the new PIN again."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1030
+msgid "Enter the new password again."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:283
+msgid "Enter the password for %1."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:699
+msgid "Enter the regular expression or namespace to match."
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:113
+msgid "Enter this passkey on %1 to complete pairing."
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:207
+msgid "Environment"
+msgstr ""
+
+#: src/main.qml:207
+#: src/views/sidebar/security_login/EnvironmentVariablesItem.qml:5
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:140
+msgid "Environment Variables"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:430
+msgid "Ethernet interfaces and saved wired connections."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2813
+msgid "Event sounds"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultAppsPage.qml:146
+msgid "Executable or command"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:339
+msgid "Fade-in duration in milliseconds."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:381
+msgid "Fade-out duration in milliseconds."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:22
+msgid "Fahrenheit"
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:172
+msgid "File access"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultAppsPage.qml:21
+msgid "File manager"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:612
+msgid "Filesystem path represented by the storage indicator."
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:81
+msgid "Fill"
+msgstr ""
+
+#: src/views/Sidebar.qml:168
+msgid "Filter modules"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1217
+msgid "Finger to enroll"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1217
+msgid "Finger to remove"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1177
+msgid "Fingerprint action"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1296
+msgid "Fingerprint added."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1180
+msgid "Fingerprint list unavailable."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:880
+#: src/views/sidebar/general/SystemPage.qml:1080
+#: src/views/sidebar/general/SystemPage.qml:1232
+msgid "Fingerprints"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1080
+msgid "Fingerprints for %1"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:474
+msgid "Fingers"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:552
+msgid "Fit mode"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:32
+msgid "Five fingers"
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:20
+msgid "Flatpak Applications"
+msgstr ""
+
+#: src/main.qml:209
+#: src/views/sidebar/security_login/FlatpakPermissionsItem.qml:5
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:124
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:250
+msgid "Flatpak Permissions"
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:252
+msgid "Flatpak is not available on this system."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:34
+msgid "Float"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:398
+msgid "Focus follows pointer"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:34
+msgid "Focus on activate"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1359
+msgid "Follow MauiKit radius"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1294
+msgid "Follow the active theme colors by default, or configure custom colors."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2524
+msgid "Font"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2176
+#: src/views/sidebar/appearance/ThemePage.qml:2679
+msgid "Font antialiasing"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2137
+#: src/views/sidebar/appearance/ThemePage.qml:2635
+msgid "Font hinting"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2527
+msgid "Font used by GTK applications, for example Noto Sans 10."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2094
+msgid "Font used by KDE for code and fixed-width text."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2048
+msgid "Font used by KDE for secondary text."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1955
+msgid "Font used in KDE application menus."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2001
+msgid "Font used in KDE application toolbars."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1897
+msgid "Fonts"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:131
+msgid "For example: text/plain or x-scheme-handler/https."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:389
+msgid "Forget"
+msgstr ""
+
+#: src/main.qml:195
+msgid "Form Factor"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:30
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:32
+msgid "Four fingers"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1299
+msgid "Frames captured per second."
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:136
+msgid "Framework and toolkit versions in this computer."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:171
+msgid "Full name"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:177
+msgid "Full name (optional)"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:42
+msgid "Fully charged"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:557
+msgid "GPU device"
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:180
+msgid "GPU devices information and details."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:559
+msgid "GPU used for the Control Center usage, temperature, and VRAM readings."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2271
+msgid "GTK Appearance"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2626
+msgid "GTK Details"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2902
+msgid "GTK Theme Preview"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2280
+msgid "GTK theme"
+msgstr ""
+
+#: src/main.qml:211 src/views/sidebar/general/GeneralGroup.qml:8
+msgid "General"
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:179
+msgid "Graphics"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:226
+msgid "Graphics Mode"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:75
+msgid "Graphics mode error"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:228
+msgid "Graphics mode switching is unavailable on this system."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:248
+msgid "Graphics mode unavailable"
+msgstr ""
+
+#: src/main.qml:199 src/views/sidebar/security_login/GreeterItem.qml:5
+#: src/views/sidebar/security_login/GreeterPage.qml:75
+msgid "Greeter"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/HardwareSoundGroup.qml:8
+msgid "Hardware and Sound"
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:223
+msgid "Hardware and memory details."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:159
+msgid "Height"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3387
+#: src/views/sidebar/appearance/ThemePage.qml:3424
+#: src/views/sidebar/appearance/ThemePage.qml:3461
+msgid "Hex"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:560
+msgid "Hide Marina until the pointer reaches its screen edge."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:379
+msgid "Hide animation"
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:1097
+msgid "Hide cursor"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:175
+#: src/views/sidebar/hardware_sound/AudioPage.qml:338
+msgid "Hide device"
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:1099
+msgid "Hide the pointer while the lock screen is active."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1287
+msgid "High"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:358
+msgid "History will appear after the first sample."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:438
+msgid "Hold Super to show numbered badges and launch pinned applications."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:723
+msgid "Hostname"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:28
+msgid "Hover"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:15
+msgid "Hybrid"
+msgstr ""
+
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:167
+msgid "Hyprland Evironment"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:146
+msgid "Hyprland Settings"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:758
+msgid "Hyprpaper global behavior toggles."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:504
+msgid "IANA timezone"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:905
+msgid "IPC"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:336
+msgid "IPv4 DNS servers"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:334
+msgid "IPv4 addresses"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:334
+msgid "IPv4 addresses (address/prefix)"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:333
+msgid "IPv4 configuration"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:335
+msgid "IPv4 gateway"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:337
+msgid "IPv4 search domains"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:341
+msgid "IPv6 DNS servers"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:339
+msgid "IPv6 addresses"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:339
+msgid "IPv6 addresses (address/prefix)"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:338
+msgid "IPv6 configuration"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:340
+msgid "IPv6 gateway"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:342
+msgid "IPv6 search domains"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3051
+msgid "Icon Theme Preview"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1008
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:77
+msgid "Icon size"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:77
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:434
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:80
+msgid "Icon style"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1520
+#: src/views/sidebar/appearance/ThemePage.qml:2348
+msgid "Icon theme"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2351
+msgid "Icons used by GTK applications."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:1217
+msgid "Idle lock timeout"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:36
+msgid "Ignore alpha"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:716
+msgid "Import"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:685
+msgid "Import OpenVPN connection"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:769
+msgid "Import an OpenVPN configuration file to add a VPN profile."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3443
+msgid "Inactive Border Color"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:334
+msgid "Inactive window opacity"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1383
+msgid "Include audio from the selected source in recordings."
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:313
+#: src/views/sidebar/security_login/LockScreenPage.qml:326
+msgid "Indicator icon style"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:223
+msgid "Inner gaps"
+msgstr ""
+
+#: src/main.qml:193 src/views/sidebar/hardware_sound/AudioPage.qml:213
+#: src/views/sidebar/hardware_sound/InputDevicesItem.qml:5
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:202
+msgid "Input Devices"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2857
+msgid "Input feedback sounds"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:680
+msgid "Input type"
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:331
+msgid ""
+"Install a Flatpak application before configuring its sandbox permissions."
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:256
+msgid "Install a Flatpak application to manage its sandbox permissions."
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:415
+#: src/views/sidebar/security_login/GreeterPage.qml:441
+#: src/views/sidebar/security_login/LockScreenPage.qml:454
+msgid "Installed wallpaper"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:14
+msgid "Integrated"
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:99
+msgid "Interaction"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:216
+msgid "Internal and external monitors can be configured here."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1059
+msgid "Internal padding used by controls."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:362
+msgid "Inverted"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:350
+msgid "Join this network whenever it is available."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1362
+msgid ""
+"Keep Hyprland window corners proportional to the MauiKit radius at 16:12."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:375
+msgid "Keep Marina visible over fullscreen applications."
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:907
+msgid "Keep hyprpaper socket controls available."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1265
+msgid ""
+"Keep the active border colors synchronized with the current color scheme."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:232
+msgid "Keep the current avatar."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:866
+msgid "Keep the media section visible when nothing is playing."
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:98
+msgid "Kernel"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:698
+msgid "Key combination"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:27
+msgid "Keybind"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:609
+msgid "Keybinds"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:220
+msgid "Keyboard"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:214
+msgid "Last 24 hours"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:214
+msgid "Last 7 days"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:927
+msgid "Latitude"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:516
+msgid "Launcher badge duration"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:757
+msgid "Launcher command"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:473
+msgid "Launcher hold delay"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:79
+msgid "Launcher icon size in pixels."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:436
+msgid "Launcher shortcuts"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:28
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:549
+msgid "Layer rule"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:173
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:224
+msgid "Layout"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:196
+msgid "Layout style"
+msgstr ""
+
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:123
+msgid "Leave empty to use the automatic avatar lookup."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1095
+msgid "Left index finger"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:327
+msgid "Left layer-shell margin in pixels."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1098
+msgid "Left little finger"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1096
+msgid "Left middle finger"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1097
+msgid "Left ring finger"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:325
+msgid "Left spacing"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1094
+msgid "Left thumb"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:357
+msgid "Light"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:475
+msgid "Light color scheme"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:638
+msgid "Light, dark, adaptive, auto, true black, or inverted."
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:217
+msgid "Limit the maximum gamma value hyprsunset can apply."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3207
+#: src/views/sidebar/appearance/ThemePage.qml:3243
+#: src/views/sidebar/appearance/ThemePage.qml:3270
+msgid "Link"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:330
+#: src/views/sidebar/security_login/GreeterPage.qml:269
+#: src/views/sidebar/security_login/LockScreenPage.qml:282
+msgid "Loading preview..."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:945
+msgid "Local account"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:464
+msgid "Locale"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:929
+msgid "Location latitude from -90 to 90."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:971
+msgid "Location longitude from -180 to 180."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:1088
+msgid "Lock Behavior"
+msgstr ""
+
+#: src/main.qml:201 src/views/sidebar/security_login/LockScreenItem.qml:5
+msgid "Lock Screen"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultAppsPage.qml:31
+msgid "Lock screen"
+msgstr ""
+
+#: src/main.qml:203 src/views/sidebar/security_login/LogoutMenuItem.qml:5
+msgid "Logout Menu"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:969
+msgid "Longitude"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1287
+msgid "Low"
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:379
+msgid "Lower values produce a warmer screen."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:609
+msgid "Lowercase date"
+msgstr ""
+
+#: src/main.qml:177 src/views/sidebar/applications/DefaultsItem.qml:5
+#: src/views/sidebar/applications/DefaultsPage.qml:190
+msgid "MIME Defaults"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:129
+msgid "MIME Type"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:213
+msgid "MIME Type Associations"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:874
+#: src/views/sidebar/general/SystemPage.qml:885
+msgid "Manage"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:531
+msgid "Manage Hyprland window and layer rules."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:856
+msgid "Manage PIN and fingerprint credentials for this user."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:36
+msgid "Manage PipeWire playback, recording, and application audio."
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:350
+msgid "Manage adapters, discover devices, and control paired connections."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:855
+msgid "Manage authentication credentials for %1."
+msgstr ""
+
+#: src/views/sidebar/security_login/AutostartPage.qml:113
+msgid "Manage commands as OpenRC user services in the desktop runlevel."
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:317
+msgid "Manage permissions"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:191
+msgid "Manage the applications used to open MIME types and links."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:609
+msgid "Manage the keyboard shortcuts used by the Hyprland Lua configuration."
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:257
+msgid "Manage the sandbox permissions granted to Flatpak applications."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:789
+msgid "Manage the user accounts available on this computer."
+msgstr ""
+
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:168
+msgid "Manage variables as separate entries."
+msgstr ""
+
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:143
+msgid "Manage variables exported to applications in the Hyprland session."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:406
+msgid "Manage wired and wireless network connections."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:883
+msgid "Manage your enrolled fingerprints."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:333
+#: src/views/sidebar/connectivity/NetworkPage.qml:338
+msgid "Manual"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:182
+msgid ""
+"Manual mode writes mode, scale, refresh rate, and position to the Hyprland "
+"monitor blocks."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:227
+msgid "Manual sizing"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1104
+msgid "Margin"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1107
+msgid "Margins used around views and sections."
+msgstr ""
+
+#: src/main.qml:173 src/views/sidebar/desktop_shell/MarinaPage.qml:42
+msgid "Marina Settings"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:26
+msgid "Master"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:683
+msgid "Match property"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:698
+msgid "Match value"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:626
+msgid "MauiKit Theme"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:722
+msgid "MauiKit accent override"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:958
+msgid "MauiKit border radius"
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:215
+msgid "Maximum gamma"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:855
+msgid "Media"
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:1024
+msgid "Media player"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1019
+msgid "Medium"
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:261
+msgid "Memory available"
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:251
+msgid "Memory total"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1952
+msgid "Menu font"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:475
+msgid "Milliseconds Super must be held before the numbered badges appear."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:597
+msgid "Milliseconds before Marina hides."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:297
+msgid "Milliseconds before the OSD begins to hide."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:518
+msgid "Milliseconds the numbered badges remain visible."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:286
+msgid "Minimum surface width in pixels."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1054
+msgid "Minutes between weather updates."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:260
+msgid "Mode"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:311
+msgid "Model"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:116
+msgid "Modify Association"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:667
+msgid "Modify Device"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:668
+msgid "Modify Keybind"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:633
+msgid "Modify Window Rule"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:474
+msgid "Monitor"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:74
+msgid "Monitor charge, battery health, and system power information."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2091
+msgid "Monospaced font"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:532
+msgid "Move active window"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:546
+msgid "Move gesture fingers"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:532
+msgid "Move the focused window with a multi-finger swipe."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:446
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:459
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:470
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:481
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:492
+msgid "N/A"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:16
+msgid "NVIDIA"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:103
+msgid "NX Power Daemon"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:668
+msgid "Name"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:385
+msgid "Name shown to nearby Bluetooth devices."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:32
+msgid "Namespace"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:429
+msgid "Natural scrolling"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:664
+msgid "Nearby devices that haven’t been paired with this computer."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:20
+#: src/views/sidebar/security_login/GreeterPage.qml:71
+#: src/views/sidebar/security_login/LockScreenPage.qml:66
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:13
+msgid "Nerd Font symbols"
+msgstr ""
+
+#: src/main.qml:185 src/views/sidebar/connectivity/NetworkItem.qml:5
+#: src/views/sidebar/connectivity/NetworkPage.qml:405
+msgid "Network"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:634
+msgid "Network Security"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:1003
+msgid "Network error"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:275
+msgid "Network password"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:1030
+msgid "Networks are ordered by connection state and signal strength."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1426
+msgid "New PIN"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:976
+msgid "New password"
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:204
+msgid "Night Light"
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:411
+msgid "Nighttime gamma"
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:327
+msgid "Nighttime profile starts"
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:377
+msgid "Nighttime temperature"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:81
+msgid "Nitrux Performance Tuning"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:375
+msgid "No Bluetooth adapter or BlueZ service was found."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:431
+msgid "No Ethernet interface was found."
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:330
+msgid "No Flatpak applications found"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2338
+msgid ""
+"No GTK preview could be rendered. Build the GTK preview helper and ensure "
+"the selected toolkit is installed."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:250
+msgid ""
+"No Optimus-compatible graphics hardware was found, or the required graphics "
+"tools are not installed."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:525
+msgid "No Wi-Fi adapter was found."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:34
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:36
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:618
+msgid "No action"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:540
+msgid "No active application streams"
+msgstr ""
+
+#: src/views/sidebar/security_login/AutostartPage.qml:192
+msgid "No autostart commands"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:707
+msgid "No available devices"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:130
+msgid "No battery detected"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:217
+msgid "No connected monitor is available to configure."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:152
+msgid "No connected monitors detected."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:592
+msgid "No device overrides"
+msgstr ""
+
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:224
+msgid "No environment variables"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1179
+msgid "No fingerprint reader available."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1181
+msgid ""
+"No fingerprints enrolled. Choose a finger below to add your first "
+"fingerprint."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:767
+msgid "No imported VPN connections"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:351
+msgid "No input devices found"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:630
+msgid "No keybinds"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:710
+msgid "No nearby devices were found yet."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:1144
+msgid "No networks found"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:187
+msgid "No output devices found"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:634
+msgid "No paired devices"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1169
+msgid "No recording location selected."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:824
+msgid "No regular local accounts are available."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1121
+msgid "No screenshot location selected."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:823
+msgid "No user accounts found"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:268
+msgid "No user-defined defaults"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:332
+#: src/views/sidebar/security_login/GreeterPage.qml:271
+#: src/views/sidebar/security_login/LockScreenPage.qml:284
+msgid "No wallpaper preview available."
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:166
+#: src/views/sidebar/appearance/BackgroundPage.qml:436
+#: src/views/sidebar/security_login/GreeterPage.qml:463
+#: src/views/sidebar/security_login/LockScreenPage.qml:95
+msgid "No wallpaper selected"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:333
+#: src/views/sidebar/security_login/GreeterPage.qml:272
+#: src/views/sidebar/security_login/LockScreenPage.qml:285
+msgid "No wallpaper selected."
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:387
+#: src/views/sidebar/security_login/GreeterPage.qml:412
+#: src/views/sidebar/security_login/LockScreenPage.qml:425
+msgid "No wallpaper sources are available."
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:382
+#: src/views/sidebar/security_login/GreeterPage.qml:407
+#: src/views/sidebar/security_login/LockScreenPage.qml:420
+msgid "No wallpapers found"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:585
+msgid "No window rules"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:495
+msgid "No wired connections"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3201
+msgid "Normal text"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:20
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:503
+msgid "Not available"
+msgstr ""
+
+#: src/main.qml:171 src/views/sidebar/desktop_shell/NudgeOsdPage.qml:42
+msgid "NudgeOSD Settings"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:440
+msgid "Number of blur passes used for the effect."
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:34
+msgid "OFF"
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:69
+msgid "OS"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:161
+msgid "OSD height in pixels."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:120
+msgid "OSD width in pixels."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdItem.qml:5
+msgid "On-Screen Display"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:681
+msgid "Opacity of the background overlay as a percentage."
+msgstr ""
+
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:165
+msgid "Opacity of the logout menu background overlay as a percentage."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:309
+msgid "Opacity percentage for the focused window."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:336
+msgid "Opacity percentage for unfocused windows."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:811
+msgid "Open"
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:111
+msgid "Open files and folders with one click instead of a double-click."
+msgstr ""
+
+#: src/views/sidebar/security_login/AutostartPage.qml:112
+msgid "OpenRC user-service management is not available."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:342
+msgid "Optional IPv6 domains used when resolving short host names."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:341
+msgid "Optional IPv6 name servers, separated by spaces or commas."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:311
+msgid "Optional XKB keyboard model."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:346
+msgid "Optional XKB ruleset name."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:241
+msgid "Optional XKB variant, for example dvorak."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:337
+msgid "Optional domains used when resolving short host names."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:196
+msgid "Optional for normal accounts."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:336
+msgid "Optional name servers, separated by spaces or commas."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:172
+msgid "Optional name shown for this account."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:276
+msgid "Options"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:598
+msgid "Order"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:251
+msgid "Outer gaps"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:57
+msgid "Output Devices"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:679
+#: src/views/sidebar/security_login/LockScreenPage.qml:712
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:163
+msgid "Overlay opacity"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:725
+msgid "Overrides the MauiKit highlight color in Light and Dark modes only."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:871
+#: src/views/sidebar/general/SystemPage.qml:1352
+#: src/views/sidebar/general/SystemPage.qml:1476
+msgid "PIN"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1379
+msgid "PIN action"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:805
+msgid "PIN enabled"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1351
+msgid "PIN for %1"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1466
+msgid "PIN setup requires pinpam."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1465
+msgid "PIN unavailable"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1453
+msgid "PINs do not match."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1056
+msgid "Padding"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:170
+#: src/views/sidebar/connectivity/BluetoothPage.qml:696
+msgid "Pair"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:112
+msgid "Pair with %1? Confirm that this passkey is shown on the other device."
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:636
+msgid "Pair with a nearby device to see it here."
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:529
+msgid "Paired Devices"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:560
+msgid "Paired • %1"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:559
+msgid "Paired • %1 • Battery %2%"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:151
+#: src/views/sidebar/connectivity/NetworkPage.qml:295
+#: src/views/sidebar/general/SystemPage.qml:195
+#: src/views/sidebar/general/SystemPage.qml:861
+msgid "Password"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:201
+msgid "Password (optional)"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:201
+msgid "Password (required)"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1048
+msgid "Password change failed"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1014
+msgid "Password strength"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1037
+msgid "Passwords do not match."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformanceItem.qml:5
+msgid "Performance"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:186
+msgid "Performance at or above"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:920
+msgid "Permit third-party Qt Quick Controls styles to opt in."
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:289
+msgid "Physical disks and their storage usage."
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:416
+#: src/views/sidebar/security_login/GreeterPage.qml:442
+#: src/views/sidebar/security_login/LockScreenPage.qml:455
+msgid "Pictures"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:518
+msgid "Pinch to zoom"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:188
+msgid "PipeWire has not exposed a playback device."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:352
+msgid "PipeWire has not exposed a recording device."
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:384
+#: src/views/sidebar/security_login/GreeterPage.qml:409
+#: src/views/sidebar/security_login/LockScreenPage.qml:422
+msgid "Place wallpapers in %1 or images in %2."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:177
+msgid "Placement and Size"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:389
+msgid "Playback stream • %1"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:394
+msgid "Pointer and Touchpad"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:413
+msgid "Pointer sensitivity"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2481
+msgid "Pointer size used by GTK applications."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1840
+msgid "Pointer size used by KDE and MauiKit applications."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2416
+msgid "Pointer theme used by GTK applications."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:218
+msgid "Position"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:327
+msgid "Position X"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:355
+msgid "Position Y"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:650
+msgid "Power menu command"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:142
+msgid "Power saver at or below"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:166
+msgid "Power source is not available."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:171
+msgid "Power source: %1"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:170
+msgid "Power source: %1 • Current draw: %2 W"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:367
+msgid "Prefer dark"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:367
+msgid "Prefer light"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1523
+msgid "Preferred desktop icon theme."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1776
+msgid "Preferred desktop pointer theme."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1011
+msgid "Preferred icon size in controls and menus."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1291
+msgid "Preparing the reader…"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:894
+msgid "Preselect the user who most recently signed in."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1909
+msgid "Primary UI font used by MauiKit and KDE."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:332
+msgid "Profile name"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:635
+msgid "Protect DNS queries and import VPN connections."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:173
+#: src/views/sidebar/connectivity/NetworkPage.qml:179
+msgid "Proxy password"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:165
+msgid "QMLGreet Settings"
+msgstr ""
+
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:44
+msgid "QMLogout Settings"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1459
+msgid "Qt Widgets style used by KDE and other Qt applications."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:412
+msgid "Radius of the blur kernel."
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:87
+msgid "Random"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:88
+msgid "Random shuffle"
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:31
+msgid "Read-only"
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:32
+msgid "Read/write"
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:33
+msgid "Read/write and create"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:374
+msgid "Ready to connect and discover nearby Bluetooth devices."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:233
+msgid "Real name"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1381
+msgid "Record audio"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1215
+msgid "Recording format"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1297
+msgid "Recording frame rate"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1167
+msgid "Recording location"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1256
+msgid "Recording quality"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1339
+msgid "Recording start delay"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:467
+msgid "Recording stream • %1"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:693
+msgid "Recursive"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1052
+msgid "Refresh interval"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:300
+msgid "Refresh rate"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:578
+msgid "Refresh the list of nearby access points."
+msgstr ""
+
+#: src/main.qml:399
+msgid "Reload settings"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:892
+msgid "Remember last logged-in user"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:99
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:616
+#: src/views/sidebar/general/SystemPage.qml:1142
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:647
+msgid "Remove"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1189
+msgid "Remove All Fingerprints"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:79
+msgid "Remove Association"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:638
+msgid "Remove Device"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1189
+msgid "Remove Fingerprint"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:638
+msgid "Remove Keybind"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1395
+msgid "Remove PIN"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:595
+msgid "Remove Window Rule"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:252
+msgid "Remove association"
+msgstr ""
+
+#: src/views/sidebar/security_login/AutostartPage.qml:176
+msgid "Remove command"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:588
+msgid "Remove device"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:623
+msgid "Remove keybind"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:423
+msgid "Remove monitor"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:573
+msgid "Remove rule"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:87
+msgid "Remove the user default for %1?"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:604
+msgid "Remove this compositor rule?"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:642
+msgid "Remove this device override?"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:642
+msgid "Remove this keybind?"
+msgstr ""
+
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:208
+msgid "Remove variable"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2936
+msgid "Rendered with the selected GTK theme."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2337
+#: src/views/sidebar/appearance/ThemePage.qml:2908
+msgid "Representative GTK widgets rendered with the selected theme."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:212
+msgid "Require strong passwords for user accounts."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:196
+msgid "Required for administrator accounts."
+msgstr ""
+
+#: src/main.qml:838
+msgid "Reset"
+msgstr ""
+
+#: src/main.qml:835
+msgid "Reset settings"
+msgstr ""
+
+#: src/main.qml:424
+msgid "Reset settings to defaults"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:273
+msgid "Resolution"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:295
+msgid "Restart required"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:297
+msgid "Restart the system to apply the selected graphics mode."
+msgstr ""
+
+#: src/main.qml:836
+msgid ""
+"Restore this module's default settings? The changes will be staged until you"
+" save them."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:489
+msgid "Reverse direction"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:429
+msgid "Reverse the touchpad scrolling direction."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:489
+msgid "Reverse which workspace is selected by a left or right swipe."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1093
+msgid "Right index finger"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:368
+msgid "Right layer-shell margin in pixels."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1102
+msgid "Right little finger"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1100
+msgid "Right middle finger"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1101
+msgid "Right ring finger"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:366
+msgid "Right spacing"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1099
+msgid "Right thumb"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1397
+msgid "Round window corners by this many pixels."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:646
+msgid "Rule type"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:346
+msgid "Rules"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:757
+msgid "Runtime Options"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:294
+#: src/views/sidebar/connectivity/NetworkPage.qml:386
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:753
+msgid "Save"
+msgstr ""
+
+#: src/main.qml:372 src/main.qml:411
+msgid "Save settings"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:882
+msgid "Saved Networks"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:1060
+msgid "Saved • %1 • %2% signal"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:905
+msgid "Saved • Connect manually"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:904
+msgid "Saved • Connects automatically"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2770
+msgid "Scale GTK text from 50% to 300%."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:242
+msgid "Scaling"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:502
+#: src/views/sidebar/connectivity/NetworkPage.qml:606
+msgid "Scan"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:1146
+msgid "Scan again or move closer to a wireless access point."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:573
+msgid "Scan for networks"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:695
+msgid "Scan subfolders when the wallpaper path is a directory."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1295
+msgid "Scan your finger again until enrollment is complete."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:577
+msgid "Scanning for nearby wireless networks…"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:1029
+msgid "Scanning for wireless networks…"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:186
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:161
+msgid "Screen placement"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1119
+msgid "Screenshot location"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1110
+msgid "Screenshots and Screen Recording"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:26
+msgid "Scrolling"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:474
+msgid "Search for nearby Bluetooth devices."
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:473
+#: src/views/sidebar/connectivity/BluetoothPage.qml:663
+msgid "Searching for nearby Bluetooth devices…"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:647
+msgid "Seconds before hyprpaper changes to the next image."
+msgstr ""
+
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:274
+msgid "Seconds before the selected logout action is performed."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:1176
+msgid "Seconds of inactivity before dimming the screen."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:1220
+msgid "Seconds of inactivity before locking."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:1312
+msgid "Seconds of inactivity before suspending the system."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:1269
+msgid "Seconds of inactivity before turning off the display."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1341
+msgid ""
+"Seconds to wait before recording starts. Set to zero to start immediately."
+msgstr ""
+
+#: src/views/sidebar/security_login/SecurityLoginGroup.qml:8
+msgid "Security and Login"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:263
+msgid "Select Date"
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:446
+#: src/views/sidebar/general/SystemPage.qml:336
+msgid "Select Time"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:762
+msgid "Select a discovered session."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:264
+msgid "Select a mode when Optimus-compatible graphics hardware is available."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:505
+msgid "Select a standard timezone."
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:221
+msgid ""
+"Select a wallpaper, tune hyprpaper options, and save the generated config."
+msgstr ""
+
+#: src/views/sidebar/security_login/FlatpakPermissionsPage.qml:21
+msgid ""
+"Select an installed Flatpak application to manage its sandbox permissions."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1419
+msgid "Select the audio source used when recording audio."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:58
+msgid "Select the default playback device and adjust its volume."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:214
+msgid "Select the default recording device and adjust its volume."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:684
+msgid "Select the property used to identify the surface."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:465
+msgid "Select the system language and regional format."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:233
+msgid "Select which GPU is used when the system starts."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3237
+msgid "Selected text"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:646
+msgid ""
+"Send DNS queries through the local dnscrypt-proxy resolver for all saved "
+"connections."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:733
+msgid "Sensitivity"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:583
+msgid "Sensitivity: %1"
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:108
+msgid "Session"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:751
+#: src/views/sidebar/security_login/LockScreenPage.qml:776
+msgid "Session and User Options"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1395
+msgid "Set PIN"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:167
+#: src/views/sidebar/hardware_sound/AudioPage.qml:330
+msgid "Set as default device"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:734
+msgid "Set device sensitivity from -1.0 to 1.0."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:440
+msgid "Set the default adjustment made by NudgeOSD commands."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:244
+msgid "Set the display scale percentage used by Hyprland."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:503
+msgid "Set the distance used by the workspace transition."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:229
+msgid "Set the dock width and height manually."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:329
+msgid "Set the horizontal position in the monitor layout."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:919
+msgid "Set the location and update behavior for weather information."
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:413
+msgid "Set the nighttime perceived brightness percentage."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:609
+msgid "Set the system date and time manually when offline."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:357
+msgid "Set the vertical position in the monitor layout."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:872
+msgid "Set, change, or remove your PIN."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:690
+msgid "Settings command"
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:860
+msgid "Show CPU, memory, and network activity."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:188
+msgid "Show Marina on every screen or only on the active screen."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:163
+msgid "Show Valenz on the active screen or on every screen."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:373
+msgid "Show above fullscreen windows"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:337
+msgid "Show animation"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:963
+msgid "Show battery charge and charging status when a battery is available."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:943
+msgid "Show battery state and charge level when available."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:175
+#: src/views/sidebar/hardware_sound/AudioPage.qml:338
+msgid "Show device"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:65
+#: src/views/sidebar/hardware_sound/AudioPage.qml:221
+msgid "Show hidden devices"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1589
+msgid "Show icons in menus"
+msgstr ""
+
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:233
+msgid "Show system uptime"
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:1026
+msgid "Show the MPRIS media card and playback controls."
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:809
+msgid "Show user avatars"
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:150
+msgid ""
+"Show vertical scroll bars on the left side instead of the right side on all "
+"terminals."
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:108
+msgid "Single-click activation"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2045
+msgid "Small font"
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:135
+msgid "Software"
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:46
+msgid "Software, hardware, and storage details for this computer."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:225
+msgid "Space between tiled windows in pixels."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:253
+msgid "Space between windows and the screen edge in pixels."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1152
+msgid "Spacing"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1155
+msgid "Spacing used between elements in layouts."
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:556
+#: src/views/sidebar/security_login/LockScreenPage.qml:564
+msgid "Specify the display format for the date."
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:507
+#: src/views/sidebar/security_login/LockScreenPage.qml:517
+msgid "Specify the display format for the time."
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:766
+msgid "Splash"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:807
+msgid "Splash offset"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:856
+msgid "Splash opacity"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:859
+msgid "Splash text opacity as a percentage."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3369
+msgid "Start Color"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:711
+msgid "Start discovery and make sure the other device is visible."
+msgstr ""
+
+#: src/views/sidebar/security_login/AutostartPage.qml:137
+msgid "Startup Commands"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzItem.qml:5
+msgid "Status Bar"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:34
+msgid "Stay focused"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:502
+msgid "Stop"
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:288
+msgid "Storage"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1019
+msgid "Strong"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:635
+msgid "Style type"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2215
+#: src/views/sidebar/appearance/ThemePage.qml:2723
+msgid "Subpixel order"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:235
+msgid "Supplementary groups (comma-separated)"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:34
+msgid "Suppress maximize events"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:331
+msgid "Surface height in pixels."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:1311
+msgid "Suspend timeout"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:503
+msgid "Swipe distance"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1293
+msgid "Swipe your finger across the reader, then repeat."
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:250
+msgid "Switch to the daytime profile at this time."
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:329
+msgid "Switch to the nighttime profile at this time."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1262
+msgid "Sync border colors with theme"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1734
+msgid "Synchronize settings with Vicinae"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:352
+#: src/views/sidebar/security_login/LockScreenPage.qml:365
+msgid "Synchronize wallpaper"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1694
+msgid "Synchronize wallpaper colors with KDE applications"
+msgstr ""
+
+#: src/main.qml:161 src/views/sidebar/general/AboutPage.qml:222
+#: src/views/sidebar/general/SystemItem.qml:5
+#: src/views/sidebar/general/SystemPage.qml:433
+msgid "System"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:952
+#: src/views/sidebar/security_login/LockScreenPage.qml:849
+msgid "System Indicators"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:12
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:20
+#: src/views/sidebar/security_login/GreeterPage.qml:71
+#: src/views/sidebar/security_login/LockScreenPage.qml:66
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:13
+msgid "System icons"
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:858
+msgid "System resource monitors"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:432
+msgid "Technical information about the battery."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:477
+msgid "Technology"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1011
+msgid "Temperature unit"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultAppsPage.qml:16
+msgid "Terminal"
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:147
+msgid "Terminal scroll bars placement"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2767
+msgid "Text scaling"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultAppsPage.qml:60
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:148
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:203
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:142
+msgid "The Hyprland Lua configuration is not available."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:340
+msgid "The IPv6 router used to reach other networks."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:30
+msgid "The current graphics mode is not available."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:179
+msgid ""
+"The hyprscreend configuration will be created when you save these settings."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:332
+msgid "The name shown for this saved NetworkManager connection."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:106
+msgid "The nx-powerd configuration file was not found."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:160
+msgid "The password for the certificate or private key."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:146
+msgid "The password supplied by your VPN provider."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:174
+msgid "The password supplied by your VPN proxy."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:335
+msgid "The router used to reach other networks."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:132
+msgid "The username supplied by your VPN provider."
+msgstr ""
+
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:99
+msgid "The value exported to applications in the Hyprland session."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:796
+msgid "The wireless network currently connected to this device."
+msgstr ""
+
+#: src/main.qml:167 src/views/sidebar/appearance/ThemeItem.qml:5
+#: src/views/sidebar/appearance/ThemePage.qml:603
+msgid "Theme"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2565
+msgid "Theme preference"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2283
+msgid "Theme used by GTK applications."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:789
+msgid "Theme used for MauiKit client-side decoration buttons."
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultAppsPage.qml:86
+msgid "These commands are used by the Hyprland desktop configuration."
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:544
+msgid "These map directly to hyprpaper's wallpaper block."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:401
+msgid "These monitor blocks can be removed from the Hyprland configuration."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1448
+msgid "These values affect KDE, MauiKit, and other apps."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:627
+msgid "These values affect MauiKit apps and define the window radius below."
+msgstr ""
+
+#: src/main.qml:811
+msgid "This settings section is not implemented yet."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:30
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:32
+msgid "Three fingers"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:80
+msgid "Tile"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:661
+msgid "Time"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:505
+#: src/views/sidebar/security_login/LockScreenPage.qml:515
+msgid "Time format"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:644
+msgid "Timeout"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:456
+msgid "Timezone"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:30
+msgid "Title"
+msgstr ""
+
+#: src/main.qml:314
+msgid "Toggle sidebar"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1998
+msgid "Toolbar font"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:245
+msgid "Top layer-shell margin in pixels."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:243
+msgid "Top spacing"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:204
+msgid "Total bar height in pixels."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1294
+msgid "Touch the reader, then lift your finger and repeat."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:456
+msgid "Touchpad Gestures"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:361
+msgid "True Black"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:254
+msgid "Trusted device"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:192
+msgid "Turn off to let this module configure connected monitors."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:116
+msgid "Turn off to select power profiles manually."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:129
+msgid "UPower is not available"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:281
+msgid "Unavailable"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:1013
+msgid "Unit used for the current temperature."
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:32
+#: src/views/sidebar/general/AboutPage.qml:36
+#: src/views/sidebar/general/AboutPage.qml:80
+#: src/views/sidebar/general/AboutPage.qml:90
+#: src/views/sidebar/general/AboutPage.qml:100
+#: src/views/sidebar/general/AboutPage.qml:110
+#: src/views/sidebar/general/AboutPage.qml:233
+#: src/views/sidebar/general/AboutPage.qml:243
+#: src/views/sidebar/general/AboutPage.qml:253
+#: src/views/sidebar/general/AboutPage.qml:263
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:33
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:46
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:30
+msgid "Unknown"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:502
+msgid "Unknown battery"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:582
+msgid "Unnamed device"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:617
+msgid "Unnamed keybind"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:546
+msgid "Unnamed rule"
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:622
+msgid "Unpair"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:400
+msgid "Unused Monitors"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3388
+#: src/views/sidebar/appearance/ThemePage.qml:3425
+#: src/views/sidebar/appearance/ThemePage.qml:3462
+msgid "Use #RRGGBB format."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:551
+msgid "Use IP location to suggest the system timezone."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:198
+msgid "Use a dynamically split, master, or scrolling layout."
+msgstr ""
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:216
+msgid "Use a local name that is easier to recognize."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:460
+msgid "Use a multi-finger horizontal swipe to switch workspaces."
+msgstr ""
+
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:79
+msgid "Use a valid shell variable name, such as GTK_USE_PORTAL."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:836
+msgid "Use client-side decorations for applications."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:79
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:436
+msgid "Use icon-theme artwork or Nerd Font symbols."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:15
+msgid ""
+"Use integrated graphics by default and enable NVIDIA rendering when needed."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:14
+msgid ""
+"Use integrated graphics to reduce power consumption. External displays "
+"connected to the NVIDIA GPU may be unavailable."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:734
+msgid "Use letters, numbers, dots, and hyphens."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:158
+msgid "Use lowercase letters, numbers, underscores, or hyphens."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:456
+msgid ""
+"Use practical touchpad gestures for workspaces, zooming, and window "
+"movement."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:210
+msgid "Use secure password"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:315
+#: src/views/sidebar/security_login/LockScreenPage.qml:328
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:82
+msgid "Use system icon-theme artwork or Nerd Font symbols."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:16
+msgid ""
+"Use the NVIDIA GPU exclusively for higher graphics performance and power "
+"consumption."
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:146
+msgid "Use the default account icon."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:725
+msgid "Use the exact name reported by Hyprland for this device."
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:300
+msgid "Use the normal screen temperature during the daytime profile."
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:355
+#: src/views/sidebar/security_login/LockScreenPage.qml:368
+msgid "Use the wallpaper selected in Background."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:682
+msgid "Use wallpaper colors"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:600
+msgid "Used when a folder contains multiple wallpapers."
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:214
+msgid "User-defined handlers."
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:137
+#: src/views/sidebar/general/SystemPage.qml:157
+msgid "Username"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:788
+msgid "Users"
+msgstr ""
+
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:89
+msgid "VARIABLE_NAME"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:726
+msgid "VPN connections"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:108
+msgid "VPN credentials"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:145
+msgid "VPN password"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:131
+msgid "VPN username"
+msgstr ""
+
+#: src/main.qml:169 src/views/sidebar/desktop_shell/ValenzPage.qml:126
+msgid "Valenz Settings"
+msgstr ""
+
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:98
+msgid "Value"
+msgstr ""
+
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:78
+msgid "Variable"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:241
+msgid "Variant"
+msgstr ""
+
+#: src/views/sidebar/general/AboutPage.qml:88
+msgid "Version"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:810
+msgid "Vertical offset in pixels for the splash text."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1738
+msgid "Vicinae was not found in the PATH."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3214
+#: src/views/sidebar/appearance/ThemePage.qml:3250
+msgid "Visited"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/BatteryPage.qml:466
+msgid "Voltage"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:448
+msgid "Volume step"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:365
+msgid "Wallpaper"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:543
+msgid "Wallpaper Options"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:266
+#: src/views/sidebar/security_login/GreeterPage.qml:205
+#: src/views/sidebar/security_login/LockScreenPage.qml:218
+msgid "Wallpaper Preview"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:434
+#: src/views/sidebar/security_login/GreeterPage.qml:461
+#: src/views/sidebar/security_login/LockScreenPage.qml:474
+msgid "Wallpaper path"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1018
+msgid "Weak"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:918
+msgid "Weather"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultAppsPage.qml:36
+msgid "Web browser"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:537
+msgid "Wi-Fi is disabled by a hardware switch."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:2962
+msgid "Widget Style Preview"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1456
+msgid "Widget style"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:118
+msgid "Width"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1230
+msgid "Width of the border around focused windows in pixels."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1218
+msgid "Window Appearance"
+msgstr ""
+
+#: src/main.qml:175 src/views/sidebar/desktop_shell/WindowCompositorItem.qml:5
+msgid "Window Compositor"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:298
+msgid "Window Opacity"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:530
+msgid "Window Rules"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:786
+msgid "Window controls theme"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:28
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:549
+msgid "Window rule"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3165
+msgid "Window text"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:3153
+msgid "Window title"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:428
+msgid "Wired Connectivity"
+msgstr ""
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:522
+msgid "Wireless Connectivity"
+msgstr ""
+
+#: src/main.cpp:214
+msgid "Workspace Settings"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:460
+msgid "Workspace navigation"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:1202
+msgid ""
+"You’ll need to enroll a finger again to use fingerprint authentication."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:518
+msgid "Zoom the desktop view with a two-finger pinch gesture."
+msgstr ""
+
+#: src/views/sidebar/security_login/LockScreenPage.qml:180
+msgid "desklock is not available."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:726
+msgid "epic-mouse-v1"
+msgstr ""
+
+#: src/views/sidebar/security_login/AutostartPage.qml:81
+msgid "example-command --option"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:304
+msgid "grp:alt_shift_toggle"
+msgstr ""
+
+#: src/views/sidebar/appearance/BackgroundPage.qml:220
+msgid "hyprpaper is not available."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/DisplaysPage.qml:74
+msgid "hyprscreend and Hyprland display information are not available."
+msgstr ""
+
+#: src/views/sidebar/general/AccessibilityPage.qml:206
+msgid "hyprsunset is not available."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/MarinaPage.qml:44
+msgid "marina is not available."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:675
+msgid "my-window-rule"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml:717
+msgid "nudge-osd --volume-up"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/NudgeOsdPage.qml:44
+msgid "nudge-osd is not available."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:104
+msgid "nx-powerd is not installed."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/PerformancePage.qml:105
+msgid "nx-powerd is not running."
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:705
+msgid "org.example.Application"
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:157
+msgid "org.example.Application.desktop"
+msgstr ""
+
+#: src/views/sidebar/security_login/GreeterPage.qml:167
+msgid "qmlgreet is not available."
+msgstr ""
+
+#: src/views/sidebar/security_login/LogoutMenuPage.qml:46
+msgid "qmlogout is not available."
+msgstr ""
+
+#: src/views/sidebar/applications/DefaultsPage.qml:137
+msgid "text/plain"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:163
+msgid "username"
+msgstr ""
+
+#: src/views/sidebar/desktop_shell/ValenzPage.qml:128
+msgid "valenz is not available."
+msgstr ""
+
+#: src/views/sidebar/security_login/EnvironmentVariablesPage.qml:109
+msgid "value"
+msgstr ""
+
+#: src/main.cpp:218
+msgid "© %1 Made by Nitrux | Built with MauiKit"
+msgstr ""
