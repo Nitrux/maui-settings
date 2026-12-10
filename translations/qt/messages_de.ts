@@ -5,50 +5,50 @@
         <message>
             <source>One or more Maui Settings autostart services are invalid.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["be7177fc938e6ddd382e70f358d8e11aee4d69e4a7b953b3a72467eb8ee684c4", "contextual:5b8ee3781abfc7234609063e0b7930c9ddbe1adf5ffc8d3ab665968d706389bb"]]</translatorcomment>
-            <translation>Eine oder mehrere Maui Settings-Autostartdienste sind ungültig.</translation>
+TolkTolk records: [["0af6192a70ca8dd402b73cdaa3bdadccefc02fbee3648147d14fa83359ba4554", "contextual:a3d03c7e19186d24127fd6af1fda847597a877a7f9d2241c635ce6c84f98c9c5"]]</translatorcomment>
+            <translation>Eine oder mehrere Maui Settings Autostart-Dienste sind ungültig.</translation>
         </message>
         <message>
             <source>OpenRC user-service management is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d8f2d4d74729af4448ac16eb6c98b8f5cabb32a82aa84876a6e5556b5d87ced2", "contextual:bf06928251f9c8c8bd2651e00adfaac294f4b1dfdff25dd2e935848f6f7ac918"]]</translatorcomment>
-            <translation>Die Verwaltung von OpenRC-Benutzerdiensten ist nicht verfügbar.</translation>
+TolkTolk records: [["3fdaf5fa039e0c068bd360ed6e3c50e5ff2527a2f03491036477bdc7a368d950", "contextual:69a0715b225f15ae531892bebbbc5f7cda5222d4052ef76532d9b94399b713aa"]]</translatorcomment>
+            <translation>Die Verwaltung von OpenRC-Diensten ist nicht verfügbar.</translation>
         </message>
         <message>
             <source>Could not create the Maui Settings autostart directory.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["88168fa7c1e95ac3ddb1781a62b57cfe4e6d78be868a1d2f011e70cb082a40a5", "contextual:038c21cf953ef9f0c4addde75ea9975c8f9d292d5122bcd1ec5d7c66822f51b0"]]</translatorcomment>
-            <translation>Es konnte keine Maui Settings-Autostartverzeichnis erstellt werden.</translation>
+TolkTolk records: [["4f2ed1845fe3f45a55dc8d3578acd72eccc8dd03d6b19bab48292860fc265488", "contextual:702b276da6c046ac20f1286989573c9450aa74bb96587c45a6ad92cf279a2422"]]</translatorcomment>
+            <translation>Es konnte keine Autostartverzeichnis für Maui Settings erstellt werden.</translation>
         </message>
         <message>
             <source>Could not write the Maui Settings autostart runner.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["15b93f4fa46c716a0b571618c88866289985ef9e1a828556965a3ee3f96b187d", "contextual:1c7cdfcefa977a4c8ec5c9b6b060542469c21ce6b6d858a889325377be1b098e"]]</translatorcomment>
-            <translation>Es konnte den Maui Settings-Autostart-Runner nicht schreiben.</translation>
+TolkTolk records: [["35dc5f734951d6e0a49471455c97b399d852a0a74b4a2d914afad00afe1b1823", "contextual:6d8bf379ca35689fda5a6f20c1d31d43a705285877dbab2e6140edb10a5dd41e"]]</translatorcomment>
+            <translation>Es konnte der Autostart-Runner für die Maui Settings nicht geschrieben werden.</translation>
         </message>
         <message>
             <source>Could not write the Maui Settings OpenRC service.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8c9783148ce41bf2c79a07c20425c614060a540b94109c815322fe9dfd6fe4d5", "contextual:f6bf75c9e20f62cfc2c19cd6652e9b6aba959f7006bba462129feb3f9c36d166"]]</translatorcomment>
-            <translation>Es konnte den Maui Settings OpenRC-Dienst nicht schreiben.</translation>
+TolkTolk records: [["4a255a6ee2522b435626997ee082540d5c67b72e35470ac438b169e0a0c26945", "contextual:f1fdf9d73b86f551680b9a72dd07e30ffbc4166b4bcd76321b4edd18590cb8bd"]]</translatorcomment>
+            <translation>Es konnte die Maui Settings OpenRC-Dienstdatei nicht geschrieben werden.</translation>
         </message>
         <message>
             <source>Autostart was saved, but NWSM could not apply it until the next session.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d3d73f69732af98e37e409ceab36fb99ae1a3b471a3b01b1dd3db1150b9de7d9", "contextual:faefe47c1a900424aca9e6c9f5b33cc666a8b1ad0b6ee0bf5f1b1c675dddbbf0"]]</translatorcomment>
-            <translation>Die Autostarteinstellungen wurden gespeichert, aber NWSM kann sie erst in der nächsten Sitzung anwenden.</translation>
+TolkTolk records: [["2c338de4f84420f9665a1c9c3d843ea3f31c9687d353c094e75086dbec000d66", "contextual:27fe88b3c2ca26fd8382d23378d3c4f5e0214a0aac1b72f3e7ed3601e4c517ee"]]</translatorcomment>
+            <translation>Die Autostart-Einstellungen wurden gespeichert, aber NWSM konnte sie erst in der nächsten Sitzung anwenden.</translation>
         </message>
         <message>
             <source>Enter an autostart command.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["045179fe9f3988b57b5dc7f239fb5cd2fb0d247078da52260886653e641167b0", "contextual:152e98ff3034d4fdbfc99661942babc0460b8c148da485049e0661d556c2694f"]]</translatorcomment>
-            <translation>Geben Sie eine Autostartbefehl ein.</translation>
+TolkTolk records: [["86990cdba5720ff47bfafbdc382af074c98b685db640054d3715be85f17aa5aa", "contextual:aea8dc3ace9cce69cd25f1f33efd2b1eac1c49ef25676f604d50bbc4ec9a3b00"]]</translatorcomment>
+            <translation>Geben Sie einen Autostartbefehl ein.</translation>
         </message>
         <message>
             <source>The selected autostart command is no longer available.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a972bd7bb621786ca6eb8b3f48f6aba1bf4fe73939973e227c8d55ba8a76a9c7", "contextual:381058ebabbeef5f685b20469beab283245c9bef1e6b1334fb3fda30fdd19e40"]]</translatorcomment>
-            <translation>Der ausgewählte Autostartbefehl ist nicht mehr verfügbar.</translation>
+TolkTolk records: [["100d5042e7b4b4fc2353a736bee1a4d85bf979d1ea7847aca87f35a0e610db7d", "contextual:3f59206e1205d8bea40cc84a6f798d52a865e980567ad5cc739b3432ccf3e8b5"]]</translatorcomment>
+            <translation>Die ausgewählte Autostartkommando ist nicht mehr verfügbar.</translation>
         </message>
     </context>
     <context>
@@ -56,31 +56,31 @@ TolkTolk records: [["a972bd7bb621786ca6eb8b3f48f6aba1bf4fe73939973e227c8d55ba8a7
         <message>
             <source>Turn on a Bluetooth adapter before scanning.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3ed3aa99cb631f55c2b9f6c87d57b2a568994f7fc1256c79e3e01c662f9786b9", "contextual:b87dbdcce6f7c1d7e6ba819264ab3a2459341b129c860f9cf33bca4f5910ee1e"]]</translatorcomment>
+TolkTolk records: [["3ed3aa99cb631f55c2b9f6c87d57b2a568994f7fc1256c79e3e01c662f9786b9", "contextual:766b02af26dbefd8a1fdc77afe7292de06ccab04950390caba8c23294133be79"]]</translatorcomment>
             <translation>Schalten Sie einen Bluetooth-Adapter ein, bevor Sie scannen.</translation>
         </message>
         <message>
             <source>The Bluetooth adapter is no longer available.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["21683f7a3b77df9f6ef2d2dcd5a36f73b7487e79e5b5a02fa39c2ee33de516c6", "contextual:aaa450c2aa22bcb8967bead94a55934eb6887d588d47ec45dec9eeb0d5769988"]]</translatorcomment>
+TolkTolk records: [["21683f7a3b77df9f6ef2d2dcd5a36f73b7487e79e5b5a02fa39c2ee33de516c6", "contextual:1cad19467337744e741901d5452adb5800589124196e962615973be8ad2a0879"]]</translatorcomment>
             <translation>Der Bluetooth-Adapter ist nicht mehr verfügbar.</translation>
         </message>
         <message>
             <source>Enter a name for this Bluetooth device.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9f4762388b73d802505d4fbb1a1ddb181c389804d19c014203906344da97e460", "contextual:7fb4dd28753f357093070b1e604bb057e0c1269a722ff7dd9618727c8eb3761f"]]</translatorcomment>
+TolkTolk records: [["9f4762388b73d802505d4fbb1a1ddb181c389804d19c014203906344da97e460", "contextual:758f5a507ff098673eb3bb9a9a9ca4c473ae142e73a0c07417ae56409c6dfcdc"]]</translatorcomment>
             <translation>Geben Sie einen Namen für dieses Bluetooth-Gerät ein.</translation>
         </message>
         <message>
             <source>The Bluetooth device is no longer available.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f8ff95cc63d5e6e97bffecaf05891e5b25ba4ef8fcfecd52b529d3f3b7e82796", "contextual:f90681a2a566284550e551e7bb68fa252829d42098c49e67aeb205e104571e34"]]</translatorcomment>
-            <translation>Der Bluetooth-Gerät ist nicht mehr verfügbar.</translation>
+TolkTolk records: [["347da82abc328f7058cf5a12ec819a3f45411fe5f1749c2edf00e690eb6490fd", "contextual:cb2a67e18e638f73d32698c33836bdbb97f33427acfdef5801c2e78e77df7305"]]</translatorcomment>
+            <translation>Das Bluetooth-Gerät ist nicht mehr verfügbar.</translation>
         </message>
         <message>
             <source>The Bluetooth authorization request is no longer active.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5857add6e238a56b73e2208d38cb6c81bf4b6a7672e05138376aba53182cd89a", "contextual:d831b4be5529a529811df383b99d91a466a55f1eecd62bf577de4344cbcb7304"]]</translatorcomment>
+TolkTolk records: [["5857add6e238a56b73e2208d38cb6c81bf4b6a7672e05138376aba53182cd89a", "contextual:c18235eddbbc0c1b5979f57262043e2e7c180501c2f7e9fb64fa8abbff89e3ed"]]</translatorcomment>
             <translation>Die Bluetooth-Autorisierungsanfrage ist nicht mehr aktiv.</translation>
         </message>
     </context>
@@ -89,37 +89,37 @@ TolkTolk records: [["5857add6e238a56b73e2208d38cb6c81bf4b6a7672e05138376aba53182
         <message>
             <source>Could not open %1: %2</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4ace7a718473c425ac51a29f5425ed0b4e35fa7e26ee4c73f2d618a8ee91b09d", "contextual:8b21715c7aae10c2c8558d161b78ce97440f717910b717e887d0c33d9c14673f"]]</translatorcomment>
+TolkTolk records: [["4ace7a718473c425ac51a29f5425ed0b4e35fa7e26ee4c73f2d618a8ee91b09d", "contextual:d8749fb0a47710ba589c7540b8cf1d85d0920c5f77dfe48c5883307ac73c6813"]]</translatorcomment>
             <translation>Konnte %1 nicht öffnen: %2</translation>
         </message>
         <message>
             <source>Could not update the Hyprland environment block.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5ca432117e3497edce782c6451dde80553d301bb5a710bb14698dbf3da9a513d", "contextual:b7349f7aff2e5d88693040034a42ec2efda85077d11e33db18cb22e2e0e6193c"]]</translatorcomment>
-            <translation>Konnte den Hyprland-Umgebungsblock nicht aktualisieren.</translation>
+TolkTolk records: [["3e798d5e29c01db89d14b92f483206cd5d3b4306394688ff2cc06fa6ec330f15", "contextual:2c16017922f3984f46f131c5fa81b9a1dec1350c56d25b4d27d45bfd83973936"]]</translatorcomment>
+            <translation>Es konnte nicht der Hyprland-Umgebungsblock aktualisiert werden.</translation>
         </message>
         <message>
             <source>Could not write %1: %2</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["16eb3dcdf93eab9f2664460601e3b0ec06e7eac0c7c63b1fe0a8be3fd7282196", "contextual:981b48a275093436257d8ceeb68e7f7ebee3ebfb2889cc4db751bbe5742634d4"]]</translatorcomment>
+TolkTolk records: [["16eb3dcdf93eab9f2664460601e3b0ec06e7eac0c7c63b1fe0a8be3fd7282196", "contextual:d6461b3e6907d17f447c8ccaee3a6aabc7eb0c5f88e66cd5e5b5ea9cca6ab504"]]</translatorcomment>
             <translation>Konnte %1 nicht schreiben: %2</translation>
         </message>
         <message>
             <source>Could not replace %1: %2</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a33e0f7cd826e9c20aed7803fbcbee8c1774f29b8ec9123bc302389dfc21c69a", "contextual:4c962c26d051b0ea3ce9a016d7427639f83551b0a79a4cb5363e0fbf33a5cf62"]]</translatorcomment>
-            <translation>Konnte %1 nicht ersetzen: %2</translation>
+TolkTolk records: [["8f33b852a2d4d3f829da74b0d526d8362972e33daa8c30f0bcd5b158060c62b1", "contextual:b699861d5c25b28f88b695160fa1da1f2165490d7957c2e6be09a6b3242f09df"]]</translatorcomment>
+            <translation>Könnte %1 nicht ersetzt werden: %2</translation>
         </message>
         <message>
             <source>Enter a unique variable name and a single-line value.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9905741720b974c96fdd7ccd747eb9e2659a48e322994f13b0d301d40af6da9b", "contextual:836211e47a74bb5176f16f8136f005e7d624023ecf506cc6914bbbb93fb101fd"]]</translatorcomment>
+TolkTolk records: [["9905741720b974c96fdd7ccd747eb9e2659a48e322994f13b0d301d40af6da9b", "contextual:b6881c063f17f00fb71301823a295b6ae6d56c7b7bfd93cb4edd6dfdec1c274d"]]</translatorcomment>
             <translation>Geben Sie einen eindeutigen Variablennamen und einen einzelliniigen Wert ein.</translation>
         </message>
         <message>
             <source>The selected environment variable is no longer available.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["464b07e88fc984d75da0291466924a7f8e384213785a6a6ec8fc91c19c87b982", "contextual:9fee86343acf89dc894f8bd0f558a259cb66a07743fca68be762c83a691068d8"]]</translatorcomment>
+TolkTolk records: [["464b07e88fc984d75da0291466924a7f8e384213785a6a6ec8fc91c19c87b982", "contextual:73e37bfe67593d504b6bf2cde16da723b5bedd0e7e4b6ca4ef9447badde21891"]]</translatorcomment>
             <translation>Die ausgewählte Umgebungsvariable ist nicht mehr verfügbar.</translation>
         </message>
     </context>
@@ -128,43 +128,43 @@ TolkTolk records: [["464b07e88fc984d75da0291466924a7f8e384213785a6a6ec8fc91c19c8
         <message>
             <source>Could not open %1: %2</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4ace7a718473c425ac51a29f5425ed0b4e35fa7e26ee4c73f2d618a8ee91b09d", "contextual:da58ec2e00e64ad87033a55e6e2b65a69739a9b5e49bb2a68f615add4aa1bafb"]]</translatorcomment>
+TolkTolk records: [["4ace7a718473c425ac51a29f5425ed0b4e35fa7e26ee4c73f2d618a8ee91b09d", "contextual:abc3054ee6448385fa538cba42ef7aa0ae6194b063d245fe969c225fcc5369ed"]]</translatorcomment>
             <translation>Konnte %1 nicht öffnen: %2</translation>
         </message>
         <message>
             <source>Enter a valid MIME type, for example text/plain.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1fc0139b9218879cc73240977ab8a0de9eec84c926a01ffc3968157f989bf556", "contextual:046b003b8ff5a98c0e49c372b9fa0772952edb1949fbcbfd76afd3a5c0608de5"]]</translatorcomment>
+TolkTolk records: [["1fc0139b9218879cc73240977ab8a0de9eec84c926a01ffc3968157f989bf556", "contextual:329f1f038d6777e337a8734643c8ef88fab254fcd9802e03809d98be2a33f41f"]]</translatorcomment>
             <translation>Geben Sie einen gültigen MIME-Typ ein, zum Beispiel text/plain.</translation>
         </message>
         <message>
             <source>Enter a desktop file ID or executable path.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e4bda8d637dc6b2fa5b9aa40152c200dd684bcfd5e0e797b40937562ffb75131", "contextual:6ca76dcf64504f586b7ffde913d9d84c074b30c0d463e42882ff984dd7aaccda"]]</translatorcomment>
-            <translation>Geben Sie eine Desktop-Datei-ID oder einen ausführbaren Pfad ein.</translation>
+TolkTolk records: [["d4e4015ae8fbb04d8b0aa6c0241ded2ed3987a851e402507a65596340a51fcb6", "contextual:9f2766990dd6e59429c05c3bc9f4361bbe0e17fa5a02d1c6b95ad58ab60057d9"]]</translatorcomment>
+            <translation>Geben Sie die ID einer Desktop-Datei oder den Pfad zu einem ausführbaren Programm ein.</translation>
         </message>
         <message>
             <source>No MIME type was selected.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["279fc3e0adf648487b366928ed93981f77c750c4d4145fcb431823aabff55dc8", "contextual:ffbcd15e718856f48cf291ac08e91a2df9074e2daaf73347a4a9e94315189f49"]]</translatorcomment>
+TolkTolk records: [["279fc3e0adf648487b366928ed93981f77c750c4d4145fcb431823aabff55dc8", "contextual:a075921d7b840f1aa3fb6d702ec2c87f33591bc9f560f61671e9ae051623e1c3"]]</translatorcomment>
             <translation>Kein MIME-Typ wurde ausgewählt.</translation>
         </message>
         <message>
             <source>Could not create %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e5fa8b1c7a431b7e9c6420ae62e718d88de8110c5502556383c30f2f1d976204", "contextual:d345750e1590a0d5659ffd2e58bd4d914c813bbbeaf01a7529c428ed327e3070"]]</translatorcomment>
-            <translation>Konnte %1 nicht erstellen.</translation>
+TolkTolk records: [["70be72499d91face012ea8aa05733385d616037922d8ba8190b45fb05a17daa1", "contextual:2f27fa8d6865e97da16cef66fd3002b8695e367ff05761dd10df15f269a55b0d"]]</translatorcomment>
+            <translation>Es konnte nicht %1 erstellt werden.</translation>
         </message>
         <message>
             <source>Could not write %1: %2</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["16eb3dcdf93eab9f2664460601e3b0ec06e7eac0c7c63b1fe0a8be3fd7282196", "contextual:d7820c3a169537a396211394dc3c3681399c2f534456ecac6b92dbb183f69d0e"]]</translatorcomment>
+TolkTolk records: [["16eb3dcdf93eab9f2664460601e3b0ec06e7eac0c7c63b1fe0a8be3fd7282196", "contextual:6526fc414ce42c07c7d10f4ac0018c9c41d05bf51250234e51c8c91e1e199251"]]</translatorcomment>
             <translation>Konnte %1 nicht schreiben: %2</translation>
         </message>
         <message>
             <source>Could not replace %1: %2</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a33e0f7cd826e9c20aed7803fbcbee8c1774f29b8ec9123bc302389dfc21c69a", "contextual:9b3049904ae6134030f4d5d593568ac92b5c7309604aea4f740bbd0e2df30239"]]</translatorcomment>
+TolkTolk records: [["a33e0f7cd826e9c20aed7803fbcbee8c1774f29b8ec9123bc302389dfc21c69a", "contextual:14da46009ec04bbf4b27f6da7b865ecaf7faf3c9870b05851a9b17d37f7726bc"]]</translatorcomment>
             <translation>Konnte %1 nicht ersetzen: %2</translation>
         </message>
     </context>
@@ -173,151 +173,151 @@ TolkTolk records: [["a33e0f7cd826e9c20aed7803fbcbee8c1774f29b8ec9123bc302389dfc2
         <message>
             <source>DNS resolution failed after enabling DNS encryption.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5223b8ae93b3858ad9a5f4209226c411bf9a7f5e33de2e8d4af552e8f2960fc2", "contextual:af02cfe9ba8d2418f0f4dcbd23b512e7569bca888cbdd312cb61bc487df0e698"]]</translatorcomment>
-            <translation>DNS Auflösung fehlgeschlagen nach Aktivierung der DNS-Verschlüsselung.</translation>
+TolkTolk records: [["65633931145f3922088bfe24ff587d1d85e7762b4057b26006a644b5e49bd19c", "contextual:3d55c03b534393867ca20d1f9386fc15ccfe99670484162c767bfa97cc1246a4"]]</translatorcomment>
+            <translation>DNS-Auflösung fehlgeschlagen nach Aktivierung der DNS-Verschlüsselung.</translation>
         </message>
         <message>
             <source>Choose an OpenVPN configuration file.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["13c51c5845eae10cb1f50a0a9a817c6e10b03bac7d22b6071dce0f08129e306a", "contextual:f53172935c3f09610bc4101eee4597d7e9e394a0c8b19de9d28c386e82308ccf"]]</translatorcomment>
+TolkTolk records: [["13c51c5845eae10cb1f50a0a9a817c6e10b03bac7d22b6071dce0f08129e306a", "contextual:21954fbc22ee523d96f29c3c1a8dc131b21bda8168c158368303764370fa1dfa"]]</translatorcomment>
             <translation>Wählen Sie eine OpenVPN-Konfigurationsdatei aus.</translation>
         </message>
         <message>
             <source>An OpenVPN connection import is already in progress.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6dec20b25debf33c7a07dfcaae404d991d9ad82a28606e14174a16572462548c", "contextual:190b3600a0466271ce97e75ec5ecd41e32886acba8b75bf26e41427d36c715ec"]]</translatorcomment>
-            <translation>Eine OpenVPN-Verbindungserfassung ist bereits im Gange.</translation>
+TolkTolk records: [["7413adc9446e110abdd8921e822beea27f2567bb976f7cf062190cef6d07df61", "contextual:bdc2363a46a5327bf49b8f64d63313234d8bb669e8ed22f1ee6ff8cbc749724f"]]</translatorcomment>
+            <translation>Eine Importierung einer OpenVPN-Verbindung ist bereits im Gange.</translation>
         </message>
         <message>
             <source>NetworkManager did not create an OpenVPN connection profile.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["36f1e68cc232fd8a44e7fdd301255e13ff8ef5e6186c3168d618b209babdfec8", "contextual:b77a24fa4c7b922c6880eb6d7ef5c54206e03bbafc3b561acff784075fff7210"]]</translatorcomment>
-            <translation>NetworkManager hat keine OpenVPN-Verbindungskonfiguration erstellt.</translation>
+TolkTolk records: [["67024957ab84a1f133293a42d7002af6f8485f0dc65048f1c823bfe54a42b27d", "contextual:bb17a723f0f6d30c85508cf0068b35c16e145b87a054ac8a8dbd08d92c74a751"]]</translatorcomment>
+            <translation>Der NetworkManager hat kein OpenVPN-Verbindungsprofil erstellt.</translation>
         </message>
         <message>
             <source>Could not secure the imported VPN connection: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ae026a98c76091194e98f926602b83d493ba07cb8edcfbf3383b2925629f7d2d", "contextual:a97dfd88b002014ee4c2fa67f35542d69f1aa78009fd51501f1cb99118683cfd"]]</translatorcomment>
+TolkTolk records: [["ae026a98c76091194e98f926602b83d493ba07cb8edcfbf3383b2925629f7d2d", "contextual:23bc5f445dc89e803fb6c2fa54f4cdc36a2fb9b8d9b78c100da944f29ebda287"]]</translatorcomment>
             <translation>Es konnte keine Sicherheit für die importierte VPN-Verbindung hergestellt werden: %1</translation>
         </message>
         <message>
             <source>The VPN connection profile is no longer available.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["13a6c2494eabc4522c4dcd27237b70ee7d0909ccc1e4b7f8aa4e02b56a68432a", "contextual:35c341ea4ef17144f7220d487b1177125399583fcc9bb8ab3e8ee4e560303a02"]]</translatorcomment>
-            <translation>Die VPN-Verbindungskonfiguration ist nicht mehr verfügbar.</translation>
+TolkTolk records: [["24f98dfcd53a5a29cf57ff3dfa2365f0c7e396ceb4199a1280bd118b5a256d67", "contextual:906d2725030f5d5df0e013efe5b6012cc35d205ba9f08c52c75447e24caef7da"]]</translatorcomment>
+            <translation>Das VPN-Verbindungsprofil ist nicht mehr verfügbar.</translation>
         </message>
         <message>
             <source>NetworkManager does not support this VPN connection.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e93e561fc95c6da78f79d98522038f6994890af6a2ee6d7f1a710f2c54a91211", "contextual:81419415bb3c7c6ac62b74e9a7dd4ef8c79feee92260ab5eca6d2f91bdaee921"]]</translatorcomment>
+TolkTolk records: [["e93e561fc95c6da78f79d98522038f6994890af6a2ee6d7f1a710f2c54a91211", "contextual:1b440e5060a841e4c510449b8c5910a49bafb1c5a947a7f0090b6360bf57434f"]]</translatorcomment>
             <translation>NetworkManager unterstützt diese VPN-Verbindung nicht.</translation>
         </message>
         <message>
             <source>Another VPN connection is waiting for credentials.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["093833b80fec853e7c9dada1c73380de8685a29b83447258ceaa722ce2f397d6", "contextual:5d14e20ea2f37014f536d977e62663507a1e60d75af875d21a705ea8dfabf45a"]]</translatorcomment>
-            <translation>Eine andere VPN-Verbindung wartet auf Anmeldedaten.</translation>
+TolkTolk records: [["4f21124ab47984a7a0805ccc03ffacd53dd74643c80f9f3cc41bf3989531cb77", "contextual:a8206658f4e64552eb31179d1a1e2aabf655165ed4157ce32d8405669c936a0f"]]</translatorcomment>
+            <translation>Eine weitere VPN-Verbindung wartet auf Ihre Anmeldedaten.</translation>
         </message>
         <message>
             <source>Turn on Wi-Fi before scanning.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6c120b9d142185a17a83853ee6c81dd9ae2a06c16a749232979fb768111c322d", "contextual:e2e8e56e7757e8c92387b04dc9d5f29e1e2a64619def7a2ca506e74707d5d065"]]</translatorcomment>
+TolkTolk records: [["6c120b9d142185a17a83853ee6c81dd9ae2a06c16a749232979fb768111c322d", "contextual:3f06181fba53a1a15c901ea8b9bef749676d9242799f4d45f4dc1f3f078c24bd"]]</translatorcomment>
             <translation>Schalten Sie vor dem Scannen das WLAN ein.</translation>
         </message>
         <message>
             <source>No usable Wi-Fi adapter was found.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["93c20962982794d60cbd8ec28d0309ead4c948e96daf8d0b7c910d927b303c18", "contextual:fd3b9826c445ebde889caf2152962766a4842b05db7447b6eb78174153647ffc"]]</translatorcomment>
-            <translation>Es wurde kein verwendbares WLAN-Adapter gefunden.</translation>
+TolkTolk records: [["a4a07025db79c6a14f3aa798243152619009b2e5650c8567c0a5b395ef180538", "contextual:bbeaf91207c018630c57c94b6a0157d06c75efe7e949fab223bb297746f50943"]]</translatorcomment>
+            <translation>Es wurde kein verwendbarer WLAN-Adapter gefunden.</translation>
         </message>
         <message>
             <source>The password for %1 is incorrect. Check it and try again.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["714cd57306123a77e371eb2855563740b9025690c3f667bf082c32627d52f536", "contextual:74a67508f61b7c7d7ff56cbe32271b5c0b8796b565862f68db248132f62f9ebd"]]</translatorcomment>
+TolkTolk records: [["714cd57306123a77e371eb2855563740b9025690c3f667bf082c32627d52f536", "contextual:520dc98a757b0c81731a967a959670fcad13a544eb2a31d4503cb05d3c98e23b"]]</translatorcomment>
             <translation>Der Passwort für %1 ist falsch. Überprüfen Sie es und versuchen Sie es erneut.</translation>
         </message>
         <message>
             <source>Could not connect to %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["59c3e4e3a262551e133f0818680e9d29e98b149464be19e063d32148e0dc6fb7", "contextual:1c793319e85e6bb3d593b329ea5dec1df905881adafa2e436256673e10925d89"]]</translatorcomment>
-            <translation>Es konnte keine Verbindung zu %1 hergestellt werden.</translation>
+TolkTolk records: [["7550e1092b152343861550bdf043483e985c8e9958dc7a89bfdcb3ea47d45b20", "contextual:7b291af8bc136eecfd26e0229a2f9e2241edb6188cfe08b24361d622afe1264b"]]</translatorcomment>
+            <translation>Kann keine Verbindung zu %1 herstellen.</translation>
         </message>
         <message>
             <source>The Wi-Fi adapter is no longer available.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["579d48c9a1bbe1a4d12a8f26b343692c9578a7114f30aa1ce7210994903a9e6f", "contextual:dcceac433d08f15c86610862ddfe72f7af8267a951afef633746ca24b4bc4f6f"]]</translatorcomment>
+TolkTolk records: [["579d48c9a1bbe1a4d12a8f26b343692c9578a7114f30aa1ce7210994903a9e6f", "contextual:a315ee6e49f868e24d11d40433f885d3a9b334959753b632407125dfd00a05b0"]]</translatorcomment>
             <translation>Der WLAN-Adapter ist nicht mehr verfügbar.</translation>
         </message>
         <message>
             <source>The selected access point is no longer available. Scan again.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6b19a1c661053e4b1699fe95fc9f329eba2b85d2623a4ed616b8cb6dec63342a", "contextual:f2bb4ae0c24cd30d66c946f58de8c6992bb48733b9296705edb68f0e8b6fa849"]]</translatorcomment>
+TolkTolk records: [["6b19a1c661053e4b1699fe95fc9f329eba2b85d2623a4ed616b8cb6dec63342a", "contextual:0d4a69a4868057e80ba9a41b88b992561810703b728d94790c8ce717fd744f9d"]]</translatorcomment>
             <translation>Der ausgewählte Zugangspunkt ist nicht mehr verfügbar. Scannen Sie erneut.</translation>
         </message>
         <message>
             <source>The saved network profile is no longer available.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e343e99826b8cad3018de7cd21767df6af589a4934d9b11b5808ef395955f18e", "contextual:77b62fda082cc3ca6f60b30640a7efa969baf71c3071af7c776e117fda56b3f1"]]</translatorcomment>
-            <translation>Die gespeicherte Netzwerkprofil ist nicht mehr verfügbar.</translation>
+TolkTolk records: [["2a60580b2c268c7d552e559b2dc293ce05bb51bcf994f8695a41c705c6525b36", "contextual:51fa238c818f8a7da3c5cfbb0a280ed053e75aa05bbb066ff7fa8910036f8fda"]]</translatorcomment>
+            <translation>Das gespeicherte Netzwerkprofil ist nicht mehr verfügbar.</translation>
         </message>
         <message>
             <source>Turn on Wi-Fi before connecting to a saved network.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d4ee26dde626d43b9e47410e3b4bef65aade3aa59f8b2f79c609ccbdd9ecf3b4", "contextual:a0c668857482344d332c553c152b0ee85ac92198c276326b7ce77d7de901ae85"]]</translatorcomment>
-            <translation>Schalten Sie vor der Verbindung zu einem gespeicherten Netzwerk das WLAN ein.</translation>
+TolkTolk records: [["4b043b94c273785ee86699ff3636229eece0b2562e3699f3386a933c4211258e", "contextual:fe3932fbe8baa76c37f0613bc73440d5075b42f3b8226dad6449bc93312f98c9"]]</translatorcomment>
+            <translation>Schalten Sie das WLAN ein, bevor Sie sich mit einem gespeicherten Netzwerk verbinden.</translation>
         </message>
         <message>
             <source>The wired connection profile is no longer available.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["dfe95b8bdd6a701cd8cd478bc523427292a5b341ad2cc5bcc752170e4399b2b9", "contextual:63df064df417c72b07f15d0c7a9765370a9f5e135c88afa96f9fc554d7805ab8"]]</translatorcomment>
-            <translation>Die drahtlose Verbindungsprofil ist nicht mehr verfügbar.</translation>
+TolkTolk records: [["95036cef9e78a15ecfbdaeb6075a48e83208676244951650b8ccafc0dedd570f", "contextual:09ee17acdcb4ee9b4f54262817ea8ed1f35c32a240ddd85490a526607fddb75b"]]</translatorcomment>
+            <translation>Das drahtlose Verbindungsprofil ist nicht mehr verfügbar.</translation>
         </message>
         <message>
             <source>DNS resolution failed after saving the encrypted DNS connection.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2c3074333414c52c60ee52a5d3d5b0817d64ee24300b410940bd2411e5fdaade", "contextual:d6c71faf57fe53d2a7690a644e016630f9d11c4c658985d2e98212f898fea05b"]]</translatorcomment>
-            <translation>Die DNS-Auflösung fehlgeschlagen, nachdem die verschlüsselte DNS-Verbindung gespeichert wurde.</translation>
+TolkTolk records: [["f2a8fa38d2d0086f1e76b334a38470bc6eaa4d28a2dd35adbcd7efdeb2e6ba77", "contextual:eff31a25d3d63ca8349260d9baa72cea086c46ea14d221ce1e77c37b8c5ba870"]]</translatorcomment>
+            <translation>DNS-Auflösung fehlgeschlagen nach Speichern der verschlüsselten DNS-Verbindung.</translation>
         </message>
         <message>
             <source>The connection profile is no longer available.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["dc0cb461d2c229399ea8fe332973a02f748600a7b425de85cefd07c0413b4b07", "contextual:2be976667804a14feb097d24ea9956f66e1a78dcbe6a90594f3c0f5a8984eb4e"]]</translatorcomment>
-            <translation>Geben Sie die IPv4-DNS-Server als IPv4-Adressen ein.</translation>
+TolkTolk records: [["39296d7a23de6b198d7a7087f35a3550196dbfbbcdbdf04ff38c49bfe74ff495", "contextual:4c6fd7c99aaf7f649a434493043cd720bc42fc6ccc0fd94e4a5572a2fe1d476f"]]</translatorcomment>
+            <translation>Das Verbindungsprofil ist nicht mehr verfügbar.</translation>
         </message>
         <message>
             <source>Enter IPv4 DNS servers as IPv4 addresses.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["915e5fff28501d9ed64adb2dd3442f6e89f96ccbe0f9c23dcd06dac8df6636f6", "contextual:994c26fb9267e5811c65b9bb6d368beba1651860990be739ee37bb395005474b"]]</translatorcomment>
-            <translation>Geben Sie die IPv6-DNS-Server als IPv6-Adressen ein.</translation>
+TolkTolk records: [["dc0cb461d2c229399ea8fe332973a02f748600a7b425de85cefd07c0413b4b07", "contextual:64df3b2ec14cd988790c0af9aba3aa8547452a5e4243f1edb6bc47d38429f7a6"]]</translatorcomment>
+            <translation>Geben Sie die IPv4-DNS-Server als IPv4-Adressen ein.</translation>
         </message>
         <message>
             <source>Enter IPv6 DNS servers as IPv6 addresses.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["de49f43e3d92566e4b660bf8dc74a5470956d8a502e8becd9a3c7f1ac605937b", "contextual:9a2fb68aeee4ce6d70ef0e68392a562b33675a1b060c57235cbd32f395c85d30"]]</translatorcomment>
-            <translation>Geben Sie die IPv4-Adressen unter Verwendung der Adress-/Präfix-Notation ein.</translation>
+TolkTolk records: [["915e5fff28501d9ed64adb2dd3442f6e89f96ccbe0f9c23dcd06dac8df6636f6", "contextual:c28ab846c65f496911f654c6379ca4777d2205dadbfa4f75fca746dc7f7a21ec"]]</translatorcomment>
+            <translation>Geben Sie die IPv6-DNS-Server als IPv6-Adressen ein.</translation>
         </message>
         <message>
             <source>Enter IPv4 addresses using address/prefix notation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["036575c1253c73a52e5679a70333e66244478ff18c157080e77da4138d8e5b89", "contextual:7765c3904df064698623214919737aca389ff94cdc31894bc7c9574b69126223"]]</translatorcomment>
-            <translation>Geben Sie die IPv6-Adressen unter Verwendung der Adress-/Präfix-Notation ein.</translation>
+TolkTolk records: [["27b3cbb7d486a45b7d991f89851ec4f18bc33afdbf74a9e669441622e8237e8e", "contextual:a011b76807e6285fbdf077a5076a420625187c79730efb7cc886e5be21ff8107"]]</translatorcomment>
+            <translation>Geben Sie die IPv4-Adressen in Adress-/Präfixnotation ein.</translation>
         </message>
         <message>
             <source>Enter IPv6 addresses using address/prefix notation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["036575c1253c73a52e5679a70333e66244478ff18c157080e77da4138d8e5b89", "contextual:9cd329979943dfc54616b7b5c6328e8b801b88d4f272431ee6cd753f115bbca5"]]</translatorcomment>
-            <translation>Geben Sie die IPv6-Adressen unter Verwendung der Adress-/Präfix-Notation ein.</translation>
+TolkTolk records: [["832b153ecc187b9a284ced573e45524084679f28b774e2d7bb9fd0cb02172920", "contextual:ac6ae20a6403f7d2fa409ae9609ca0336c8fb5aab134b03692aa9e204557e80f"]]</translatorcomment>
+            <translation>Geben Sie die IPv6-Adressen in Adress-/Präfixnotation ein.</translation>
         </message>
         <message>
             <source>Connection Successful</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1963ef0ca8ecb35161d0984d12a9aef98ccbb0bae81abb2af850498e4c432152", "contextual:4208454602cc57fe3d647e1b54ed9065e5e51e3e2a65b4ddb08d95317abcbed4"]]</translatorcomment>
-            <translation>Verbindung erfolgreich hergestellt.</translation>
+TolkTolk records: [["5e4a1807eeee24cd9d0b34f871e85cfc2444a562e02604bc86dc98508311b59e", "contextual:50cbc9e6a067b1c8964dc1ed7f0d9b0b10788a640c92e4c8ba3bb7c8914098f3"]]</translatorcomment>
+            <translation>Verbindung erfolgreich hergestellt</translation>
         </message>
         <message>
             <source>Connected to %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["01a20795afa82ea5fc602558a7d1319864e4e8e0a97bcb051a410919dd290fc4", "contextual:4208454602cc57fe3d647e1b54ed9065e5e51e3e2a65b4ddb08d95317abcbed4"]]</translatorcomment>
+TolkTolk records: [["01a20795afa82ea5fc602558a7d1319864e4e8e0a97bcb051a410919dd290fc4", "contextual:50cbc9e6a067b1c8964dc1ed7f0d9b0b10788a640c92e4c8ba3bb7c8914098f3"]]</translatorcomment>
             <translation>Verbindet mit %1.</translation>
         </message>
     </context>
@@ -326,74 +326,74 @@ TolkTolk records: [["01a20795afa82ea5fc602558a7d1319864e4e8e0a97bcb051a410919dd2
         <message>
             <source>Fingerprint removed.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["97bdc76b0f1947475a31063dcf15d873f74b5712875cd05f96d87956a481808e", "contextual:11d3ae23a64520a6aee9cf9ee41ca094f7260a218f563a8aaa9b4e59ef649b75"]]</translatorcomment>
+TolkTolk records: [["97bdc76b0f1947475a31063dcf15d873f74b5712875cd05f96d87956a481808e", "contextual:f9d016c8b39600a7059354e54d9e88fce9690af43dcf4930c2684008a22b9794"]]</translatorcomment>
             <translation>Fingerabdruck entfernt.</translation>
         </message>
         <message>
             <source>The fingerprint reader is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2c33afe1f472c4cc2a83c4075ae63627856efda573e978a9ba3a1d9866c10106", "contextual:2a6bd0b69db98f0c5782fccee76c89ae8faa554c7257c3ac0cf8291517655fc7"]]</translatorcomment>
-            <translation>Der Fingerabdruckleser ist nicht verfügbar.</translation>
+TolkTolk records: [["14b31ec340aa22c8645936acbf9b7d3eb2f6943e8da4b1648a644f6778ba119e", "contextual:4903b123fdd00d326b841810bd5712964866451336500d7e2c0f72e3224eb8d1"]]</translatorcomment>
+            <translation>Der Fingerabdruckscanner ist nicht verfügbar.</translation>
         </message>
         <message>
             <source>Could not connect to the fingerprint reader.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["eecfebf9eaa45d311507cf28f2aa7a5fec7667186c7fef55cb8e8ce4c5f13ee0", "contextual:207a9ec9bec5df288add5b4b26deb278c32d7ab4c16ac3ae6451f2b9f5542570"]]</translatorcomment>
+TolkTolk records: [["eecfebf9eaa45d311507cf28f2aa7a5fec7667186c7fef55cb8e8ce4c5f13ee0", "contextual:b95e7b2d37b057a785c55f0291b15da39278eb98fa7d5356525627d89b3f56f4"]]</translatorcomment>
             <translation>Konnte keine Verbindung zum Fingerabdruckleser herstellen.</translation>
         </message>
         <message>
             <source>The reader is full. Remove an enrolled fingerprint and try again.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["66a4effc667897bb247bf7d911a1d1102d644c028bd6a1dcfa336eeebf35bda0", "contextual:25a89c235365b6d818ca29f901f5b31dd1eac5a570cbf21161275a6e8ee6fa4c"]]</translatorcomment>
-            <translation>Der Leser ist voll. Entfernen Sie einen bereits registrierten Fingerabdruck und versuchen Sie es erneut.</translation>
+TolkTolk records: [["1bace8ca56da7c10a3b50e9c34bda6156fd8511eebe21b560b5888cb2b68a4d2", "contextual:02daa90767c6c5748d8920d2a1ca0128d731d27297e1fac24f1cfcfe424a5a24"]]</translatorcomment>
+            <translation>Der Reader ist voll. Entfernen Sie eine bereits registrierte Fingerabdruckdaten und versuchen Sie es erneut.</translation>
         </message>
         <message>
             <source>The reader was disconnected. Reconnect it and try again.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["519ecca0cf6488dd074aa85191f1956751ea7429b185e9dc8b0690f7d6827d16", "contextual:f873d019adaeb720670a2955c1e817d8eaf0a1347b49fe2a444ffb5d7a0a7d7c"]]</translatorcomment>
-            <translation>Der Leser wurde getrennt. Verbinden Sie ihn wieder und versuchen Sie es erneut.</translation>
+TolkTolk records: [["993367991c6e053e6511d479eb6f12f7426b78a0bf6be6a659586f2b6d4fe5b3", "contextual:9505921eabc5b0499a69c912f1cd24bd23616cfd8ccc6ad143ef7c2e85aa2210"]]</translatorcomment>
+            <translation>Der Leser wurde getrennt. Verbinden Sie ihn erneut und versuchen Sie es noch einmal.</translation>
         </message>
         <message>
             <source>This finger is already enrolled. Choose another finger.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["89590a5d56343c6c525dcf42d33c7f2c9937c43855c98075c985ce298489bc04", "contextual:a7bec3c56015f6a84260e1e39d8ea820f8c0b089d8d8f79db01ace45144fb568"]]</translatorcomment>
+TolkTolk records: [["89590a5d56343c6c525dcf42d33c7f2c9937c43855c98075c985ce298489bc04", "contextual:dc1ecff2812dd98f5639a08c0715ee207e07969ac161b91fcb2cf7df14c4b6e3"]]</translatorcomment>
             <translation>Dieser Finger ist bereits registriert. Wählen Sie einen anderen Finger aus.</translation>
         </message>
         <message>
             <source>The reader could not enroll this finger. Try again.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8f1f2bbf1f67bec489ebb5e2d2874471e59dc48569f0219dad7eefe6d7ab6c90", "contextual:c82eb7816004cf00abbf8d5c5bb3ddc3c3d3a1c5c86ac9925fd055370cc8e995"]]</translatorcomment>
-            <translation>Der Leser konnte diesen Finger nicht registrieren. Versuchen Sie es erneut.</translation>
+TolkTolk records: [["a506107481252a91395dc506ca6f86b4551cac1b013214be8a126aab9b724283", "contextual:a9f88fa46ec0c86e2171127d5657437828bae9a4a60de69c4ce43759e8ce5103"]]</translatorcomment>
+            <translation>Der Leser konnte diesen Finger nicht registrieren. Versuchen Sie es noch einmal.</translation>
         </message>
         <message>
             <source>Swipe the full length of your finger across the reader.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["af828398e87c27e4e13e52a5a093c87853cf79753ab4d0d01a2a64ae2fcc8b0f", "contextual:ad33855a474718146ba0170d0ef8f112b730fe473f8276ab296e975f932794b2"]]</translatorcomment>
-            <translation>Fahren Sie mit dem Scannen Ihres Fingers über den Leser.</translation>
+TolkTolk records: [["ec2db3d4b94c8d2123af150664e4030f5630a106b277fe0284cf45b76a5618f0", "contextual:2e09c5c733483a70c0dcaca2c2a90f71302ff9bc02101cb45963c45f4e014cfe"]]</translatorcomment>
+            <translation>Führen Sie Ihren Finger in seiner vollen Länge über den Scanner.</translation>
         </message>
         <message>
             <source>Center your finger on the reader and try again.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["313ff4f90d9995d89f8a67f5644ce19557b4c33277a8a8c314ba6563dee092e6", "contextual:c768e5056bdc40329153029f28764b3f8b9c99f0eedc0a6078ddd3bada299433"]]</translatorcomment>
+TolkTolk records: [["313ff4f90d9995d89f8a67f5644ce19557b4c33277a8a8c314ba6563dee092e6", "contextual:89b889bdcb89ddfb7aaa353f39c4bbefcc272fb4958a3703d4418412ced49a2d"]]</translatorcomment>
             <translation>Legen Sie Ihren Finger in die Mitte des Scanners und versuchen Sie es erneut.</translation>
         </message>
         <message>
             <source>Lift your finger, then scan it again.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["298e033bf9fa9a150e9e8b1d6ac9ca33343f00565b3a0ffc897ed28dd2357e07", "contextual:aeb19cdabc54fba1f2fac93c9448396cf853298d1434bdcb47af7528637e52d4"]]</translatorcomment>
-            <translation>Heben Sie Ihren Finger ab und scannen Sie ihn dann wieder.</translation>
+TolkTolk records: [["9000e29fd74d1e7bae33f17019550d3af9c47be5c8a109e7dd83d95f20204afc", "contextual:bb33afa884e3c8e4f1c3a9e624a692dc2854a3d93d58015b61cbd375b8c76a82"]]</translatorcomment>
+            <translation>Heben Sie Ihren Finger und scannen Sie ihn dann erneut.</translation>
         </message>
         <message>
             <source>Scan your finger again.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["26599b6e67963a88c336b7fa05414f91049b2b1a3d39223ceb38579d8727b9a7", "contextual:e925c6f101d0052a2a145124d19f921f724656038306d83b6d29ffd47019a563"]]</translatorcomment>
+TolkTolk records: [["26599b6e67963a88c336b7fa05414f91049b2b1a3d39223ceb38579d8727b9a7", "contextual:2ab74c54e857e45a1ee4d3c16c60e566a91cb771242ddb1fb8b02b82f513c255"]]</translatorcomment>
             <translation>Scannen Sie Ihren Finger erneut.</translation>
         </message>
         <message>
             <source>Credential operation failed.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["dc61d5b896f5edae4d50afc8e1c4564acfb6366a39d0638e39c4896b1db553fc", "contextual:cfbe3f4f2890feef140b7c3b3cbcf9bb44ce8ad44e8b65932f7346bc738331b8"]]</translatorcomment>
-            <translation>Die Bereitstellung der Authentifizierungsdaten ist fehlgeschlagen.</translation>
+TolkTolk records: [["ee71aae3ae2f3a56fecacc9030bfbab29e733d40317ecad484af3d0b0ba4b1b1", "contextual:03abad3153cd32b41b8624ebf2fb0a1b0ce3a3880270c930b31852df4023e310"]]</translatorcomment>
+            <translation>Die Anmeldung ist fehlgeschlagen.</translation>
         </message>
     </context>
 </TS>
