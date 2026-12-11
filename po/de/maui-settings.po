@@ -9267,11 +9267,12 @@ msgstr "Wetter"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["d5ff92ee2de518e70eaab65c9718b9ec85ef52c150fd2e663ab44dea07a9dc40",
+# [["21d699ed42e387772c0c2951563ed983d3935865cd9086e6acbcceb147b56399",
 # "contextual:4554d0abe0a60c260156839f0b0601941ecf57d620338f76d8feb070b37c3aaa"]]
 #: src/views/sidebar/applications/DefaultAppsPage.qml:36
+#, fuzzy
 msgid "Web browser"
-msgstr "Webbrowser"
+msgstr "Web browser"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -9560,12 +9561,11 @@ msgstr "qmlgreet ist nicht verfügbar."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["a547b68b3a57c0354c4df64f503ca5ec8c2b023a4789bbddf877ebe167d9997e",
+# [["cc8a67e86932cf9c73a815435149ba597477b4c9ef19a1da801f955657effaeb",
 # "contextual:45c65661d2d1c9974e5bd91d42f05c457c40d2b8e54f8231548349116ffdbd6f"]]
 #: src/views/sidebar/security_login/LogoutMenuPage.qml:46
-#, fuzzy
 msgid "qmlogout is not available."
-msgstr "qmlogout is not available."
+msgstr "„qmLogout“ ist nicht verfügbar."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:

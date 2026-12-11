@@ -5580,7 +5580,6 @@ msgstr ""
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:470
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:481
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:492
-#, fuzzy
 msgid "N/A"
 msgstr "N/A"
 
