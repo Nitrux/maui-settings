@@ -6,6 +6,9 @@
 #include <QDBusReply>
 #include <QDBusVariant>
 #include <QDateTime>
+#include <QFutureWatcher>
+#include <QTimer>
+#include <QtConcurrentRun>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -135,8 +138,11 @@ BatteryController::BatteryController(QObject *parent)
                        this,
                        SLOT(handleDeviceChanged(QDBusObjectPath)));
 
-    loadHistory();
-    refresh();
+    QTimer::singleShot(0, this, [this]() {
+        loadHistory();
+        Q_EMIT historyChanged();
+        refresh();
+    });
 }
 
 void BatteryController::handlePropertiesChanged(const QString &interfaceName,
@@ -184,6 +190,74 @@ QVariantList BatteryController::history() const { return historyVariantList(); }
 
 void BatteryController::refresh()
 {
+    if (m_refreshRunning)
+    {
+        m_refreshPending = true;
+        return;
+    }
+    m_refreshRunning = true;
+    State state;
+    state.available = m_available;
+    state.hasBattery = m_hasBattery;
+    state.percentage = m_percentage;
+    state.state = m_state;
+    state.charging = m_charging;
+    state.pluggedIn = m_pluggedIn;
+    state.onBattery = m_onBattery;
+    state.timeToEmpty = m_timeToEmpty;
+    state.timeToFull = m_timeToFull;
+    state.health = m_health;
+    state.capacityLevel = m_capacityLevel;
+    state.technology = m_technology;
+    state.energy = m_energy;
+    state.energyFull = m_energyFull;
+    state.energyFullDesign = m_energyFullDesign;
+    state.energyRate = m_energyRate;
+    state.voltage = m_voltage;
+    state.chargeCycles = m_chargeCycles;
+    state.vendor = m_vendor;
+    state.model = m_model;
+    auto *watcher = new QFutureWatcher<State>(this);
+    connect(watcher, &QFutureWatcher<State>::finished, this, [this, watcher]() {
+        const State result = watcher->result();
+        watcher->deleteLater();
+        m_refreshRunning = false;
+        m_available = result.available;
+        m_hasBattery = result.hasBattery;
+        m_percentage = result.percentage;
+        m_state = result.state;
+        m_charging = result.charging;
+        m_pluggedIn = result.pluggedIn;
+        m_onBattery = result.onBattery;
+        m_timeToEmpty = result.timeToEmpty;
+        m_timeToFull = result.timeToFull;
+        m_health = result.health;
+        m_capacityLevel = result.capacityLevel;
+        m_technology = result.technology;
+        m_energy = result.energy;
+        m_energyFull = result.energyFull;
+        m_energyFullDesign = result.energyFullDesign;
+        m_energyRate = result.energyRate;
+        m_voltage = result.voltage;
+        m_chargeCycles = result.chargeCycles;
+        m_vendor = result.vendor;
+        m_model = result.model;
+        const bool historyWasChanged = result.sampleHistory && addHistorySample(QDateTime::currentSecsSinceEpoch());
+        if (result.notify)
+            Q_EMIT dataChanged();
+        if (historyWasChanged)
+            Q_EMIT historyChanged();
+        if (m_refreshPending)
+        {
+            m_refreshPending = false;
+            refresh();
+        }
+    });
+    watcher->setFuture(QtConcurrent::run([state]() { return readState(state); }));
+}
+
+BatteryController::State BatteryController::readState(State state)
+{
     const QDBusConnection connection = QDBusConnection::systemBus();
     const QString upowerService = QStringLiteral("org.freedesktop.UPower");
     const QString upowerPath = QStringLiteral("/org/freedesktop/UPower");
@@ -195,12 +269,11 @@ void BatteryController::refresh()
                           connection);
 
     if (!upower.isValid()) {
-        const bool changed = m_available || m_hasBattery;
-        m_available = false;
-        m_hasBattery = false;
-        if (changed)
-            Q_EMIT dataChanged();
-        return;
+        const bool changed = state.available || state.hasBattery;
+        state.available = false;
+        state.hasBattery = false;
+        state.notify = changed;
+        return state;
     }
 
     QString batteryPath;
@@ -218,16 +291,15 @@ void BatteryController::refresh()
         || normalizedStatus == QLatin1String("full")
         || normalizedStatus == QLatin1String("not charging");
 
-    m_onBattery = !(mainsOnline || statusImpliesAc);
+    state.onBattery = !(mainsOnline || statusImpliesAc);
 
     const QDBusReply<QDBusObjectPath> displayDevice = upower.call(QStringLiteral("GetDisplayDevice"));
     if (!displayDevice.isValid() || displayDevice.value().path() == QLatin1String("/")) {
-        const bool changed = m_available || m_hasBattery;
-        m_available = true;
-        m_hasBattery = false;
-        if (changed)
-            Q_EMIT dataChanged();
-        return;
+        const bool changed = state.available || state.hasBattery;
+        state.available = true;
+        state.hasBattery = false;
+        state.notify = changed;
+        return state;
     }
 
     const QString devicePath = displayDevice.value().path();
@@ -274,12 +346,11 @@ void BatteryController::refresh()
 
     QDBusInterface device(upowerService, devicePath, deviceInterface, connection);
     if (!device.isValid()) {
-        const bool changed = m_available || m_hasBattery;
-        m_available = true;
-        m_hasBattery = false;
-        if (changed)
-            Q_EMIT dataChanged();
-        return;
+        const bool changed = state.available || state.hasBattery;
+        state.available = true;
+        state.hasBattery = false;
+        state.notify = changed;
+        return state;
     }
 
     const auto property = [&devicePath, &deviceInterface, &upowerService, &connection](const char *name) {
@@ -293,77 +364,76 @@ void BatteryController::refresh()
     const QVariant present = property("IsPresent");
     const bool hasBattery = systemBatteryAvailable && type.toInt() == 2 && present.toBool();
 
-    m_available = true;
-    m_hasBattery = hasBattery;
+    state.available = true;
+    state.hasBattery = hasBattery;
     if (!hasBattery) {
-        Q_EMIT dataChanged();
-        return;
+        state.notify = true;
+        return state;
     }
 
-    m_percentage = MauiKitSystem::parseBatteryPercent(capacityText);
-    m_pluggedIn = !m_onBattery;
+    state.percentage = MauiKitSystem::parseBatteryPercent(capacityText);
+    state.pluggedIn = !state.onBattery;
 
     double health = detailProperty("Capacity").toDouble();
     if (health <= 0.0)
         health = property("Capacity").toDouble();
 
-    m_energy = qMax(0.0, property("Energy").toDouble());
-    m_energyFull = qMax(0.0, property("EnergyFull").toDouble());
-    m_energyFullDesign = qMax(0.0, detailProperty("EnergyFullDesign").toDouble());
-    if (health <= 0.0 && m_energyFullDesign > 0.0) {
+    state.energy = qMax(0.0, property("Energy").toDouble());
+    state.energyFull = qMax(0.0, property("EnergyFull").toDouble());
+    state.energyFullDesign = qMax(0.0, detailProperty("EnergyFullDesign").toDouble());
+    if (health <= 0.0 && state.energyFullDesign > 0.0) {
         const double detailEnergyFull = detailProperty("EnergyFull").toDouble();
         if (detailEnergyFull > 0.0)
-            health = (detailEnergyFull / m_energyFullDesign) * 100.0;
+            health = (detailEnergyFull / state.energyFullDesign) * 100.0;
     }
-    m_health = qBound(0, qRound(health), 100);
-    m_capacityLevel = capacityLevelText(detailProperty("CapacityLevel").toInt());
-    m_technology = technologyText(detailProperty("Technology").toInt());
-    m_energyRate = qMax(0.0, property("EnergyRate").toDouble());
-    m_voltage = qMax(0.0, detailProperty("Voltage").toDouble());
-    if (m_voltage <= 0.0)
-        m_voltage = qMax(0.0, property("Voltage").toDouble());
+    state.health = qBound(0, qRound(health), 100);
+    state.capacityLevel = capacityLevelText(detailProperty("CapacityLevel").toInt());
+    state.technology = technologyText(detailProperty("Technology").toInt());
+    state.energyRate = qMax(0.0, property("EnergyRate").toDouble());
+    state.voltage = qMax(0.0, detailProperty("Voltage").toDouble());
+    if (state.voltage <= 0.0)
+        state.voltage = qMax(0.0, property("Voltage").toDouble());
 
     const QVariant chargeCycles = detailProperty("ChargeCycles");
-    m_chargeCycles = chargeCycles.isValid() && !chargeCycles.isNull()
+    state.chargeCycles = chargeCycles.isValid() && !chargeCycles.isNull()
         ? chargeCycles.toInt()
         : -1;
-    if (m_chargeCycles <= 0)
-        m_chargeCycles = -1;
+    if (state.chargeCycles <= 0)
+        state.chargeCycles = -1;
 
-    m_vendor = detailProperty("Vendor").toString();
-    if (m_vendor.isEmpty())
-        m_vendor = property("Vendor").toString();
-    m_model = detailProperty("Model").toString();
-    if (m_model.isEmpty())
-        m_model = property("Model").toString();
+    state.vendor = detailProperty("Vendor").toString();
+    if (state.vendor.isEmpty())
+        state.vendor = property("Vendor").toString();
+    state.model = detailProperty("Model").toString();
+    if (state.model.isEmpty())
+        state.model = property("Model").toString();
 
     const int stateValue = property("State").toInt();
-    m_charging = normalizedStatus == QLatin1String("charging") || stateValue == 1;
+    state.charging = normalizedStatus == QLatin1String("charging") || stateValue == 1;
     switch (stateValue) {
     case 1:
-        m_state = QStringLiteral("Charging");
+        state.state = QStringLiteral("Charging");
         break;
     case 2:
-        m_state = QStringLiteral("Discharging");
+        state.state = QStringLiteral("Discharging");
         break;
     case 4:
-        m_state = QStringLiteral("Fully charged");
+        state.state = QStringLiteral("Fully charged");
         break;
     case 3:
-        m_state = QStringLiteral("Empty");
+        state.state = QStringLiteral("Empty");
         break;
     default:
-        m_state = QStringLiteral("Unknown");
+        state.state = QStringLiteral("Unknown");
         break;
     }
 
-    m_timeToEmpty = qMax<qint64>(0, property("TimeToEmpty").toLongLong());
-    m_timeToFull = qMax<qint64>(0, property("TimeToFull").toLongLong());
+    state.timeToEmpty = qMax<qint64>(0, property("TimeToEmpty").toLongLong());
+    state.timeToFull = qMax<qint64>(0, property("TimeToFull").toLongLong());
 
-    const bool historyWasChanged = addHistorySample(QDateTime::currentSecsSinceEpoch());
-    Q_EMIT dataChanged();
-    if (historyWasChanged)
-        Q_EMIT historyChanged();
+    state.notify = true;
+    state.sampleHistory = true;
+    return state;
 }
 
 void BatteryController::loadHistory()

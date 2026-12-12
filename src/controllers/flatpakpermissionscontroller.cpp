@@ -4,6 +4,8 @@
 #include <KConfigGroup>
 
 #include <QDir>
+#include <QFutureWatcher>
+#include <QtConcurrentRun>
 #include <QFile>
 #include <QFileInfo>
 #include <QMap>
@@ -242,7 +244,6 @@ bool samePermission(const QVariantMap &left, const QVariantMap &right)
 FlatpakPermissionsController::FlatpakPermissionsController(QObject *parent)
     : QObject(parent)
 {
-    reload();
 }
 
 bool FlatpakPermissionsController::available() const
@@ -536,9 +537,12 @@ QVariantList FlatpakPermissionsController::buildPermissions(const KConfig &defau
     return permissions;
 }
 
-void FlatpakPermissionsController::loadApplications()
+FlatpakPermissionsController::ApplicationSnapshot FlatpakPermissionsController::readApplications()
 {
-    m_applicationData.clear();
+    ApplicationSnapshot snapshot;
+    snapshot.available = !QStandardPaths::findExecutable(QStringLiteral("flatpak")).isEmpty();
+    for (const auto &baseDirectory : flatpakBaseDirectories())
+        snapshot.available = snapshot.available || QFileInfo::exists(baseDirectory + QStringLiteral("/app"));
     const QMap<QString, QString> installedNames = installedFlatpakNames();
     QMap<QString, Application> found;
 
@@ -565,28 +569,50 @@ void FlatpakPermissionsController::loadApplications()
     }
 
     for (auto it = found.cbegin(); it != found.cend(); ++it)
-    {
-        m_applicationData.append(it.value());
-        m_applications.append(QVariantMap{
-            {QStringLiteral("id"), it.value().appId},
-            {QStringLiteral("name"), it.value().displayName},
-            {QStringLiteral("icon"), it.value().appId},
-        });
-    }
+        snapshot.applications.append(it.value());
+    return snapshot;
 }
 
 void FlatpakPermissionsController::reload()
+{
+    if (m_loading)
+    {
+        m_reloadPending = true;
+        return;
+    }
+    m_loading = true;
+    auto *watcher = new QFutureWatcher<ApplicationSnapshot>(this);
+    connect(watcher, &QFutureWatcher<ApplicationSnapshot>::finished, this, [this, watcher]() {
+        const auto snapshot = watcher->result();
+        watcher->deleteLater();
+        m_loading = false;
+        if (m_reloadPending)
+        {
+            m_reloadPending = false;
+            reload();
+            return;
+        }
+        applyApplications(snapshot);
+    });
+    watcher->setFuture(QtConcurrent::run(&FlatpakPermissionsController::readApplications));
+}
+
+void FlatpakPermissionsController::applyApplications(const ApplicationSnapshot &snapshot)
 {
     const bool previousAvailable = m_available;
     const QString previousAppId = m_selectedAppId;
     const QString previousAppName = m_selectedAppName;
     const QVariantList previousApplications = m_applications;
 
+    m_available = snapshot.available;
+    m_applicationData = snapshot.applications;
     m_applications.clear();
-    m_available = !QStandardPaths::findExecutable(QStringLiteral("flatpak")).isEmpty();
-    loadApplications();
-    for (const QString &baseDirectory : flatpakBaseDirectories())
-        m_available = m_available || QFileInfo::exists(baseDirectory + QStringLiteral("/app"));
+    for (const auto &application : m_applicationData)
+        m_applications.append(QVariantMap{
+            {QStringLiteral("id"), application.appId},
+            {QStringLiteral("name"), application.displayName},
+            {QStringLiteral("icon"), application.appId},
+        });
 
     if (m_available != previousAvailable)
         Q_EMIT availableChanged();

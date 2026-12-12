@@ -1,5 +1,8 @@
 #include "displayscontroller.h"
 
+#include <QFutureWatcher>
+#include <QtConcurrentRun>
+
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -57,7 +60,6 @@ DisplaysController::DisplaysController(QObject *parent)
     , m_available(!QStandardPaths::findExecutable(QStringLiteral("hyprscreend")).isEmpty()
                   && !QStandardPaths::findExecutable(QStringLiteral("hyprctl")).isEmpty())
 {
-    reload();
 }
 
 bool DisplaysController::available() const { return m_available; }
@@ -272,18 +274,13 @@ void DisplaysController::loadConfiguration()
     }
 }
 
-void DisplaysController::loadMonitors()
+void DisplaysController::loadMonitors(const QByteArray &data)
 {
     m_monitors.clear();
     m_monitorsVariant.clear();
     m_manualSettings.clear();
 
-    QProcess process;
-    process.start(QStringLiteral("hyprctl"), {QStringLiteral("monitors"), QStringLiteral("-j")});
-    if (!process.waitForFinished(3000) || process.exitCode() != 0)
-        return;
-
-    const QJsonDocument document = QJsonDocument::fromJson(process.readAllStandardOutput());
+    const QJsonDocument document = QJsonDocument::fromJson(data);
     if (!document.isArray())
         return;
 
@@ -380,13 +377,38 @@ void DisplaysController::loadConfiguredEntries()
 
 void DisplaysController::reload()
 {
-    loadConfiguration();
-    loadMonitors();
-    loadConfiguredEntries();
-    Q_EMIT settingsChanged();
-    Q_EMIT monitorsChanged();
-    Q_EMIT selectedMonitorChanged();
-    Q_EMIT selectedSettingsChanged();
+    if (m_loading)
+    {
+        m_reloadPending = true;
+        return;
+    }
+    m_loading = true;
+    auto *watcher = new QFutureWatcher<QByteArray>(this);
+    connect(watcher, &QFutureWatcher<QByteArray>::finished, this, [this, watcher]() {
+        const auto data = watcher->result();
+        watcher->deleteLater();
+        m_loading = false;
+        if (m_reloadPending)
+        {
+            m_reloadPending = false;
+            reload();
+            return;
+        }
+        loadConfiguration();
+        loadMonitors(data);
+        loadConfiguredEntries();
+        Q_EMIT settingsChanged();
+        Q_EMIT monitorsChanged();
+        Q_EMIT selectedMonitorChanged();
+        Q_EMIT selectedSettingsChanged();
+    });
+    watcher->setFuture(QtConcurrent::run([]() -> QByteArray {
+        QProcess process;
+        process.start(QStringLiteral("hyprctl"), {QStringLiteral("monitors"), QStringLiteral("-j")});
+        if (!process.waitForFinished(3000) || process.exitCode() != 0)
+            return {};
+        return process.readAllStandardOutput();
+    }));
 }
 
 QStringList DisplaysController::resolutionsFor(const Monitor &monitor) const

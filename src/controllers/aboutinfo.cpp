@@ -12,10 +12,13 @@
 #include <QStringList>
 #include <QSysInfo>
 #include <QTimer>
+#include <QFutureWatcher>
+#include <QtConcurrentRun>
 #include <QVariantMap>
 #include <QList>
 #ifdef Q_OS_LINUX
 #include <sys/sysinfo.h>
+#include <sys/utsname.h>
 #endif
 
 namespace
@@ -459,18 +462,53 @@ QVariantList AboutInfo::graphicsDeviceList()
 
 AboutInfo::AboutInfo(QObject *parent)
     : QObject(parent)
-    , m_graphicsDevices(graphicsDeviceList())
 {
-    auto *timer = new QTimer(this);
-    timer->setInterval(2000);
-    timer->setSingleShot(false);
-    connect(timer, &QTimer::timeout, this, &AboutInfo::refreshStorageDevices);
-    timer->start();
+    m_storageTimer.setInterval(2000);
+    connect(&m_storageTimer, &QTimer::timeout, this, &AboutInfo::refreshStorageDevices);
+}
 
+bool AboutInfo::active() const
+{
+    return m_active;
+}
+
+void AboutInfo::setActive(bool active)
+{
+    if (m_active == active)
+        return;
+    m_active = active;
+    Q_EMIT activeChanged();
+    if (!active)
+    {
+        m_storageTimer.stop();
+        return;
+    }
+    initialize();
     refreshStorageDevices();
+    m_storageTimer.start();
+}
+
+void AboutInfo::initialize()
+{
+    if (m_initialized)
+        return;
+    m_initialized = true;
+    auto *watcher = new QFutureWatcher<QVariantMap>(this);
+    connect(watcher, &QFutureWatcher<QVariantMap>::finished, this, [this, watcher]() {
+        m_information = watcher->result();
+        m_graphicsDevices = m_information.value(QStringLiteral("graphicsDevices")).toList();
+        watcher->deleteLater();
+        Q_EMIT informationChanged();
+    });
+    watcher->setFuture(QtConcurrent::run(&AboutInfo::readInformation));
 }
 
 QVariantMap AboutInfo::frameworkVersions() const
+{
+    return m_information.value(QStringLiteral("frameworkVersions")).toMap();
+}
+
+QVariantMap AboutInfo::readFrameworkVersions()
 {
     QVariantMap versions;
     const QStringList libraries = {QStringLiteral("Accounts"), QStringLiteral("Audio"), QStringLiteral("Archiver"),
@@ -531,69 +569,69 @@ qint64 AboutInfo::readMemInfoValueKB(const QString &key)
 
 QString AboutInfo::readCpuModel()
 {
-    QProcess process;
-    process.start(QStringLiteral("grep"), {QStringLiteral("-m"), QStringLiteral("1"), QStringLiteral("model name"), QStringLiteral("/proc/cpuinfo")});
-    if (process.waitForFinished(3000) && process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0)
-    {
-        const QString output = QString::fromUtf8(process.readAllStandardOutput()).trimmed();
-        const int separatorIndex = output.indexOf(QLatin1Char(':'));
-        if (separatorIndex >= 0)
-        {
-            const QString model = output.mid(separatorIndex + 1).trimmed();
-            if (!model.isEmpty())
-                return model;
-        }
-    }
-
     const QString path = firstExistingPath({QStringLiteral("/proc/cpuinfo")});
     return path.isEmpty() ? QString() : readCpuModelFromPath(path);
 }
 
-QString AboutInfo::osDistribution() const
+QVariantMap AboutInfo::readInformation()
 {
     const QString releasePath = firstExistingPath({QStringLiteral("/etc/os-release"), QStringLiteral("/usr/lib/os-release")});
     const QString distribution = releasePath.isEmpty() ? QString() : readReleaseValue(releasePath, QStringLiteral("NAME"));
-    return distribution.isEmpty() ? QStringLiteral("Unknown operating system") : distribution;
+    const QString version = releasePath.isEmpty() ? QString() : readReleaseValue(releasePath, QStringLiteral("VERSION"));
+    const QString host = QSysInfo::machineHostName();
+    const QString cpu = readCpuModel();
+    struct utsname systemInfo {};
+    const QString architecture = ::uname(&systemInfo) == 0 ? QString::fromLocal8Bit(systemInfo.machine) : QString();
+    const qint64 total = readMemInfoValueKB(QStringLiteral("MemTotal"));
+    const qint64 available = readMemInfoValueKB(QStringLiteral("MemAvailable"));
+    return {
+        {QStringLiteral("frameworkVersions"), readFrameworkVersions()},
+        {QStringLiteral("osDistribution"), distribution.isEmpty() ? QStringLiteral("Unknown operating system") : distribution},
+        {QStringLiteral("osVersion"), version.isEmpty() ? QStringLiteral("Unknown version") : version},
+        {QStringLiteral("osKernel"), QStringLiteral("%1 %2").arg(QSysInfo::kernelType(), QSysInfo::kernelVersion())},
+        {QStringLiteral("osSession"), formatSession(envValue("XDG_SESSION_TYPE"), envValue("XDG_CURRENT_DESKTOP"))},
+        {QStringLiteral("hostName"), host.isEmpty() ? QStringLiteral("Unknown host") : host},
+        {QStringLiteral("cpuModel"), cpu.isEmpty() ? QStringLiteral("Unknown CPU") : cpu},
+        {QStringLiteral("cpuArchitecture"), architecture.isEmpty() ? QStringLiteral("Unknown architecture") : architecture},
+        {QStringLiteral("memoryTotal"), total <= 0 ? QStringLiteral("Unknown total memory") : formatBytes(total * 1024)},
+        {QStringLiteral("memoryAvailable"), available <= 0 ? QStringLiteral("Unknown available memory") : formatBytes(available * 1024)},
+        {QStringLiteral("graphicsDevices"), graphicsDeviceList()}
+    };
+}
+
+QString AboutInfo::osDistribution() const
+{
+    return m_information.value(QStringLiteral("osDistribution"), QStringLiteral("Unknown operating system")).toString();
 }
 
 QString AboutInfo::osVersion() const
 {
-    const QString releasePath = firstExistingPath({QStringLiteral("/etc/os-release"), QStringLiteral("/usr/lib/os-release")});
-    const QString version = releasePath.isEmpty() ? QString() : readReleaseValue(releasePath, QStringLiteral("VERSION"));
-    return version.isEmpty() ? QStringLiteral("Unknown version") : version;
+    return m_information.value(QStringLiteral("osVersion"), QStringLiteral("Unknown version")).toString();
 }
 
 QString AboutInfo::osKernel() const
 {
-    return QStringLiteral("%1 %2").arg(QSysInfo::kernelType(), QSysInfo::kernelVersion());
+    return m_information.value(QStringLiteral("osKernel")).toString();
 }
 
 QString AboutInfo::osSession() const
 {
-    return formatSession(envValue("XDG_SESSION_TYPE"), envValue("XDG_CURRENT_DESKTOP"));
+    return m_information.value(QStringLiteral("osSession")).toString();
 }
 
 QString AboutInfo::hostName() const
 {
-    const QString host = QSysInfo::machineHostName();
-    return host.isEmpty() ? QStringLiteral("Unknown host") : host;
+    return m_information.value(QStringLiteral("hostName"), QStringLiteral("Unknown host")).toString();
 }
 
 QString AboutInfo::cpuModel() const
 {
-    const QString model = readCpuModel();
-    return model.isEmpty() ? QStringLiteral("Unknown CPU") : model;
+    return m_information.value(QStringLiteral("cpuModel"), QStringLiteral("Unknown CPU")).toString();
 }
 
 QString AboutInfo::cpuArchitecture() const
 {
-    QProcess process;
-    process.start(QStringLiteral("uname"), {QStringLiteral("-m")});
-    if (!process.waitForFinished(3000) || process.exitStatus() != QProcess::NormalExit || process.exitCode() != 0)
-        return QStringLiteral("Unknown architecture");
-
-    const QString architecture = QString::fromUtf8(process.readAllStandardOutput()).trimmed();
-    return architecture.isEmpty() ? QStringLiteral("Unknown architecture") : architecture;
+    return m_information.value(QStringLiteral("cpuArchitecture"), QStringLiteral("Unknown architecture")).toString();
 }
 
 QVariantList AboutInfo::graphicsDevices() const
@@ -603,30 +641,30 @@ QVariantList AboutInfo::graphicsDevices() const
 
 QString AboutInfo::memoryTotal() const
 {
-    const qint64 total = readMemInfoValueKB(QStringLiteral("MemTotal"));
-    if (total <= 0)
-        return QStringLiteral("Unknown total memory");
-
-    return formatBytes(total * 1024);
+    return m_information.value(QStringLiteral("memoryTotal"), QStringLiteral("Unknown total memory")).toString();
 }
 
 QString AboutInfo::memoryAvailable() const
 {
-    const qint64 available = readMemInfoValueKB(QStringLiteral("MemAvailable"));
-    if (available <= 0)
-        return QStringLiteral("Unknown available memory");
-
-    return formatBytes(available * 1024);
+    return m_information.value(QStringLiteral("memoryAvailable"), QStringLiteral("Unknown available memory")).toString();
 }
 
 void AboutInfo::refreshStorageDevices()
 {
-    const QVariantList devices = storageDeviceList();
-    if (devices == m_storageDevices)
+    if (!m_active || m_storageRefreshRunning)
         return;
-
-    m_storageDevices = devices;
-    Q_EMIT storageDevicesChanged();
+    m_storageRefreshRunning = true;
+    auto *watcher = new QFutureWatcher<QVariantList>(this);
+    connect(watcher, &QFutureWatcher<QVariantList>::finished, this, [this, watcher]() {
+        const auto devices = watcher->result();
+        watcher->deleteLater();
+        m_storageRefreshRunning = false;
+        if (!m_active || devices == m_storageDevices)
+            return;
+        m_storageDevices = devices;
+        Q_EMIT storageDevicesChanged();
+    });
+    watcher->setFuture(QtConcurrent::run(&storageDeviceList));
 }
 
 QVariantList AboutInfo::storageDevices() const

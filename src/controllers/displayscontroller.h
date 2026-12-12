@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QHash>
+#include <QByteArray>
 #include <QObject>
 #include <QStringList>
 #include <QVariantList>
@@ -66,7 +67,7 @@ private:
     struct ManualSettings { QString mode; double scale = 1.0; int x = 0; int y = 0; };
 
     void loadConfiguration();
-    void loadMonitors();
+    void loadMonitors(const QByteArray &data);
     void loadConfiguredEntries();
     QString currentMode() const;
     QStringList resolutionsFor(const Monitor &monitor) const;
@@ -83,6 +84,8 @@ private:
     static QString modeResolution(const QString &mode);
     static double modeRefreshRate(const QString &mode);
 
+    bool m_loading = false;
+    bool m_reloadPending = false;
     QString m_configPath;
     QString m_hyprConfigPath;
     QString m_internalOutput;

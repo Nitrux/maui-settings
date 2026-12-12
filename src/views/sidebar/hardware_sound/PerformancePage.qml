@@ -52,7 +52,7 @@ Maui.ScrollColumn {
         control.wideParent = control.parent
         control.updateResponsiveParent()
     }
-    Component.onCompleted: { reloadSettings(); syncGraphicsModeSelection() }
+    Component.onCompleted: { reloadSettings(); if (graphics) graphics.reload(); syncGraphicsModeSelection() }
 
     Connections
     {

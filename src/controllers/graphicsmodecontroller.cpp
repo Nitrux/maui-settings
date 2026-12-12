@@ -1,5 +1,8 @@
 #include "graphicsmodecontroller.h"
 
+#include <QFutureWatcher>
+#include <QtConcurrentRun>
+
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QProcess>
@@ -28,7 +31,6 @@ bool supportedMode(const QString &mode)
 GraphicsModeController::GraphicsModeController(QObject *parent)
     : QObject(parent)
 {
-    reload();
 }
 
 bool GraphicsModeController::available() const
@@ -66,14 +68,25 @@ void GraphicsModeController::reload()
     if (m_busy)
         return;
 
-    m_available = !QStandardPaths::findExecutable(QStringLiteral("envycontrol")).isEmpty()
-        && QFileInfo::exists(QString::fromLatin1(overlayrootChrootPath))
-        && detectSupportedHardware();
-    m_currentMode = m_available ? queryCurrentMode() : QString();
-    m_pendingMode.clear();
-    m_rebootRequired = false;
-    setErrorMessage(QString());
-    Q_EMIT stateChanged();
+    setBusy(true);
+    using Discovery = QPair<bool, QString>;
+    auto *watcher = new QFutureWatcher<Discovery>(this);
+    connect(watcher, &QFutureWatcher<Discovery>::finished, this, [this, watcher]() {
+        const auto result = watcher->result();
+        watcher->deleteLater();
+        m_available = result.first;
+        m_currentMode = result.second;
+        m_pendingMode.clear();
+        m_rebootRequired = false;
+        m_errorMessage.clear();
+        setBusy(false);
+    });
+    watcher->setFuture(QtConcurrent::run([]() -> Discovery {
+        const bool available = !QStandardPaths::findExecutable(QStringLiteral("envycontrol")).isEmpty()
+            && QFileInfo::exists(QString::fromLatin1(overlayrootChrootPath))
+            && detectSupportedHardware();
+        return {available, available ? queryCurrentMode() : QString()};
+    }));
 }
 
 void GraphicsModeController::setMode(const QString &mode)
@@ -127,7 +140,7 @@ void GraphicsModeController::setMode(const QString &mode)
     job->start();
 }
 
-bool GraphicsModeController::detectSupportedHardware() const
+bool GraphicsModeController::detectSupportedHardware()
 {
     const QString lspci = QStandardPaths::findExecutable(QStringLiteral("lspci"));
     if (lspci.isEmpty())
@@ -165,7 +178,7 @@ bool GraphicsModeController::detectSupportedHardware() const
     return !nvidiaFound && otherGraphicsFound && queryCurrentMode() == QStringLiteral("integrated");
 }
 
-QString GraphicsModeController::queryCurrentMode() const
+QString GraphicsModeController::queryCurrentMode()
 {
     const QString executable = QStandardPaths::findExecutable(QStringLiteral("envycontrol"));
     if (executable.isEmpty())

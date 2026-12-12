@@ -10,7 +10,6 @@ PowerInfo::PowerInfo(QObject *parent)
     : QObject(parent)
     , m_configPath(QDir::homePath() + QStringLiteral("/.config/nx-powerd/nx-powerd.conf"))
 {
-    reload();
 }
 
 QString PowerInfo::configPath() const { return m_configPath; }

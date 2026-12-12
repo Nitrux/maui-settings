@@ -21,7 +21,7 @@ include(KDECompilerSettings NO_POLICY_SCOPE)
 include(CheckCXXCompilerFlag)
 include(ECMSourceVersionControl)
 
-find_package(Qt6 ${REQUIRED_QT_VERSION} REQUIRED COMPONENTS Core DBus Gui Network Qml Quick Widgets)
+find_package(Qt6 ${REQUIRED_QT_VERSION} REQUIRED COMPONENTS Core Concurrent DBus Gui Network Qml Quick Widgets)
 find_package(X11 REQUIRED COMPONENTS Xcursor)
 
 if(ECM_SOURCE_UNDER_VERSION_CONTROL)
@@ -298,6 +298,7 @@ target_link_libraries(${APP_NAME}
     MauiKitSystem::Network
     MauiMan4::MauiMan4
     Qt6::Core
+    Qt6::Concurrent
     Qt6::DBus
     Qt6::Gui
     Qt6::Network
@@ -336,6 +337,12 @@ if(NOT TARGET uninstall)
 
     add_custom_target(uninstall
         COMMAND ${CMAKE_COMMAND} -P "${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake")
+endif()
+
+option(MAUI_SETTINGS_BUILD_TESTS "Build startup discovery regression tests" OFF)
+if(MAUI_SETTINGS_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
 endif()
 
 qt_finalize_target(${APP_NAME})

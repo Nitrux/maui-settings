@@ -83,6 +83,34 @@ private:
     bool addHistorySample(qint64 now);
     QVariantList historyVariantList() const;
 
+    struct State {
+        bool available = false;
+        bool hasBattery = false;
+        int percentage = 0;
+        QString state;
+        bool charging = false;
+        bool pluggedIn = false;
+        bool onBattery = false;
+        qint64 timeToEmpty = 0;
+        qint64 timeToFull = 0;
+        int health = 0;
+        QString capacityLevel;
+        QString technology;
+        double energy = 0.0;
+        double energyFull = 0.0;
+        double energyFullDesign = 0.0;
+        double energyRate = 0.0;
+        double voltage = 0.0;
+        int chargeCycles = -1;
+        QString vendor;
+        QString model;
+        bool notify = false;
+        bool sampleHistory = false;
+    };
+    static State readState(State state);
+    bool m_refreshRunning = false;
+    bool m_refreshPending = false;
+
     bool m_available = false;
     bool m_hasBattery = false;
     int m_percentage = 0;

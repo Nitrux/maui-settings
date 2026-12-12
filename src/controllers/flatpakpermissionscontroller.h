@@ -65,13 +65,21 @@ private:
     static QString formatFilesystemEntry(const QString &name, const QString &mode);
     static QVariantList buildPermissions(const class KConfig &defaults, const class KConfig &effective);
 
-    void loadApplications();
+    struct ApplicationSnapshot
+    {
+        bool available = false;
+        QList<Application> applications;
+    };
+    static ApplicationSnapshot readApplications();
+    void applyApplications(const ApplicationSnapshot &snapshot);
     void loadSelectedApplication();
     void setErrorMessage(const QString &message);
     bool validPermissionName(const QString &section, const QString &name) const;
     bool hasPermission(const QString &section, const QString &name) const;
     QVariantMap defaultPermission(const QVariantMap &permission) const;
 
+    bool m_loading = false;
+    bool m_reloadPending = false;
     bool m_available = false;
     QList<Application> m_applicationData;
     QVariantList m_applications;

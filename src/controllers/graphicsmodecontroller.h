@@ -30,8 +30,8 @@ Q_SIGNALS:
     void stateChanged();
 
 private:
-    bool detectSupportedHardware() const;
-    QString queryCurrentMode() const;
+    static bool detectSupportedHardware();
+    static QString queryCurrentMode();
     void setBusy(bool value);
     void setErrorMessage(const QString &message);
 

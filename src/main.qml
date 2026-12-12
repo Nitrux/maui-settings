@@ -39,6 +39,13 @@ Maui.ApplicationWindow
         vicinaeWindowColors.Maui.Theme, vicinaeViewColors.Maui.Theme, vicinaeButtonColors.Maui.Theme,
         vicinaeSelectionColors.Maui.Theme, vicinaeTooltipColors.Maui.Theme)
 
+    Binding
+    {
+        target: aboutInfo
+        property: "active"
+        value: root.visible && root.currentSection === "general-about"
+    }
+
     property string currentSection: "general-about"
     property string filterQuery: ""
     property var pendingResetPage: null
