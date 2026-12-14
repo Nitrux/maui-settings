@@ -63,6 +63,22 @@ Maui.ScrollColumn
             }
         }
 
+        if (typeof audioController !== "undefined" && audioController && audioController.sinks)
+        {
+            for (let i = 0; i < audioController.sinks.length; ++i)
+            {
+                const sink = audioController.sinks[i]
+                if (!sink.name)
+                    continue
+
+                const name = sink.name + ".monitor"
+                if (devices.some((device) => device.name === name))
+                    continue
+
+                devices.push({ name: name, description: sink.description || sink.name })
+            }
+        }
+
         if (root.toma && root.toma.audioDevice && !devices.some((device) => device.name === root.toma.audioDevice))
             devices.push({ name: root.toma.audioDevice, description: root.toma.audioDevice })
         root.audioDeviceModel = devices
@@ -106,6 +122,7 @@ Maui.ScrollColumn
     {
         target: (typeof audioController !== "undefined") ? audioController : null
         function onSourcesChanged() { root.refreshAudioDevices() }
+        function onSinksChanged() { root.refreshAudioDevices() }
     }
 
     anchors.fill: parent
@@ -1420,6 +1437,20 @@ Maui.ScrollColumn
                 label2.wrapMode: Text.Wrap
                 template.content: ComboBox
                 {
+                    id: audioDeviceComboBox
+                    contentItem: Text
+                    {
+                        text: audioDeviceComboBox.displayText
+                        font: audioDeviceComboBox.font
+                        color: Maui.Theme.textColor
+                        wrapMode: Text.NoWrap
+                        elide: Text.ElideRight
+                        leftPadding: 0
+                        rightPadding: audioDeviceComboBox.indicator.width + audioDeviceComboBox.spacing
+                        horizontalAlignment: Text.AlignLeft
+                        verticalAlignment: Text.AlignVCenter
+                    }
+
                     enabled: root.toma ? root.toma.audioEnabled : false
                     property Item wideParent
                     property Item responsiveSectionItem
@@ -1446,9 +1477,7 @@ Maui.ScrollColumn
                     Layout.minimumWidth: responsiveNarrow ? 0 : -1
                     Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 13
                     Layout.preferredWidth: Maui.Style.units.gridUnit * 13
-                    model: root.audioDeviceModel
-                    textRole: "description"
-                    valueRole: "name"
+                    model: root.audioDeviceModel.map((device) => device.description)
                     currentIndex: root.toma ? root.indexForValue(root.audioDeviceModel.map((device) => device.name), root.toma.audioDevice) : 0
                     onActivated: if (root.toma && currentIndex >= 0 && currentIndex < root.audioDeviceModel.length)
                         root.toma.audioDevice = root.audioDeviceModel[currentIndex].name
