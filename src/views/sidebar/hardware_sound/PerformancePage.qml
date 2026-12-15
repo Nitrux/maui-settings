@@ -301,54 +301,68 @@ Maui.ScrollColumn {
         }
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: graphicsModeDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: graphicsModeDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + graphicsModeDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: graphicsModeDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         title: i18n("Change Graphics Mode")
-        persistent: true
-        template.visible: true
-        template.iconVisible: false
         onClosed: root.syncGraphicsModeSelection()
 
-        ColumnLayout
+        Maui.SectionHeader
         {
             Layout.fillWidth: true
-            spacing: Maui.Style.space.small
-
-            Maui.SectionHeader
-            {
-                Layout.fillWidth: true
-                text1: root.graphicsModeInfo(root.requestedGraphicsMode).label
-                text2: root.graphicsModeInfo(root.requestedGraphicsMode).description
-                label2.wrapMode: Text.Wrap
-            }
-
-            Label
-            {
-                Layout.fillWidth: true
-                text: i18n("Changing the graphics mode modifies system startup configuration and requires a restart. Continue?")
-                wrapMode: Text.Wrap
-            }
+            text1: root.graphicsModeInfo(root.requestedGraphicsMode).label
+            text2: root.graphicsModeInfo(root.requestedGraphicsMode).description
+            label2.wrapMode: Text.Wrap
         }
 
-        actions: [
-            Action
+        Label
+        {
+            Layout.fillWidth: true
+            text: i18n("Changing the graphics mode modifies system startup configuration and requires a restart. Continue?")
+            wrapMode: Text.Wrap
+        }
+
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action
+        {
+            text: i18n("Cancel")
+            Maui.Controls.status: Maui.Controls.Normal
+            onTriggered: graphicsModeDialog.close()
+        }
+        property Action dialogApplyAction: Action
+        {
+            text: i18n("Apply")
+            Maui.Controls.status: Maui.Controls.Positive
+            enabled: root.graphics && !root.graphics.busy && root.requestedGraphicsMode.length > 0
+            onTriggered:
             {
-                text: i18n("Cancel")
-                Maui.Controls.status: Maui.Controls.Normal
-                onTriggered: graphicsModeDialog.close()
-            },
-            Action
-            {
-                text: i18n("Apply")
-                Maui.Controls.status: Maui.Controls.Positive
-                enabled: root.graphics && !root.graphics.busy && root.requestedGraphicsMode.length > 0
-                onTriggered:
-                {
-                    root.graphics.setMode(root.requestedGraphicsMode)
-                    graphicsModeDialog.close()
-                }
+                root.graphics.setMode(root.requestedGraphicsMode)
+                graphicsModeDialog.close()
             }
-        ]
+        }
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = graphicsModeDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => graphicsModeDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => graphicsModeDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Cancel).Maui.Controls.status = Qt.binding(() => graphicsModeDialog.dialogCancelAction.Maui.Controls.status)
+            standardButton(Dialog.Apply).action = graphicsModeDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => graphicsModeDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => graphicsModeDialog.dialogApplyAction.enabled)
+            standardButton(Dialog.Apply).Maui.Controls.status = Qt.binding(() => graphicsModeDialog.dialogApplyAction.Maui.Controls.status)
+        }
     }
 }

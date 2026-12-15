@@ -116,132 +116,147 @@ Maui.ScrollColumn
     anchors.fill: parent
     spacing: Maui.Style.space.medium
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: _permissionsDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: _permissionsDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _permissionsDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _permissionsDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        implicitWidth: Maui.Style.units.gridUnit * 22
         title: root.controller && root.controller.selectedAppName.length > 0
             ? root.controller.selectedAppName
             : i18n("Flatpak Permissions")
-        persistent: true
-
-        template.visible: true
-        template.iconVisible: false
-        ColumnLayout
+        Maui.SectionHeader
         {
+            visible: root.dialogPermissions("simple").length > 0
             Layout.fillWidth: true
-            spacing: Maui.Style.space.small
+            text1: i18n("Common access")
+            text2: i18n("Control the permissions most applications use for networking, sound, devices, and display output.")
+            label2.wrapMode: Text.Wrap
+        }
 
-            Maui.SectionHeader
+        Repeater
+        {
+            model: root.dialogPermissions("simple")
+
+            delegate: Maui.FlexSectionItem
             {
-                visible: root.dialogPermissions("simple").length > 0
+                leftPadding: 0
+                rightPadding: 0
+                required property var modelData
+
                 Layout.fillWidth: true
-                text1: i18n("Common access")
-                text2: i18n("Control the permissions most applications use for networking, sound, devices, and display output.")
+                flat: true
+                label1.text: modelData.label
+                enabled: modelData.canBeDisabled
+                label2.text: modelData.explanation
                 label2.wrapMode: Text.Wrap
-            }
 
-            Repeater
-            {
-                model: root.dialogPermissions("simple")
-
-                delegate: Maui.FlexSectionItem
+                Switch
                 {
-                    required property var modelData
-
-                    Layout.fillWidth: true
-                    flat: true
-                    label1.text: modelData.label
+                    checked: modelData.enabled
                     enabled: modelData.canBeDisabled
-                    label2.text: modelData.explanation
-                    label2.wrapMode: Text.Wrap
-
-                    Switch
-                    {
-                        checked: modelData.enabled
-                        enabled: modelData.canBeDisabled
-                        Layout.alignment: Qt.AlignRight
-                        onToggled: root.setDialogPermission(modelData, checked)
-                    }
-                }
-            }
-
-            Maui.SectionHeader
-            {
-                visible: root.dialogPermissions("filesystem").length > 0
-                Layout.fillWidth: true
-                text1: i18n("File access")
-                text2: i18n("Choose how the application can access its home and system configuration files.")
-                label2.wrapMode: Text.Wrap
-            }
-
-            Repeater
-            {
-                model: root.dialogPermissions("filesystem")
-
-                delegate: Maui.FlexSectionItem
-                {
-                    required property var modelData
-
-                    Layout.fillWidth: true
-                    flat: true
-                    label1.text: modelData.label
-                    label2.text: modelData.explanation
-                    label2.wrapMode: Text.Wrap
-
-                    ComboBox
-                    {
-                        Layout.minimumWidth: 0
-                        Layout.preferredWidth: root.dialogControlWidth
-                        Layout.maximumWidth: root.dialogControlWidth
-                        model: root.filesystemOptions
-                        currentIndex: root.filesystemOptionIndex(modelData.value)
-                        onActivated: root.setDialogPermissionValue(modelData, root.filesystemOptionValues[currentIndex])
-                    }
-                }
-            }
-
-            Maui.SectionHeader
-            {
-                visible: root.dialogPermissions("environment").length > 0
-                Layout.fillWidth: true
-                text1: i18n("Environment")
-                text2: i18n("Adjust the environment values passed to the application.")
-                label2.wrapMode: Text.Wrap
-            }
-
-            Repeater
-            {
-                model: root.dialogPermissions("environment")
-
-                delegate: Maui.FlexSectionItem
-                {
-                    required property var modelData
-
-                    Layout.fillWidth: true
-                    flat: true
-                    label1.text: modelData.label
-                    label2.text: modelData.explanation
-                    label2.wrapMode: Text.Wrap
-
-                    TextField
-                    {
-                        Layout.minimumWidth: 0
-                        Layout.preferredWidth: root.dialogControlWidth
-                        Layout.maximumWidth: root.dialogControlWidth
-                        text: modelData.value
-                        onEditingFinished: root.setDialogPermissionValue(modelData, text)
-                    }
+                    Layout.alignment: Qt.AlignRight
+                    onToggled: root.setDialogPermission(modelData, checked)
                 }
             }
         }
 
-        actions: [
-            Action
+        Maui.SectionHeader
+        {
+            visible: root.dialogPermissions("filesystem").length > 0
+            Layout.fillWidth: true
+            text1: i18n("File access")
+            text2: i18n("Choose how the application can access its home and system configuration files.")
+            label2.wrapMode: Text.Wrap
+        }
+
+        Repeater
+        {
+            model: root.dialogPermissions("filesystem")
+
+            delegate: Maui.FlexSectionItem
             {
-                text: i18n("Done")
-                onTriggered: _permissionsDialog.close()
+                leftPadding: 0
+                rightPadding: 0
+                required property var modelData
+
+                Layout.fillWidth: true
+                flat: true
+                label1.text: modelData.label
+                label2.text: modelData.explanation
+                label2.wrapMode: Text.Wrap
+
+                ComboBox
+                {
+                    Layout.minimumWidth: 0
+                    Layout.preferredWidth: root.dialogControlWidth
+                    Layout.maximumWidth: root.dialogControlWidth
+                    model: root.filesystemOptions
+                    currentIndex: root.filesystemOptionIndex(modelData.value)
+                    onActivated: root.setDialogPermissionValue(modelData, root.filesystemOptionValues[currentIndex])
+                }
             }
-        ]
+        }
+
+        Maui.SectionHeader
+        {
+            visible: root.dialogPermissions("environment").length > 0
+            Layout.fillWidth: true
+            text1: i18n("Environment")
+            text2: i18n("Adjust the environment values passed to the application.")
+            label2.wrapMode: Text.Wrap
+        }
+
+        Repeater
+        {
+            model: root.dialogPermissions("environment")
+
+            delegate: Maui.FlexSectionItem
+            {
+                leftPadding: 0
+                rightPadding: 0
+                required property var modelData
+
+                Layout.fillWidth: true
+                flat: true
+                label1.text: modelData.label
+                label2.text: modelData.explanation
+                label2.wrapMode: Text.Wrap
+
+                TextField
+                {
+                    Layout.minimumWidth: 0
+                    Layout.preferredWidth: root.dialogControlWidth
+                    Layout.maximumWidth: root.dialogControlWidth
+                    text: modelData.value
+                    onEditingFinished: root.setDialogPermissionValue(modelData, text)
+                }
+            }
+        }
+
+        standardButtons: Dialog.Close
+        property Action dialogCloseAction: Action
+        {
+            text: i18n("Done")
+            onTriggered: _permissionsDialog.close()
+        }
+        Component.onCompleted: {
+            standardButton(Dialog.Close).action = _permissionsDialog.dialogCloseAction
+            standardButton(Dialog.Close).text = Qt.binding(() => _permissionsDialog.dialogCloseAction.text)
+            standardButton(Dialog.Close).enabled = Qt.binding(() => _permissionsDialog.dialogCloseAction.enabled)
+        }
     }
 
     Maui.SectionHeader

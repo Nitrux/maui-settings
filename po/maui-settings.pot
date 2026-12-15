@@ -4808,3 +4808,207 @@ msgstr ""
 #: src/main.cpp:218
 msgid "© %1 Made by Nitrux | Built with MauiKit"
 msgstr ""
+
+#: src/services/inputmethods.cpp
+msgid "Waiting for Fcitx 5"
+msgstr ""
+
+#: src/services/inputmethods.cpp
+msgid "Fcitx 5 is not running"
+msgstr ""
+
+#: src/services/inputmethods.cpp
+msgid "Invalid response from Fcitx 5"
+msgstr ""
+
+#: src/services/inputmethods.cpp
+msgid "Input method group changed during refresh"
+msgstr ""
+
+#: src/services/inputmethods.cpp
+msgid "Input method is unavailable"
+msgstr ""
+
+#: src/services/inputmethods.cpp
+msgid "Input method group changed; try again"
+msgstr ""
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Could not update input method settings"
+msgstr ""
+
+#: src/services/inputmethodsconfig.cpp
+msgid "Input method group is empty"
+msgstr ""
+
+#: src/services/inputmethodsconfig.cpp
+msgid "Invalid input method option value"
+msgstr ""
+
+#: src/services/inputmethodsconfig.cpp
+msgid "The direct keyboard input method must remain enabled"
+msgstr ""
+
+#: src/services/inputmethodsconfig.cpp
+msgid "This input method has no configurable options"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose global settings or an input method to configure."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Configuration"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Enable input methods and configure Fcitx 5. Changes apply immediately."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Enter one value per line."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Global settings"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Input Methods"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Input methods unavailable"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Status"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "This option requires a dedicated editor."
+msgstr ""
+
+#: src/services/inputmethodsconfig.cpp
+msgid "Input method group is unavailable"
+msgstr ""
+
+#: src/services/inputmethodsconfig.cpp
+msgid "Enter a group name"
+msgstr ""
+
+#: src/services/inputmethodsconfig.cpp
+msgid "An input method group with this name already exists"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Manage input method groups, languages, and settings."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Group"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose the active input method group."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Add group"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Enabled: %1"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Manage input methods"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Configure keyboard shortcuts and Fcitx behavior."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Enable installed input methods for the selected group. Install the corresponding Fcitx 5 engine to add another language."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Search input methods"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "No input methods found"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Configure %1"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "New groups start with your current direct keyboard layout."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Input state"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Share the active input method."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Composition preview"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Show text while composing."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Candidates per page"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Number of suggestions shown at once."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "All applications"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Same application"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Separate"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Configure input method behavior."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose installed input methods for this group."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Install an Fcitx engine to add a language."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "New groups keep your keyboard layout."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Create a keyboard shortcut."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Add a shortcut using the button above."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Add a device using the + button in the Keybinds card."
+msgstr ""

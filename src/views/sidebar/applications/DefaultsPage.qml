@@ -73,14 +73,24 @@ Maui.ScrollColumn
         currentPath: FB.FM.homePath()
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: _removeDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: _removeDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _removeDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _removeDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         title: i18n("Remove Association")
-        persistent: true
-
-        template.visible: true
-        template.iconVisible: false
         Label
         {
             Layout.fillWidth: true
@@ -88,43 +98,57 @@ Maui.ScrollColumn
             wrapMode: Text.WordWrap
         }
 
-        actions: [
-            Action
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action
+        {
+            text: i18n("Cancel")
+            onTriggered: _removeDialog.close()
+        }
+        property Action dialogApplyAction: Action
+        {
+            text: i18n("Remove")
+            Maui.Controls.status: Maui.Controls.Negative
+            onTriggered:
             {
-                text: i18n("Cancel")
-                onTriggered: _removeDialog.close()
-            },
-            Action
-            {
-                text: i18n("Remove")
-                Maui.Controls.status: Maui.Controls.Negative
-                onTriggered:
-                {
-                    if (root.controller)
-                        root.controller.removeAssociation(root.pendingRemoval)
-                    _removeDialog.close()
-                }
+                if (root.controller)
+                    root.controller.removeAssociation(root.pendingRemoval)
+                _removeDialog.close()
             }
-        ]
-
+        }
         onClosed: root.pendingRemoval = ""
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = _removeDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => _removeDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => _removeDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = _removeDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => _removeDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => _removeDialog.dialogApplyAction.enabled)
+            standardButton(Dialog.Apply).Maui.Controls.status = Qt.binding(() => _removeDialog.dialogApplyAction.Maui.Controls.status)
+        }
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: _associationDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: _associationDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _associationDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _associationDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         title: root.editing ? i18n("Modify Association") : i18n("Add Association")
-        persistent: true
-
-        template.visible: true
-        template.iconVisible: false
-        ColumnLayout
+        Maui.FlexSectionItem
         {
-            Layout.fillWidth: true
-            spacing: Maui.Style.space.small
-
-            Maui.FlexSectionItem
-        {
+            leftPadding: 0
+            rightPadding: 0
             Layout.fillWidth: true
             label1.text: i18n("MIME Type")
             enabled: !root.editing
@@ -142,6 +166,8 @@ Maui.ScrollColumn
 
         Maui.FlexSectionItem
         {
+            leftPadding: 0
+            rightPadding: 0
             Layout.fillWidth: true
             label1.text: i18n("Desktop File or Executable")
             label2.text: i18n("Enter a desktop file ID or select an executable.")
@@ -165,23 +191,28 @@ Maui.ScrollColumn
                 }
             }
         }
+
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action
+        {
+            text: i18n("Cancel")
+            onTriggered: _associationDialog.close()
         }
-
-        actions: [
-            Action
-            {
-                text: i18n("Cancel")
-                onTriggered: _associationDialog.close()
-            },
-            Action
-            {
-                text: root.editing ? i18n("Apply") : i18n("Add")
-                enabled: root.controller && _mimeTypeField.text.trim().length > 0 && _applicationField.text.trim().length > 0
-                onTriggered: root.applyAssociation()
-            }
-        ]
-
+        property Action dialogApplyAction: Action
+        {
+            text: root.editing ? i18n("Apply") : i18n("Add")
+            enabled: root.controller && _mimeTypeField.text.trim().length > 0 && _applicationField.text.trim().length > 0
+            onTriggered: root.applyAssociation()
+        }
         onClosed: root.clearEditor()
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = _associationDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => _associationDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => _associationDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = _associationDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => _associationDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => _associationDialog.dialogApplyAction.enabled)
+        }
     }
 
     Maui.SectionHeader

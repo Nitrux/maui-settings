@@ -1437,6 +1437,7 @@ Maui.ScrollColumn
                 label2.wrapMode: Text.Wrap
                 template.content: ComboBox
                 {
+                    popupScrollBar: true
                     id: audioDeviceComboBox
                     contentItem: Text
                     {

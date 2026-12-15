@@ -102,126 +102,136 @@ Maui.ScrollColumn
         }
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: _vpnSecretsDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: _vpnSecretsDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _vpnSecretsDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _vpnSecretsDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         title: i18n("VPN credentials")
-        persistent: true
-
-        template.visible: true
-        template.iconVisible: false
-        ColumnLayout
+        Label
         {
             Layout.fillWidth: true
-            spacing: Maui.Style.space.small
+            text: i18n("Enter the credentials required to connect to %1. These credentials are not saved.", root.vpnSecretConnectionName)
+            color: Maui.Theme.textColor
+            opacity: 0.7
+            wrapMode: Text.WordWrap
+        }
 
-            Label
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: true
+            label1.text: i18n("VPN username")
+            label2.text: i18n("The username supplied by your VPN provider.")
+            TextField
             {
+                id: _vpnUsernameField
                 Layout.fillWidth: true
-                text: i18n("Enter the credentials required to connect to %1. These credentials are not saved.", root.vpnSecretConnectionName)
-                color: Maui.Theme.textColor
-                opacity: 0.7
-                wrapMode: Text.WordWrap
-            }
-
-            Maui.FlexSectionItem
-            {
-                Layout.fillWidth: true
-                visible: true
-                label1.text: i18n("VPN username")
-                label2.text: i18n("The username supplied by your VPN provider.")
-                TextField
-                {
-                    id: _vpnUsernameField
-                    Layout.fillWidth: true
-                    placeholderText: i18n("Username")
-                }
-            }
-
-            Maui.FlexSectionItem
-            {
-                Layout.fillWidth: true
-                visible: true
-                label1.text: i18n("VPN password")
-                label2.text: i18n("The password supplied by your VPN provider.")
-                Maui.PasswordField
-                {
-                    id: _vpnPasswordField
-                    Layout.fillWidth: true
-                    placeholderText: i18n("Password")
-                }
-            }
-
-            Maui.FlexSectionItem
-            {
-                Layout.fillWidth: true
-                visible: true
-                label1.text: i18n("Certificate password")
-                label2.text: i18n("The password for the certificate or private key.")
-                Maui.PasswordField
-                {
-                    id: _vpnCertificatePasswordField
-                    Layout.fillWidth: true
-                    placeholderText: i18n("Certificate password")
-                }
-            }
-
-            Maui.FlexSectionItem
-            {
-                Layout.fillWidth: true
-                visible: true
-                label1.text: i18n("Proxy password")
-                label2.text: i18n("The password supplied by your VPN proxy.")
-                Maui.PasswordField
-                {
-                    id: _vpnProxyPasswordField
-                    Layout.fillWidth: true
-                    placeholderText: i18n("Proxy password")
-                }
+                placeholderText: i18n("Username")
             }
         }
 
-        actions: [
-            Action
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: true
+            label1.text: i18n("VPN password")
+            label2.text: i18n("The password supplied by your VPN provider.")
+            Maui.PasswordField
             {
-                text: i18n("Cancel")
-                onTriggered:
-                {
-                    root.vpnSecretRequestHandled = true
-                    if (root.controller)
-                        root.controller.cancelVpnSecrets(root.vpnSecretConnectionPath)
-                    _vpnSecretsDialog.close()
-                }
-            },
-            Action
-            {
-                text: i18n("Connect")
-                enabled: _vpnUsernameField.text.length > 0
-                         || _vpnPasswordField.text.length > 0
-                         || _vpnCertificatePasswordField.text.length > 0
-                         || _vpnProxyPasswordField.text.length > 0
-                onTriggered:
-                {
-                    const secrets = {}
-                    if (_vpnUsernameField.text.length > 0)
-                        secrets.username = _vpnUsernameField.text
-                    if (_vpnPasswordField.text.length > 0)
-                        secrets.password = _vpnPasswordField.text
-                    if (_vpnCertificatePasswordField.text.length > 0)
-                        secrets["cert-pass"] = _vpnCertificatePasswordField.text
-                    if (_vpnProxyPasswordField.text.length > 0)
-                    {
-                        secrets["proxy-password"] = _vpnProxyPasswordField.text
-                        secrets["http-proxy-password"] = _vpnProxyPasswordField.text
-                    }
-                    root.vpnSecretRequestHandled = true
-                    if (root.controller)
-                        root.controller.submitVpnSecrets(root.vpnSecretConnectionPath, secrets)
-                    _vpnSecretsDialog.close()
-                }
+                id: _vpnPasswordField
+                Layout.fillWidth: true
+                placeholderText: i18n("Password")
             }
-        ]
+        }
 
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: true
+            label1.text: i18n("Certificate password")
+            label2.text: i18n("The password for the certificate or private key.")
+            Maui.PasswordField
+            {
+                id: _vpnCertificatePasswordField
+                Layout.fillWidth: true
+                placeholderText: i18n("Certificate password")
+            }
+        }
+
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: true
+            label1.text: i18n("Proxy password")
+            label2.text: i18n("The password supplied by your VPN proxy.")
+            Maui.PasswordField
+            {
+                id: _vpnProxyPasswordField
+                Layout.fillWidth: true
+                placeholderText: i18n("Proxy password")
+            }
+        }
+
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action
+        {
+            text: i18n("Cancel")
+            onTriggered:
+            {
+                root.vpnSecretRequestHandled = true
+                if (root.controller)
+                    root.controller.cancelVpnSecrets(root.vpnSecretConnectionPath)
+                _vpnSecretsDialog.close()
+            }
+        }
+        property Action dialogApplyAction: Action
+        {
+            text: i18n("Connect")
+            enabled: _vpnUsernameField.text.length > 0
+                     || _vpnPasswordField.text.length > 0
+                     || _vpnCertificatePasswordField.text.length > 0
+                     || _vpnProxyPasswordField.text.length > 0
+            onTriggered:
+            {
+                const secrets = {}
+                if (_vpnUsernameField.text.length > 0)
+                    secrets.username = _vpnUsernameField.text
+                if (_vpnPasswordField.text.length > 0)
+                    secrets.password = _vpnPasswordField.text
+                if (_vpnCertificatePasswordField.text.length > 0)
+                    secrets["cert-pass"] = _vpnCertificatePasswordField.text
+                if (_vpnProxyPasswordField.text.length > 0)
+                {
+                    secrets["proxy-password"] = _vpnProxyPasswordField.text
+                    secrets["http-proxy-password"] = _vpnProxyPasswordField.text
+                }
+                root.vpnSecretRequestHandled = true
+                if (root.controller)
+                    root.controller.submitVpnSecrets(root.vpnSecretConnectionPath, secrets)
+                _vpnSecretsDialog.close()
+            }
+        }
         onClosed:
         {
             if (!root.vpnSecretRequestHandled && root.controller && root.vpnSecretConnectionPath.length > 0)
@@ -231,6 +241,14 @@ Maui.ScrollColumn
             root.vpnSecretConnectionName = ""
             root.vpnSecretHints = []
             root.vpnSecretRequestHandled = false
+        }
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = _vpnSecretsDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => _vpnSecretsDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => _vpnSecretsDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = _vpnSecretsDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => _vpnSecretsDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => _vpnSecretsDialog.dialogApplyAction.enabled)
         }
     }
 
@@ -246,157 +264,215 @@ Maui.ScrollColumn
         }
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: _passwordDialog
+        padding: 0
+        Binding {
+            target: _passwordDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _passwordDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _passwordDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         title: i18n("Connect to %1", root.selectedSsid)
-        persistent: true
-
-        template.visible: true
-        template.iconVisible: false
-        ColumnLayout
+        RowLayout
         {
             Layout.fillWidth: true
             spacing: Maui.Style.space.medium
 
-            RowLayout
+            ColumnLayout
             {
                 Layout.fillWidth: true
-                spacing: Maui.Style.space.medium
+                spacing: Maui.Style.space.tiny
 
-                ColumnLayout
+                Label
                 {
                     Layout.fillWidth: true
-                    spacing: Maui.Style.space.tiny
-
-                    Label
-                    {
-                        Layout.fillWidth: true
-                        text: i18n("Network password")
-                        font.weight: Font.DemiBold
-                        wrapMode: Text.WordWrap
-                    }
-
-                    Label
-                    {
-                        Layout.fillWidth: true
-                        text: i18n("Enter the password for %1.", root.selectedSsid)
-                        color: Maui.Theme.textColor
-                        opacity: 0.7
-                        wrapMode: Text.WordWrap
-                    }
+                    text: i18n("Network password")
+                    font.weight: Font.DemiBold
+                    wrapMode: Text.WordWrap
                 }
-            }
 
-            Maui.PasswordField
-            {
-                id: _passwordField
-                Layout.fillWidth: true
-                placeholderText: i18n("Password")
-                onAccepted: root.connectSelectedNetwork()
+                Label
+                {
+                    Layout.fillWidth: true
+                    text: i18n("Enter the password for %1.", root.selectedSsid)
+                    color: Maui.Theme.textColor
+                    opacity: 0.7
+                    wrapMode: Text.WordWrap
+                }
             }
         }
 
-        actions: [
-            Action
-            {
-                text: i18n("Cancel")
-                onTriggered: _passwordDialog.close()
-            },
-            Action
-            {
-                id: _connectAction
-                text: i18n("Connect")
-                enabled: _passwordField.text.length > 0
-                onTriggered: root.connectSelectedNetwork()
-            }
-        ]
+        Maui.PasswordField
+        {
+            id: _passwordField
+            Layout.fillWidth: true
+            placeholderText: i18n("Password")
+            onAccepted: root.connectSelectedNetwork()
+        }
 
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action
+        {
+            text: i18n("Cancel")
+            onTriggered: _passwordDialog.close()
+        }
+        property Action dialogApplyAction: Action
+        {
+            id: _connectAction
+            text: i18n("Connect")
+            enabled: _passwordField.text.length > 0
+            onTriggered: root.connectSelectedNetwork()
+        }
         onOpened: _passwordField.forceActiveFocus()
         onClosed: _passwordField.clear()
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = _passwordDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => _passwordDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => _passwordDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = _passwordDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => _passwordDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => _passwordDialog.dialogApplyAction.enabled)
+        }
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: _networkEditor
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: _networkEditor.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _networkEditor.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _networkEditor.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        implicitWidth: Maui.Style.units.gridUnit * 22
         title: i18n("Edit %1", root.selectedSsid)
-        persistent: true
+        Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true; label1.text: i18n("Profile name"); label2.text: i18n("The name shown for this saved NetworkManager connection."); TextField { id: _profileName; Layout.fillWidth: true; placeholderText: i18n("Profile name") } }
+        Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true; label1.text: i18n("IPv4 configuration"); label2.text: i18n("Choose automatic addressing or enter a fixed IPv4 address below."); ComboBox { id: _ipv4Method; Layout.fillWidth: true; model: [i18n("Automatic"), i18n("Automatic (addresses only)"), i18n("Manual")]; displayText: currentText } }
+        Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true; label1.text: i18n("IPv4 addresses"); label2.text: i18n("Enter one or more addresses using address/prefix notation, such as 192.168.1.20/24."); TextField { id: _ipv4Addresses; Layout.fillWidth: true; placeholderText: i18n("IPv4 addresses (address/prefix)") } }
+        Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true; label1.text: i18n("IPv4 gateway"); label2.text: i18n("The router used to reach other networks."); TextField { id: _ipv4Gateway; Layout.fillWidth: true; placeholderText: i18n("IPv4 gateway") } }
+        Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true; label1.text: i18n("IPv4 DNS servers"); label2.text: i18n("Optional name servers, separated by spaces or commas."); TextField { id: _ipv4Dns; Layout.fillWidth: true; placeholderText: i18n("IPv4 DNS servers") } }
+        Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true; label1.text: i18n("IPv4 search domains"); label2.text: i18n("Optional domains used when resolving short host names."); TextField { id: _ipv4SearchDomains; Layout.fillWidth: true; placeholderText: i18n("IPv4 search domains") } }
+        Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true; label1.text: i18n("IPv6 configuration"); label2.text: i18n("Choose automatic, manual, or disabled IPv6 addressing."); ComboBox { id: _ipv6Method; Layout.fillWidth: true; model: [i18n("Automatic"), i18n("Automatic (addresses only)"), i18n("Manual"), i18n("Disabled")]; displayText: currentText } }
+        Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true; label1.text: i18n("IPv6 addresses"); label2.text: i18n("Enter IPv6 addresses using address/prefix notation, such as 2001:db8::20/64."); TextField { id: _ipv6Addresses; Layout.fillWidth: true; placeholderText: i18n("IPv6 addresses (address/prefix)") } }
+        Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true; label1.text: i18n("IPv6 gateway"); label2.text: i18n("The IPv6 router used to reach other networks."); TextField { id: _ipv6Gateway; Layout.fillWidth: true; placeholderText: i18n("IPv6 gateway") } }
+        Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true; label1.text: i18n("IPv6 DNS servers"); label2.text: i18n("Optional IPv6 name servers, separated by spaces or commas."); TextField { id: _ipv6Dns; Layout.fillWidth: true; placeholderText: i18n("IPv6 DNS servers") } }
+        Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true; label1.text: i18n("IPv6 search domains"); label2.text: i18n("Optional IPv6 domains used when resolving short host names."); TextField { id: _ipv6SearchDomains; Layout.fillWidth: true; placeholderText: i18n("IPv6 search domains") } }
 
-        template.visible: true
-        template.iconVisible: false
-        ColumnLayout
+        Maui.SectionItem
         {
+            leftPadding: 0
+            rightPadding: 0
             Layout.fillWidth: true
-            spacing: Maui.Style.space.small
-
-            Maui.FlexSectionItem { Layout.fillWidth: true; label1.text: i18n("Profile name"); label2.text: i18n("The name shown for this saved NetworkManager connection."); TextField { id: _profileName; Layout.fillWidth: true; placeholderText: i18n("Profile name") } }
-            Maui.FlexSectionItem { Layout.fillWidth: true; label1.text: i18n("IPv4 configuration"); label2.text: i18n("Choose automatic addressing or enter a fixed IPv4 address below."); ComboBox { id: _ipv4Method; Layout.fillWidth: true; model: [i18n("Automatic"), i18n("Automatic (addresses only)"), i18n("Manual")]; displayText: currentText } }
-            Maui.FlexSectionItem { Layout.fillWidth: true; label1.text: i18n("IPv4 addresses"); label2.text: i18n("Enter one or more addresses using address/prefix notation, such as 192.168.1.20/24."); TextField { id: _ipv4Addresses; Layout.fillWidth: true; placeholderText: i18n("IPv4 addresses (address/prefix)") } }
-            Maui.FlexSectionItem { Layout.fillWidth: true; label1.text: i18n("IPv4 gateway"); label2.text: i18n("The router used to reach other networks."); TextField { id: _ipv4Gateway; Layout.fillWidth: true; placeholderText: i18n("IPv4 gateway") } }
-            Maui.FlexSectionItem { Layout.fillWidth: true; label1.text: i18n("IPv4 DNS servers"); label2.text: i18n("Optional name servers, separated by spaces or commas."); TextField { id: _ipv4Dns; Layout.fillWidth: true; placeholderText: i18n("IPv4 DNS servers") } }
-            Maui.FlexSectionItem { Layout.fillWidth: true; label1.text: i18n("IPv4 search domains"); label2.text: i18n("Optional domains used when resolving short host names."); TextField { id: _ipv4SearchDomains; Layout.fillWidth: true; placeholderText: i18n("IPv4 search domains") } }
-            Maui.FlexSectionItem { Layout.fillWidth: true; label1.text: i18n("IPv6 configuration"); label2.text: i18n("Choose automatic, manual, or disabled IPv6 addressing."); ComboBox { id: _ipv6Method; Layout.fillWidth: true; model: [i18n("Automatic"), i18n("Automatic (addresses only)"), i18n("Manual"), i18n("Disabled")]; displayText: currentText } }
-            Maui.FlexSectionItem { Layout.fillWidth: true; label1.text: i18n("IPv6 addresses"); label2.text: i18n("Enter IPv6 addresses using address/prefix notation, such as 2001:db8::20/64."); TextField { id: _ipv6Addresses; Layout.fillWidth: true; placeholderText: i18n("IPv6 addresses (address/prefix)") } }
-            Maui.FlexSectionItem { Layout.fillWidth: true; label1.text: i18n("IPv6 gateway"); label2.text: i18n("The IPv6 router used to reach other networks."); TextField { id: _ipv6Gateway; Layout.fillWidth: true; placeholderText: i18n("IPv6 gateway") } }
-            Maui.FlexSectionItem { Layout.fillWidth: true; label1.text: i18n("IPv6 DNS servers"); label2.text: i18n("Optional IPv6 name servers, separated by spaces or commas."); TextField { id: _ipv6Dns; Layout.fillWidth: true; placeholderText: i18n("IPv6 DNS servers") } }
-            Maui.FlexSectionItem { Layout.fillWidth: true; label1.text: i18n("IPv6 search domains"); label2.text: i18n("Optional IPv6 domains used when resolving short host names."); TextField { id: _ipv6SearchDomains; Layout.fillWidth: true; placeholderText: i18n("IPv6 search domains") } }
-
-            Maui.SectionItem
+            flat: true
+            label1.text: i18n("Connect automatically")
+            label1.elide: Text.ElideRight
+            label2.text: i18n("Join this network whenever it is available.")
+            label2.wrapMode: Text.Wrap
+            template.content: Switch
             {
-                Layout.fillWidth: true
-                flat: true
-                label1.text: i18n("Connect automatically")
-                label1.elide: Text.ElideRight
-                label2.text: i18n("Join this network whenever it is available.")
-                label2.wrapMode: Text.Wrap
-                template.content: Switch
+                property Item wideParent
+                property Item responsiveSectionItem
+                readonly property bool responsiveNarrow: responsiveSectionItem && (Maui.Handy.isMobile || responsiveSectionItem.width < Maui.Style.units.gridUnit * 30)
+
+                function updateResponsiveParent()
                 {
-                    property Item wideParent
-                    property Item responsiveSectionItem
-                    readonly property bool responsiveNarrow: responsiveSectionItem && (Maui.Handy.isMobile || responsiveSectionItem.width < Maui.Style.units.gridUnit * 30)
+                    if (!wideParent || !responsiveSectionItem)
+                        return
 
-                    function updateResponsiveParent()
-                    {
-                        if (!wideParent || !responsiveSectionItem)
-                            return
+                    parent = responsiveNarrow ? responsiveSectionItem.contentItem : wideParent
+                }
 
-                        parent = responsiveNarrow ? responsiveSectionItem.contentItem : wideParent
-                    }
+                onResponsiveNarrowChanged: updateResponsiveParent()
 
-                    onResponsiveNarrowChanged: updateResponsiveParent()
-
-                    Component.onCompleted:
-                    {
-                        const originalParent = parent
-                        responsiveSectionItem = originalParent.parent.parent.parent
-                        wideParent = originalParent
-                        updateResponsiveParent()
-                    }
-                    id: _autoConnectSwitch
-                    checked: root.selectedAutoConnect
-                    onClicked:
-                    {
-                        root.selectedAutoConnect = checked
-                    }
+                Component.onCompleted:
+                {
+                    const originalParent = parent
+                    responsiveSectionItem = originalParent.parent.parent.parent
+                    wideParent = originalParent
+                    updateResponsiveParent()
+                }
+                id: _autoConnectSwitch
+                checked: root.selectedAutoConnect
+                onClicked:
+                {
+                    root.selectedAutoConnect = checked
                 }
             }
         }
 
-        actions: [
-            Action { text: i18n("Save"); Maui.Controls.status: Maui.Controls.Positive; onTriggered: root.saveSelectedConnection() },
-            Action
+        standardButtons: Dialog.Apply | Dialog.Reset
+        property Action dialogApplyAction: Action { text: i18n("Save"); Maui.Controls.status: Maui.Controls.Positive; onTriggered: root.saveSelectedConnection() }
+        property Action dialogResetAction: Action
+        {
+            text: i18n("Forget")
+            enabled: !root.selectedIsWired
+            Maui.Controls.status: Maui.Controls.Negative
+            onTriggered:
             {
-                text: i18n("Forget")
-                enabled: !root.selectedIsWired
-                Maui.Controls.status: Maui.Controls.Negative
-                onTriggered:
-                {
-                    if (root.controller)
-                        root.controller.forgetNetwork(root.selectedDevicePath, root.selectedSsid)
-                    _networkEditor.close()
-                }
+                if (root.controller)
+                    root.controller.forgetNetwork(root.selectedDevicePath, root.selectedSsid)
+                _networkEditor.close()
             }
-        ]
+        }
+        Component.onCompleted: {
+            standardButton(Dialog.Apply).action = _networkEditor.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => _networkEditor.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => _networkEditor.dialogApplyAction.enabled)
+            standardButton(Dialog.Apply).Maui.Controls.status = Qt.binding(() => _networkEditor.dialogApplyAction.Maui.Controls.status)
+            standardButton(Dialog.Reset).action = _networkEditor.dialogResetAction
+            standardButton(Dialog.Reset).text = Qt.binding(() => _networkEditor.dialogResetAction.text)
+            standardButton(Dialog.Reset).enabled = Qt.binding(() => _networkEditor.dialogResetAction.enabled)
+            standardButton(Dialog.Reset).Maui.Controls.status = Qt.binding(() => _networkEditor.dialogResetAction.Maui.Controls.status)
+        }
     }
 
     Maui.SectionHeader

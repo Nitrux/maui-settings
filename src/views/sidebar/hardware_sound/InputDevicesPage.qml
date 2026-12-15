@@ -9,6 +9,60 @@ Maui.ScrollColumn
 {
     id: root
     readonly property var info: (typeof hyprlandInfo !== "undefined" && hyprlandInfo) ? hyprlandInfo : null
+    readonly property var inputMethods: (typeof inputMethodsController !== "undefined") ? inputMethodsController : null
+    readonly property var filteredInputMethods: {
+        let methods = []
+        const query = _inputMethodSearch.text.trim().toLowerCase()
+        if (inputMethods)
+            for (const method of inputMethods.allMethods)
+                if (!method.id.startsWith("keyboard-") && (!query ||
+                    [method.name, method.nativeName, method.language, method.shortLabel].join(" ").toLowerCase().includes(query)))
+                    methods.push(method)
+        return methods
+    }
+
+    readonly property var inputMethodOptions: {
+        let result = []
+        if (!inputMethods) return result
+        const globalOptions = {
+            "Behavior/ShareInputState": {
+                name: i18n("Input state"), help: i18n("Share the active input method.")
+            },
+            "Behavior/PreeditEnabledByDefault": {
+                name: i18n("Composition preview"), help: i18n("Show text while composing.")
+            },
+            "Behavior/DefaultPageSize": {
+                name: i18n("Candidates per page"), help: i18n("Number of suggestions shown at once.")
+            }
+        }
+        for (const option of inputMethods.options)
+        {
+            if (option.kind === "Key" || option.kind === "List|Key") continue
+            if (_inputOptionsDialog.targetId.length)
+                result.push(option)
+            else if (globalOptions[option.path])
+            {
+                let compact = Object.assign({}, option, globalOptions[option.path])
+                if (option.path === "Behavior/ShareInputState")
+                    compact.choices = option.choices.map(choice => ({
+                        value: choice.value,
+                        label: choice.value === "All" ? i18n("All applications")
+                            : choice.value === "Program" ? i18n("Same application") : i18n("Separate")
+                    }))
+                result.push(compact)
+            }
+        }
+        return result
+    }
+
+    function openInputMethodConfiguration(id, name)
+    {
+        if (!inputMethods) return
+        _inputOptionsDialog.targetId = id
+        _inputOptionsDialog.title = name
+        inputMethods.configure(id)
+        _inputOptionsDialog.open()
+    }
     readonly property int controlWidth: Maui.Style.units.gridUnit * 13
     readonly property int textFieldWidth: Maui.Style.units.gridUnit * 13
     readonly property int spinBoxWidth: Maui.Style.units.gridUnit * 7
@@ -47,7 +101,15 @@ Maui.ScrollColumn
         return 0
     }
 
-    function reloadSettings() { if (info) info.reload() }
+    function reloadSettings()
+    {
+        if (info) info.reload()
+        if (inputMethods)
+        {
+            inputMethods.refresh()
+            if (_inputOptionsDialog.visible) inputMethods.configure(inputMethods.configurationId)
+        }
+    }
     function saveSettings() { return info ? info.save() : false }
 
     function clearInputEditor()
@@ -207,6 +269,104 @@ Maui.ScrollColumn
     Rectangle
     {
         Layout.fillWidth: true
+        color: Maui.Theme.alternateBackgroundColor
+        radius: Maui.Style.radiusV
+        border.color: Maui.Theme.backgroundColor
+        border.width: 1
+        implicitHeight: _inputMethodLayout.implicitHeight + Maui.Style.contentMargins * 2
+
+        ColumnLayout
+        {
+            id: _inputMethodLayout
+            anchors.fill: parent
+            anchors.margins: Maui.Style.contentMargins
+            spacing: Maui.Style.space.small
+
+            Maui.SectionHeader
+            {
+                Layout.fillWidth: true
+                text1: i18n("Input Methods")
+                text2: i18n("Manage input method groups, languages, and settings.")
+                label2.wrapMode: Text.Wrap
+            }
+            Maui.FlexSectionItem
+            {
+                Layout.fillWidth: true
+                flat: true
+                visible: !root.inputMethods || !root.inputMethods.available || root.inputMethods.error.length > 0
+                label1.text: i18n("Status")
+                label2.text: root.inputMethods && root.inputMethods.error.length ? root.inputMethods.error : i18n("Input methods unavailable")
+                label2.wrapMode: Text.Wrap
+            }
+            Maui.FlexSectionItem
+            {
+                Layout.fillWidth: true
+                flat: true
+                enabled: root.inputMethods && root.inputMethods.available && !root.inputMethods.busy
+                label1.text: i18n("Group")
+                label2.text: i18n("Choose the active input method group.")
+                label2.wrapMode: Text.Wrap
+                ComboBox
+                {
+                    popupScrollBar: true
+                    model: root.inputMethods ? root.inputMethods.groups : []
+                    currentIndex: root.inputMethods ? root.inputMethods.groups.indexOf(root.inputMethods.group) : -1
+                    Layout.preferredWidth: root.controlWidth
+                    Layout.maximumWidth: root.controlWidth
+                    onActivated: root.inputMethods.selectGroup(currentText)
+                }
+                ToolSeparator { topPadding: 10; bottomPadding: 10 }
+                ToolButton
+                {
+                    icon.name: "list-add"
+                    display: ToolButton.IconOnly
+                    Accessible.name: i18n("Add group")
+                    onClicked: {
+                        _inputGroupName.clear()
+                        _inputGroupDialog.open()
+                    }
+                }
+            }
+            Maui.FlexSectionItem
+            {
+                Layout.fillWidth: true
+                flat: true
+                enabled: root.inputMethods && root.inputMethods.available && !root.inputMethods.busy
+                label1.text: i18n("Input Methods")
+                label2.text: i18n("Enabled: %1", root.inputMethods ? root.inputMethods.methods.length : 0)
+                label2.wrapMode: Text.Wrap
+                Button
+                {
+                    text: i18n("Manage")
+                    Accessible.name: i18n("Manage")
+                    onClicked: {
+                        _inputMethodSearch.clear()
+                        root.inputMethods.refresh()
+                        _inputMethodsDialog.open()
+                    }
+                }
+            }
+            Maui.FlexSectionItem
+            {
+                Layout.fillWidth: true
+                flat: true
+                enabled: root.inputMethods && root.inputMethods.available && !root.inputMethods.busy
+                label1.text: i18n("Global settings")
+                label2.text: i18n("Configure input method behavior.")
+                label2.wrapMode: Text.Wrap
+                Button
+                {
+                    text: i18n("Configure")
+                    Accessible.name: i18n("Configure")
+                    onClicked: root.openInputMethodConfiguration("", i18n("Global settings"))
+                }
+            }
+        }
+    }
+
+    Rectangle
+    {
+        Layout.fillWidth: true
         enabled: root.info ? root.info.available : false
         color: Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
@@ -225,6 +385,7 @@ Maui.ScrollColumn
                 label2.text: i18n("Choose an XKB layout code; this is not a locale or UTF-8 value."); label2.wrapMode: Text.Wrap
                 template.content: ComboBox
                 {
+                    popupScrollBar: true
                     property Item wideParent; property Item responsiveSectionItem
                     readonly property bool responsiveNarrow: responsiveSectionItem && (Maui.Handy.isMobile || responsiveSectionItem.width < Maui.Style.units.gridUnit * 30)
                     function updateResponsiveParent() { if (wideParent && responsiveSectionItem) parent = responsiveNarrow ? responsiveSectionItem.contentItem : wideParent }
@@ -589,7 +750,7 @@ Maui.ScrollColumn
                     }
                 }
             }
-            Maui.SectionItem { Layout.fillWidth: true; flat: true; visible: !root.info || root.info.devices.length === 0; label1.text: i18n("No device overrides"); label2.text: i18n("Add a device with the + button in the header."); label2.wrapMode: Text.Wrap }
+            Maui.SectionItem { Layout.fillWidth: true; flat: true; visible: !root.info || root.info.devices.length === 0; label1.text: i18n("No device overrides"); label2.text: i18n("Add a device using the + button in the Keybinds card."); label2.wrapMode: Text.Wrap }
         }
     }
 
@@ -607,6 +768,22 @@ Maui.ScrollColumn
             id: _keybindLayout
             anchors.fill: parent; anchors.margins: Maui.Style.contentMargins; spacing: Maui.Style.space.small
             Maui.SectionHeader { Layout.fillWidth: true; text1: i18n("Keybinds"); text2: i18n("Manage the keyboard shortcuts used by the Hyprland Lua configuration."); label2.wrapMode: Text.Wrap }
+            Maui.FlexSectionItem
+            {
+                Layout.fillWidth: true
+                flat: true
+                label1.text: i18n("Add Keybind")
+                label2.text: i18n("Create a keyboard shortcut.")
+                label2.wrapMode: Text.Wrap
+                Button
+                {
+                    text: i18n("Add Keybind")
+                    Accessible.name: i18n("Add Keybind")
+                    ToolTip.visible: hovered
+                    ToolTip.text: i18n("Add Keybind")
+                    onClicked: root.addKeybind()
+                }
+            }
             Repeater
             {
                 model: root.info ? root.info.keybinds : []
@@ -627,134 +804,167 @@ Maui.ScrollColumn
             Maui.SectionItem
             {
                 Layout.fillWidth: true; flat: true; visible: !root.info || root.info.keybinds.length === 0
-                label1.text: i18n("No keybinds"); label2.text: i18n("Add a shortcut with the + button in the header."); label2.wrapMode: Text.Wrap
+                label1.text: i18n("No keybinds"); label2.text: i18n("Add a shortcut using the button above."); label2.wrapMode: Text.Wrap
             }
         }
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: _removeInputDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: _removeInputDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _removeInputDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _removeInputDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         title: root.inputItemType === 1 ? i18n("Remove Device") : i18n("Remove Keybind")
-        persistent: true
-        template.visible: true
-        template.iconVisible: false
         Label { Layout.fillWidth: true; text: root.inputItemType === 1 ? i18n("Remove this device override?") : i18n("Remove this keybind?"); wrapMode: Text.WordWrap }
-        actions: [
-            Action { text: i18n("Cancel"); onTriggered: _removeInputDialog.close() },
-            Action
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action { text: i18n("Cancel"); onTriggered: _removeInputDialog.close() }
+        property Action dialogApplyAction: Action
+        {
+            text: i18n("Remove")
+            Maui.Controls.status: Maui.Controls.Negative
+            onTriggered:
             {
-                text: i18n("Remove")
-                Maui.Controls.status: Maui.Controls.Negative
-                onTriggered:
+                if (root.info)
                 {
-                    if (root.info)
-                    {
-                        if (root.inputItemType === 1) root.info.removeDevice(root.pendingDeviceIndex)
-                        else root.info.removeKeybind(root.pendingKeybindIndex)
-                    }
-                    _removeInputDialog.close()
+                    if (root.inputItemType === 1) root.info.removeDevice(root.pendingDeviceIndex)
+                    else root.info.removeKeybind(root.pendingKeybindIndex)
                 }
+                _removeInputDialog.close()
             }
-        ]
+        }
         onClosed: { root.pendingKeybindIndex = -1; root.pendingDeviceIndex = -1 }
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = _removeInputDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => _removeInputDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => _removeInputDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = _removeInputDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => _removeInputDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => _removeInputDialog.dialogApplyAction.enabled)
+            standardButton(Dialog.Apply).Maui.Controls.status = Qt.binding(() => _removeInputDialog.dialogApplyAction.Maui.Controls.status)
+        }
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: _inputDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: _inputDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _inputDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _inputDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         title: root.inputItemType === 1
             ? (root.editingDeviceIndex >= 0 ? i18n("Modify Device") : i18n("Add Device"))
             : (root.editingKeybindIndex >= 0 ? i18n("Modify Keybind") : i18n("Add Keybind"))
-        persistent: true
-        template.visible: true
-        template.iconVisible: false
-        ColumnLayout
+        Maui.FlexSectionItem
         {
+            leftPadding: 0
+            rightPadding: 0
             Layout.fillWidth: true
-            spacing: Maui.Style.space.small
-
-            Maui.FlexSectionItem
+            label1.text: i18n("Input type")
+            enabled: root.editingKeybindIndex < 0 && root.editingDeviceIndex < 0
+            label2.text: i18n("Choose whether to add a keybind or a device override.")
+            ComboBox
             {
+                id: _inputTypeCombo
                 Layout.fillWidth: true
-                label1.text: i18n("Input type")
+                model: root.inputItemTypeLabels
+                currentIndex: root.inputItemType
                 enabled: root.editingKeybindIndex < 0 && root.editingDeviceIndex < 0
-                label2.text: i18n("Choose whether to add a keybind or a device override.")
-                ComboBox
-                {
-                    id: _inputTypeCombo
-                    Layout.fillWidth: true
-                    model: root.inputItemTypeLabels
-                    currentIndex: root.inputItemType
-                    enabled: root.editingKeybindIndex < 0 && root.editingDeviceIndex < 0
-                    onActivated: root.inputItemType = currentIndex
-                }
+                onActivated: root.inputItemType = currentIndex
             }
-
-            Maui.FlexSectionItem
-            {
-                Layout.fillWidth: true
-                visible: root.inputItemType === 0
-                label1.text: i18n("Key combination")
-                label2.text: i18n("Click the recorder, press the combination, and release the keys.")
-                Button
-                {
-                    id: _recordKeyButton
-                    Layout.fillWidth: true
-                    text: root.recordedKey.length ? root.recordedKey : i18n("Click to record")
-                    focusPolicy: Qt.StrongFocus
-                    onClicked: { forceActiveFocus(); root.recordedKey = _keyField.text }
-                    Keys.onPressed: function(event) { root.captureKey(event) }
-                }
-            }
-
-            Maui.FlexSectionItem
-            {
-                Layout.fillWidth: true
-                visible: root.inputItemType === 0
-                label1.text: i18n("Command")
-                label2.text: i18n("Enter the command or dispatcher run by this shortcut.")
-                Maui.TextField { id: _commandField; Layout.fillWidth: true; Layout.maximumWidth: root.textFieldWidth; Layout.preferredWidth: root.textFieldWidth; placeholderText: i18n("nudge-osd --volume-up"); onAccepted: root.applyInputItem() }
-            }
-
-            Maui.FlexSectionItem
-            {
-                Layout.fillWidth: true
-                visible: root.inputItemType === 1
-                label1.text: i18n("Device name")
-                label2.text: i18n("Use the exact name reported by Hyprland for this device.")
-                Maui.TextField { id: _deviceNameField; Layout.fillWidth: true; Layout.maximumWidth: root.textFieldWidth; Layout.preferredWidth: root.textFieldWidth; placeholderText: i18n("epic-mouse-v1") }
-            }
-
-            Maui.FlexSectionItem
-            {
-                Layout.fillWidth: true
-                visible: root.inputItemType === 1
-                label1.text: i18n("Sensitivity")
-                label2.text: i18n("Set device sensitivity from -1.0 to 1.0.")
-                SpinBox
-                {
-                    id: _deviceSensitivitySpinBox
-                    from: -10; to: 10; stepSize: 1
-                    textFromValue: function(value) { return (value / 10).toFixed(1) }
-                    valueFromText: function(text) { return Math.round(Number(text) * 10) }
-                    value: Math.round(root.editingDeviceSensitivity * 10)
-                    Layout.maximumWidth: root.spinBoxWidth
-                    Layout.preferredWidth: root.spinBoxWidth
-                }
-            }
-
-            TextField { id: _keyField; visible: false; text: root.recordedKey }
         }
-        actions: [
-            Action { text: i18n("Cancel"); onTriggered: _inputDialog.close() },
-            Action
+
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: root.inputItemType === 0
+            label1.text: i18n("Key combination")
+            label2.text: i18n("Click the recorder, press the combination, and release the keys.")
+            Button
             {
-                text: root.inputItemType === 1 ? (root.editingDeviceIndex >= 0 ? i18n("Apply") : i18n("Save")) : (root.editingKeybindIndex >= 0 ? i18n("Apply") : i18n("Save"))
-                enabled: root.info && (root.inputItemType === 1 ? _deviceNameField.text.trim().length > 0 : _keyField.text.trim().length > 0 && _commandField.text.trim().length > 0)
-                onTriggered: root.applyInputItem()
+                id: _recordKeyButton
+                Layout.fillWidth: true
+                text: root.recordedKey.length ? root.recordedKey : i18n("Click to record")
+                focusPolicy: Qt.StrongFocus
+                onClicked: { forceActiveFocus(); root.recordedKey = _keyField.text }
+                Keys.onPressed: function(event) { root.captureKey(event) }
             }
-        ]
+        }
+
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: root.inputItemType === 0
+            label1.text: i18n("Command")
+            label2.text: i18n("Enter the command or dispatcher run by this shortcut.")
+            Maui.TextField { id: _commandField; Layout.fillWidth: true; Layout.maximumWidth: root.textFieldWidth; Layout.preferredWidth: root.textFieldWidth; placeholderText: i18n("nudge-osd --volume-up"); onAccepted: root.applyInputItem() }
+        }
+
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: root.inputItemType === 1
+            label1.text: i18n("Device name")
+            label2.text: i18n("Use the exact name reported by Hyprland for this device.")
+            Maui.TextField { id: _deviceNameField; Layout.fillWidth: true; Layout.maximumWidth: root.textFieldWidth; Layout.preferredWidth: root.textFieldWidth; placeholderText: i18n("epic-mouse-v1") }
+        }
+
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: root.inputItemType === 1
+            label1.text: i18n("Sensitivity")
+            label2.text: i18n("Set device sensitivity from -1.0 to 1.0.")
+            SpinBox
+            {
+                id: _deviceSensitivitySpinBox
+                from: -10; to: 10; stepSize: 1
+                textFromValue: function(value) { return (value / 10).toFixed(1) }
+                valueFromText: function(text) { return Math.round(Number(text) * 10) }
+                value: Math.round(root.editingDeviceSensitivity * 10)
+                Layout.maximumWidth: root.spinBoxWidth
+                Layout.preferredWidth: root.spinBoxWidth
+            }
+        }
+
+        TextField { id: _keyField; visible: false; text: root.recordedKey }
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action { text: i18n("Cancel"); onTriggered: _inputDialog.close() }
+        property Action dialogApplyAction: Action
+        {
+            text: root.inputItemType === 1 ? (root.editingDeviceIndex >= 0 ? i18n("Apply") : i18n("Save")) : (root.editingKeybindIndex >= 0 ? i18n("Apply") : i18n("Save"))
+            enabled: root.info && (root.inputItemType === 1 ? _deviceNameField.text.trim().length > 0 : _keyField.text.trim().length > 0 && _commandField.text.trim().length > 0)
+            onTriggered: root.applyInputItem()
+        }
         onOpened:
         {
             _inputTypeCombo.currentIndex = root.inputItemType
@@ -762,5 +972,332 @@ Maui.ScrollColumn
             else _recordKeyButton.forceActiveFocus()
         }
         onClosed: root.clearInputEditor()
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = _inputDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => _inputDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => _inputDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = _inputDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => _inputDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => _inputDialog.dialogApplyAction.enabled)
+        }
+    }
+
+    Maui.InfoDialog
+    {
+        id: _inputMethodsDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: _inputMethodsDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _inputMethodsDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _inputMethodsDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        implicitWidth: Maui.Style.units.gridUnit * 22
+        modal: true
+        title: i18n("Input Methods")
+        standardButtons: Dialog.Close
+        property Action dialogCloseAction: Action { text: i18n("Close"); onTriggered: _inputMethodsDialog.close() }
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            flat: true
+            wide: false
+            label1.text: i18n("Input Methods")
+            label2.text: i18n("Choose installed input methods for this group.")
+            label2.wrapMode: Text.Wrap
+            Maui.TextField
+            {
+                id: _inputMethodSearch
+                Layout.fillWidth: true
+                placeholderText: i18n("Search input methods")
+            }
+        }
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: root.inputMethods && root.inputMethods.error.length > 0
+            flat: false
+            iconSource: "emblem-error"
+            label1.text: i18n("Input Methods")
+            label2.text: root.inputMethods ? root.inputMethods.error : ""
+            label2.wrapMode: Text.Wrap
+        }
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: root.filteredInputMethods.length === 0
+            flat: true
+            label1.text: i18n("No input methods found")
+            label2.text: _inputMethodSearch.text.trim().length ? "" : i18n("Install an Fcitx engine to add a language.")
+            label2.wrapMode: Text.Wrap
+        }
+        Repeater
+        {
+            model: root.filteredInputMethods
+            delegate: Maui.FlexSectionItem
+            {
+                leftPadding: 0
+                rightPadding: 0
+                required property var modelData
+                Layout.fillWidth: true
+                flat: true
+                label1.text: modelData.name
+                label2.text: modelData.shortLabel
+                label2.wrapMode: Text.Wrap
+                enabled: root.inputMethods.available && !root.inputMethods.busy
+                Switch
+                {
+                    checked: root.inputMethods.methods.some(method => method.id === modelData.id)
+                    Accessible.name: modelData.name
+                    onClicked: root.inputMethods.setEnabled(modelData.id, checked)
+                }
+                ToolButton
+                {
+                    visible: modelData.configurable
+                    icon.name: "configure"
+                    display: ToolButton.IconOnly
+                    Accessible.name: i18n("Configure %1", modelData.name)
+                    onClicked: {
+                        _inputMethodsDialog.close()
+                        root.openInputMethodConfiguration(modelData.id, modelData.name)
+                    }
+                }
+            }
+        }
+        Component.onCompleted: {
+            standardButton(Dialog.Close).action = _inputMethodsDialog.dialogCloseAction
+            standardButton(Dialog.Close).text = Qt.binding(() => _inputMethodsDialog.dialogCloseAction.text)
+            standardButton(Dialog.Close).enabled = Qt.binding(() => _inputMethodsDialog.dialogCloseAction.enabled)
+        }
+    }
+
+    Maui.InfoDialog
+    {
+        id: _inputGroupDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: _inputGroupDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _inputGroupDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _inputGroupDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        modal: true
+        title: i18n("Add group")
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action { text: i18n("Cancel"); onTriggered: _inputGroupDialog.close() }
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            flat: true
+            wide: false
+            label1.text: i18n("Name")
+            label2.text: i18n("New groups keep your keyboard layout.")
+            label2.wrapMode: Text.Wrap
+            Maui.TextField
+            {
+                id: _inputGroupName
+                Layout.fillWidth: true
+                onAccepted: if (text.trim().length && !root.inputMethods.busy) root.inputMethods.addGroup(text)
+            }
+
+        }
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: root.inputMethods && root.inputMethods.error.length > 0
+            flat: false
+            iconSource: "emblem-error"
+            label1.text: i18n("Input Methods")
+            label2.text: root.inputMethods ? root.inputMethods.error : ""
+            label2.wrapMode: Text.Wrap
+        }
+        property Action dialogApplyAction: Action {
+            text: i18n("Add")
+            enabled: root.inputMethods && root.inputMethods.available && !root.inputMethods.busy && _inputGroupName.text.trim().length > 0
+            onTriggered: root.inputMethods.addGroup(_inputGroupName.text)
+        }
+        Component.onCompleted: {
+            standardButton(Dialog.Apply).action = _inputGroupDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => _inputGroupDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => _inputGroupDialog.dialogApplyAction.enabled)
+            standardButton(Dialog.Cancel).action = _inputGroupDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => _inputGroupDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => _inputGroupDialog.dialogCancelAction.enabled)
+        }
+    }
+
+    Connections
+    {
+        target: root.inputMethods
+        function onGroupAdded() { _inputGroupDialog.close() }
+        function onOptionsSaved() { _inputOptionsDialog.pendingOptions = ({}) }
+    }
+
+    Maui.InfoDialog
+    {
+        id: _inputOptionsDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: _inputOptionsDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _inputOptionsDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _inputOptionsDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        implicitWidth: Maui.Style.units.gridUnit * 22
+        modal: true
+        property string targetId: ""
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action {
+            text: i18n("Cancel")
+            onTriggered: _inputOptionsDialog.close()
+        }
+        property Action dialogApplyAction: Action {
+            text: i18n("Apply")
+            enabled: root.inputMethods && root.inputMethods.available && !root.inputMethods.busy
+                && Object.keys(_inputOptionsDialog.pendingOptions).length > 0
+            onTriggered: root.inputMethods.applyOptions(_inputOptionsDialog.pendingOptions)
+        }
+        property var pendingOptions: ({})
+
+        function stage(path, value, original)
+        {
+            let changes = Object.assign({}, pendingOptions)
+            if (value === original) delete changes[path]
+            else changes[path] = value
+            pendingOptions = changes
+        }
+        onOpened: pendingOptions = ({})
+        onClosed: pendingOptions = ({})
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: root.inputMethods && root.inputMethods.error.length > 0
+            flat: false
+            iconSource: "emblem-error"
+            label1.text: i18n("Input Methods")
+            label2.text: root.inputMethods ? root.inputMethods.error : ""
+            label2.wrapMode: Text.Wrap
+        }
+        Repeater
+        {
+            model: root.inputMethodOptions
+            delegate: Maui.FlexSectionItem
+            {
+                leftPadding: 0
+                rightPadding: 0
+                id: optionRow
+                required property var modelData
+                property string editedValue: modelData.value
+                onEditedValueChanged: _inputOptionsDialog.stage(modelData.path, editedValue, modelData.value)
+                readonly property bool listOption: modelData.kind === "List|String"
+                readonly property bool textOption: modelData.kind !== "Boolean" && modelData.kind !== "Enum" && modelData.kind !== "Unsupported" && modelData.kind !== "Integer"
+                Layout.fillWidth: true
+                flat: true
+                wide: modelData.kind === "Boolean"
+                enabled: root.inputMethods.available && !root.inputMethods.busy
+                label1.text: modelData.name
+                label1.wrapMode: Text.Wrap
+                label2.text: modelData.kind === "Unsupported" ? i18n("This option requires a dedicated editor.")
+                    : listOption ? i18n("Enter one value per line.") : modelData.help
+                label2.wrapMode: Text.Wrap
+
+                Switch
+                {
+                    visible: optionRow.modelData.kind === "Boolean"
+                    checked: optionRow.editedValue === "True"
+                    Accessible.name: optionRow.modelData.name
+                    onClicked: optionRow.editedValue = checked ? "True" : "False"
+                }
+                ComboBox
+                {
+                    popupScrollBar: true
+                    visible: optionRow.modelData.kind === "Enum"
+                    model: {
+                        let labels = []
+                        for (const choice of optionRow.modelData.choices) labels.push(choice.label)
+                        return labels
+                    }
+                    Layout.fillWidth: true
+                    currentIndex: {
+                        for (let i = 0; i < optionRow.modelData.choices.length; ++i)
+                            if (optionRow.modelData.choices[i].value === optionRow.editedValue) return i
+                        return -1
+                    }
+                    onActivated: optionRow.editedValue = optionRow.modelData.choices[currentIndex].value
+                }
+                SpinBox
+                {
+                    visible: optionRow.modelData.kind === "Integer"
+                    from: String(optionRow.modelData.minimum).length ? Number(optionRow.modelData.minimum) : -2147483648
+                    to: String(optionRow.modelData.maximum).length ? Number(optionRow.modelData.maximum) : 2147483647
+                    value: optionRow.modelData.kind === "Integer" ? Number(optionRow.editedValue) : 0
+                    editable: true
+                    Accessible.name: optionRow.modelData.name
+                    Layout.fillWidth: true
+                    onValueModified: optionRow.editedValue = String(value)
+                }
+                Maui.TextField
+                {
+                    id: optionText
+                    visible: optionRow.textOption && !optionRow.listOption
+                    text: optionRow.editedValue
+                    Accessible.name: optionRow.modelData.name
+                    Layout.fillWidth: true
+                    onTextEdited: optionRow.editedValue = text
+                }
+                TextArea
+                {
+                    id: optionLines
+                    visible: optionRow.listOption
+                    text: optionRow.editedValue
+                    Accessible.name: optionRow.modelData.name
+                    onTextChanged: if (activeFocus) optionRow.editedValue = text
+                    wrapMode: TextEdit.Wrap
+                    Layout.fillWidth: true
+                }
+
+            }
+        }
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = _inputOptionsDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => _inputOptionsDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => _inputOptionsDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = _inputOptionsDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => _inputOptionsDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => _inputOptionsDialog.dialogApplyAction.enabled)
+        }
     }
 }

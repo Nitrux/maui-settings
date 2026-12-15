@@ -453,25 +453,6 @@ Maui.ApplicationWindow
 
                         ToolSeparator
                         {
-                            visible: root.currentSection === "hardware-sound-input"
-                            topPadding: 10
-                            bottomPadding: 10
-                        }
-
-                        ToolButton
-                        {
-                            visible: root.currentSection === "hardware-sound-input"
-                            icon.name: "list-add"
-                            display: ToolButton.IconOnly
-                            ToolTip.delay: 1000
-                            ToolTip.timeout: 5000
-                            ToolTip.visible: hovered
-                            ToolTip.text: i18n("Add input device or keybind")
-                            onClicked: if (_inputDevicesPageLoader.item) _inputDevicesPageLoader.item.addInputItem()
-                        }
-
-                        ToolSeparator
-                        {
                             visible: root.currentSection === "general-system"
                             topPadding: 10
                             bottomPadding: 10

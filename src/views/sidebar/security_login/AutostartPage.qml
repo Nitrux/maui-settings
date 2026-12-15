@@ -53,54 +53,64 @@ Maui.ScrollColumn
     anchors.fill: parent
     spacing: Maui.Style.space.big
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: _commandDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: _commandDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _commandDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _commandDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         title: root.editingIndex < 0 ? i18n("Add Autostart Command") : i18n("Edit Autostart Command")
-        persistent: true
-
-        template.visible: true
-        template.iconVisible: false
-        ColumnLayout
+        Maui.SectionHeader
         {
             Layout.fillWidth: true
-            spacing: Maui.Style.space.small
-
-            Maui.SectionHeader
-            {
-                Layout.fillWidth: true
-                text1: i18n("Command")
-                text2: i18n("Enter one command or command chain to run as a user service during the desktop session.")
-                label2.wrapMode: Text.Wrap
-            }
-
-            TextField
-            {
-                id: _commandField
-                Layout.fillWidth: true
-                placeholderText: i18n("example-command --option")
-                onAccepted: root.applyCommand()
-            }
+            text1: i18n("Command")
+            text2: i18n("Enter one command or command chain to run as a user service during the desktop session.")
+            label2.wrapMode: Text.Wrap
         }
 
-        actions: [
-            Action
-            {
-                text: i18n("Cancel")
-                onTriggered: _commandDialog.close()
-            },
-            Action
-            {
-                text: root.editingIndex < 0 ? i18n("Add") : i18n("Apply")
-                enabled: root.controller && _commandField.text.trim().length > 0
-                onTriggered: root.applyCommand()
-            }
-        ]
+        TextField
+        {
+            id: _commandField
+            Layout.fillWidth: true
+            placeholderText: i18n("example-command --option")
+            onAccepted: root.applyCommand()
+        }
 
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action
+        {
+            text: i18n("Cancel")
+            onTriggered: _commandDialog.close()
+        }
+        property Action dialogApplyAction: Action
+        {
+            text: root.editingIndex < 0 ? i18n("Add") : i18n("Apply")
+            enabled: root.controller && _commandField.text.trim().length > 0
+            onTriggered: root.applyCommand()
+        }
         onClosed:
         {
             root.editingIndex = -1
             _commandField.clear()
+        }
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = _commandDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => _commandDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => _commandDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = _commandDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => _commandDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => _commandDialog.dialogApplyAction.enabled)
         }
     }
 

@@ -764,6 +764,7 @@ Maui.SettingsPage
 
                 template.content: ComboBox
                 {
+                    popupScrollBar: true
                     Maui.Theme.colorSet: Maui.Theme.Button
 
                     property Item wideParent

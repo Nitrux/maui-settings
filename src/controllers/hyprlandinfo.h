@@ -152,6 +152,7 @@ public:
 
 Q_SIGNALS:
     void settingsChanged();
+    void settingsSaved();
 
 private:
     void load();

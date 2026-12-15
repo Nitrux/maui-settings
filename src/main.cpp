@@ -2,6 +2,7 @@
 #include <QCoreApplication>
 #include <QCommandLineParser>
 #include <QDate>
+#include <QDebug>
 #include <QDir>
 #include <QIcon>
 #include <QFileInfo>
@@ -51,6 +52,7 @@
 #include "controllers/batterycontroller.h"
 #include "controllers/hyprsunsetinfo.h"
 #include "controllers/hyprlandinfo.h"
+#include "controllers/inputmethodscontroller.h"
 #include "controllers/autostartcontroller.h"
 #include "controllers/environmentcontroller.h"
 #include "controllers/flatpakpermissionscontroller.h"
@@ -273,7 +275,23 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
     KdeGlobalsInfo kdeGlobalsInfo;
     engine.rootContext()->setContextProperty(QStringLiteral("kdeGlobalsInfo"), &kdeGlobalsInfo);
 
+    InputMethodsController inputMethodsController;
+    engine.rootContext()->setContextProperty(QStringLiteral("inputMethodsController"), &inputMethodsController);
+
     HyprlandInfo hyprlandInfo;
+    bool previousTilingEnabled = hyprlandInfo.tilingEnabled();
+    const auto syncCsdWithTiling = [&hyprlandInfo, &themeInfo, &previousTilingEnabled]() {
+        const bool tilingEnabled = hyprlandInfo.tilingEnabled();
+        const bool tilingChanged = tilingEnabled != previousTilingEnabled;
+        previousTilingEnabled = tilingEnabled;
+        if ((tilingChanged || !tilingEnabled) && themeInfo.enableCSD() != !tilingEnabled)
+        {
+            themeInfo.setEnableCSD(!tilingEnabled);
+        }
+    };
+    QObject::connect(&hyprlandInfo, &HyprlandInfo::settingsSaved,
+                     &themeInfo, syncCsdWithTiling);
+    syncCsdWithTiling();
     WallpaperColorsController wallpaperColorsController(&themeInfo, &backgroundInfo, &kdeGlobalsInfo, &hyprlandInfo);
     engine.rootContext()->setContextProperty(QStringLiteral("wallpaperColorsController"), &wallpaperColorsController);
 

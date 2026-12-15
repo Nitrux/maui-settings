@@ -9296,3 +9296,207 @@ msgstr "值"
 #: src/main.cpp:218
 msgid "© %1 Made by Nitrux | Built with MauiKit"
 msgstr "© %1 由 Nitrux 开发 | 使用 MauiKit 构建"
+
+#: src/services/inputmethods.cpp
+msgid "Waiting for Fcitx 5"
+msgstr "正在等待 Fcitx 5"
+
+#: src/services/inputmethods.cpp
+msgid "Fcitx 5 is not running"
+msgstr "Fcitx 5 未运行"
+
+#: src/services/inputmethods.cpp
+msgid "Invalid response from Fcitx 5"
+msgstr "Fcitx 5 的响应无效"
+
+#: src/services/inputmethods.cpp
+msgid "Input method group changed during refresh"
+msgstr "输入法组在刷新期间发生了变化"
+
+#: src/services/inputmethods.cpp
+msgid "Input method is unavailable"
+msgstr "输入法不可用"
+
+#: src/services/inputmethods.cpp
+msgid "Input method group changed; try again"
+msgstr "输入法组已更改，请重试"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Could not update input method settings"
+msgstr "无法更新输入法设置"
+
+#: src/services/inputmethodsconfig.cpp
+msgid "Input method group is empty"
+msgstr "输入法组为空"
+
+#: src/services/inputmethodsconfig.cpp
+msgid "Invalid input method option value"
+msgstr "输入法选项值无效"
+
+#: src/services/inputmethodsconfig.cpp
+msgid "The direct keyboard input method must remain enabled"
+msgstr "必须保持启用直接键盘输入"
+
+#: src/services/inputmethodsconfig.cpp
+msgid "This input method has no configurable options"
+msgstr "此输入法没有可配置的选项"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose global settings or an input method to configure."
+msgstr "选择全局设置或要配置的输入法。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Configuration"
+msgstr "配置"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Enable input methods and configure Fcitx 5. Changes apply immediately."
+msgstr "启用输入法并配置 Fcitx 5。更改将立即生效。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Enter one value per line."
+msgstr "每行输入一个值。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Global settings"
+msgstr "全局设置"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Input Methods"
+msgstr "输入法"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Input methods unavailable"
+msgstr "输入法不可用"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Status"
+msgstr "状态"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "This option requires a dedicated editor."
+msgstr "此选项需要专用编辑器。"
+
+#: src/services/inputmethodsconfig.cpp
+msgid "Input method group is unavailable"
+msgstr "输入法组不可用"
+
+#: src/services/inputmethodsconfig.cpp
+msgid "Enter a group name"
+msgstr "请输入组名"
+
+#: src/services/inputmethodsconfig.cpp
+msgid "An input method group with this name already exists"
+msgstr "已存在同名的输入法组"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Manage input method groups, languages, and settings."
+msgstr "管理输入法组、语言和设置。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Group"
+msgstr "组"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose the active input method group."
+msgstr "选择当前使用的输入法组。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Add group"
+msgstr "添加组"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Enabled: %1"
+msgstr "已启用：%1"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Manage input methods"
+msgstr "管理输入法"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Configure keyboard shortcuts and Fcitx behavior."
+msgstr "配置键盘快捷键和 Fcitx 的行为。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Enable installed input methods for the selected group. Install the corresponding Fcitx 5 engine to add another language."
+msgstr "为选定的组启用已安装的输入法。要添加其他语言，请安装相应的 Fcitx 5 输入法引擎。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Search input methods"
+msgstr "搜索输入法"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "No input methods found"
+msgstr "未找到输入法"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Configure %1"
+msgstr "配置 %1"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "New groups start with your current direct keyboard layout."
+msgstr "新组最初使用您当前的直接键盘输入布局。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Input state"
+msgstr "输入状态"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Share the active input method."
+msgstr "共享当前输入法。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Composition preview"
+msgstr "输入预览"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Show text while composing."
+msgstr "在输入过程中显示文本。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Candidates per page"
+msgstr "每页候选数"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Number of suggestions shown at once."
+msgstr "一次显示的候选数量。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "All applications"
+msgstr "所有应用程序"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Same application"
+msgstr "同一应用程序"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Separate"
+msgstr "独立"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Configure input method behavior."
+msgstr "配置输入法行为。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose installed input methods for this group."
+msgstr "为此组选择已安装的输入法。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Install an Fcitx engine to add a language."
+msgstr "安装 Fcitx 输入法引擎以添加语言。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "New groups keep your keyboard layout."
+msgstr "新组保留您的键盘布局。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Create a keyboard shortcut."
+msgstr "创建键盘快捷键。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Add a shortcut using the button above."
+msgstr "使用上方按钮添加快捷键。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Add a device using the + button in the Keybinds card."
+msgstr "使用快捷键卡片中的 + 按钮添加设备。"

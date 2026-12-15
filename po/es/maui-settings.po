@@ -4205,7 +4205,7 @@ msgstr "Modo gráfico no disponible"
 #: src/main.qml:199 src/views/sidebar/security_login/GreeterItem.qml:5
 #: src/views/sidebar/security_login/GreeterPage.qml:75
 msgid "Greeter"
-msgstr "Saludo"
+msgstr "Pantalla de bienvenida"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -9542,3 +9542,207 @@ msgstr "© %1 Hecho por Nitrux | Construido con MauiKit"
 # Machine translated by TolkTolk.
 #~ msgid "GPU used for the Control Center temperature reading."
 #~ msgstr "GPU utilizado para la lectura de temperatura del Centro de Control."
+
+#: src/services/inputmethods.cpp
+msgid "Waiting for Fcitx 5"
+msgstr "Esperando a Fcitx 5"
+
+#: src/services/inputmethods.cpp
+msgid "Fcitx 5 is not running"
+msgstr "Fcitx 5 no está en ejecución"
+
+#: src/services/inputmethods.cpp
+msgid "Invalid response from Fcitx 5"
+msgstr "Respuesta no válida de Fcitx 5"
+
+#: src/services/inputmethods.cpp
+msgid "Input method group changed during refresh"
+msgstr "El grupo de métodos de entrada cambió durante la actualización"
+
+#: src/services/inputmethods.cpp
+msgid "Input method is unavailable"
+msgstr "El método de entrada no está disponible"
+
+#: src/services/inputmethods.cpp
+msgid "Input method group changed; try again"
+msgstr "El grupo de métodos de entrada cambió; inténtelo de nuevo"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Could not update input method settings"
+msgstr "No se pudo actualizar la configuración del método de entrada"
+
+#: src/services/inputmethodsconfig.cpp
+msgid "Input method group is empty"
+msgstr "El grupo de métodos de entrada está vacío"
+
+#: src/services/inputmethodsconfig.cpp
+msgid "Invalid input method option value"
+msgstr "Valor no válido para la opción del método de entrada"
+
+#: src/services/inputmethodsconfig.cpp
+msgid "The direct keyboard input method must remain enabled"
+msgstr "La entrada directa por teclado debe permanecer habilitada"
+
+#: src/services/inputmethodsconfig.cpp
+msgid "This input method has no configurable options"
+msgstr "Este método de entrada no tiene opciones configurables"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose global settings or an input method to configure."
+msgstr "Seleccione la configuración global o un método de entrada para configurar."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Configuration"
+msgstr "Configuración"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Enable input methods and configure Fcitx 5. Changes apply immediately."
+msgstr "Habilite métodos de entrada y configure Fcitx 5. Los cambios se aplican inmediatamente."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Enter one value per line."
+msgstr "Introduzca un valor por línea."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Global settings"
+msgstr "Configuración global"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Input Methods"
+msgstr "Métodos de entrada"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Input methods unavailable"
+msgstr "Métodos de entrada no disponibles"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Status"
+msgstr "Estado"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "This option requires a dedicated editor."
+msgstr "Esta opción requiere un editor específico."
+
+#: src/services/inputmethodsconfig.cpp
+msgid "Input method group is unavailable"
+msgstr "El grupo de métodos de entrada no está disponible"
+
+#: src/services/inputmethodsconfig.cpp
+msgid "Enter a group name"
+msgstr "Introduzca un nombre de grupo"
+
+#: src/services/inputmethodsconfig.cpp
+msgid "An input method group with this name already exists"
+msgstr "Ya existe un grupo de métodos de entrada con este nombre"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Manage input method groups, languages, and settings."
+msgstr "Administre grupos de métodos de entrada, idiomas y configuraciones."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Group"
+msgstr "Grupo"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose the active input method group."
+msgstr "Seleccione el grupo de métodos de entrada activo."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Add group"
+msgstr "Añadir grupo"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Enabled: %1"
+msgstr "Habilitados: %1"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Manage input methods"
+msgstr "Administrar métodos de entrada"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Configure keyboard shortcuts and Fcitx behavior."
+msgstr "Configure los atajos de teclado y el comportamiento de Fcitx."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Enable installed input methods for the selected group. Install the corresponding Fcitx 5 engine to add another language."
+msgstr "Habilite métodos de entrada instalados para el grupo seleccionado. Instale el motor de Fcitx 5 correspondiente para añadir otro idioma."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Search input methods"
+msgstr "Buscar métodos de entrada"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "No input methods found"
+msgstr "No se encontraron métodos de entrada"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Configure %1"
+msgstr "Configurar %1"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "New groups start with your current direct keyboard layout."
+msgstr "Los grupos nuevos comienzan con su distribución de teclado de entrada directa actual."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Input state"
+msgstr "Estado de entrada"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Share the active input method."
+msgstr "Compartir el método de entrada activo."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Composition preview"
+msgstr "Vista previa de composición"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Show text while composing."
+msgstr "Mostrar el texto durante la composición."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Candidates per page"
+msgstr "Candidatos por página"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Number of suggestions shown at once."
+msgstr "Número de sugerencias mostradas a la vez."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "All applications"
+msgstr "Todas las aplicaciones"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Same application"
+msgstr "Misma aplicación"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Separate"
+msgstr "Por separado"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Configure input method behavior."
+msgstr "Configurar el comportamiento del método de entrada."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose installed input methods for this group."
+msgstr "Seleccione métodos de entrada instalados para este grupo."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Install an Fcitx engine to add a language."
+msgstr "Instale un motor de Fcitx para añadir un idioma."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "New groups keep your keyboard layout."
+msgstr "Los grupos nuevos conservan su distribución de teclado."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Create a keyboard shortcut."
+msgstr "Cree un atajo de teclado."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Add a shortcut using the button above."
+msgstr "Añada un atajo con el botón de arriba."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Add a device using the + button in the Keybinds card."
+msgstr "Añada un dispositivo con el botón + de la tarjeta de atajos de teclado."

@@ -440,14 +440,24 @@ Maui.ScrollColumn
         }
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: timeDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: timeDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + timeDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: timeDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         title: i18n("Select Time")
-        persistent: true
-
-        template.visible: true
-        template.iconVisible: false
         onOpened:
         {
             if (root.editingDaytimeProfile)
@@ -462,35 +472,33 @@ Maui.ScrollColumn
             }
         }
 
-        actions: [
-            Action
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action
+        {
+            text: i18n("Cancel")
+            onTriggered: timeDialog.close()
+        }
+        property Action dialogApplyAction: Action
+        {
+            text: i18n("Accept")
+            onTriggered:
             {
-                text: i18n("Cancel")
-                onTriggered: timeDialog.close()
-            },
-            Action
-            {
-                text: i18n("Accept")
-                onTriggered:
+                if (root.hyprsunset)
                 {
-                    if (root.hyprsunset)
+                    if (root.editingDaytimeProfile)
                     {
-                        if (root.editingDaytimeProfile)
-                        {
-                            root.hyprsunset.daytimeHour = root.tempHour
-                            root.hyprsunset.daytimeMinute = root.tempMinute
-                        }
-                        else
-                        {
-                            root.hyprsunset.nighttimeHour = root.tempHour
-                            root.hyprsunset.nighttimeMinute = root.tempMinute
-                        }
+                        root.hyprsunset.daytimeHour = root.tempHour
+                        root.hyprsunset.daytimeMinute = root.tempMinute
                     }
-                    timeDialog.close()
+                    else
+                    {
+                        root.hyprsunset.nighttimeHour = root.tempHour
+                        root.hyprsunset.nighttimeMinute = root.tempMinute
+                    }
                 }
+                timeDialog.close()
             }
-        ]
-
+        }
         RowLayout
         {
             Layout.fillWidth: true
@@ -552,6 +560,14 @@ Maui.ScrollColumn
             }
 
             Item { Layout.fillWidth: true }
+        }
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = timeDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => timeDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => timeDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = timeDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => timeDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => timeDialog.dialogApplyAction.enabled)
         }
     }
 

@@ -280,7 +280,7 @@ Maui.ScrollColumn
             theme.styleType = stagedStyleType
             theme.accentColor = stagedAccentColor
             theme.windowControlsTheme = stagedWindowControlsTheme
-            theme.enableCSD = stagedEnableCSD
+            theme.enableCSD = (hypr && !hypr.tilingEnabled) || stagedEnableCSD
             theme.adaptiveColorSchemeEnabled = stagedAdaptiveColorSchemeEnabled
             theme.enableEffects = stagedEnableEffects
             theme.allowCustomStyling = stagedAllowCustomStyling
@@ -589,7 +589,14 @@ Maui.ScrollColumn
         fontDialogFont = kde.fontFromString(value || "")
         _fontPickerDialogLoader.active = false
         _fontPickerDialogLoader.active = true
-        _fontPickerDialogLoader.item.open()
+    }
+
+    Connections
+    {
+        target: root.theme
+        function onEnableCSDChanged() {
+            root.stagedEnableCSD = root.theme.enableCSD
+        }
     }
 
     Component.onCompleted: reloadSettings()
@@ -791,6 +798,7 @@ Maui.ScrollColumn
 
                 template.content: ComboBox
                 {
+                    popupScrollBar: true
                     property Item wideParent
                     property Item responsiveSectionItem
                     readonly property bool responsiveNarrow: responsiveSectionItem && (Maui.Handy.isMobile || responsiveSectionItem.width < Maui.Style.units.gridUnit * 30)
@@ -831,7 +839,7 @@ Maui.ScrollColumn
                 Layout.fillWidth: true
                 flat: true
                 label1.text: i18n("Enable CSD")
-                enabled: theme !== null
+                enabled: theme !== null && (!root.hypr || root.hypr.tilingEnabled)
                 label1.elide: Text.ElideRight
                 label2.text: i18n("Use client-side decorations for applications.")
                 label2.wrapMode: Text.Wrap
@@ -859,10 +867,15 @@ Maui.ScrollColumn
                         wideParent = originalParent
                         updateResponsiveParent()
                     }
-                    checked: themeEnabled("enableCSD")
-                    enabled: theme !== null
+                    checked: (root.hypr && !root.hypr.tilingEnabled) || themeEnabled("enableCSD")
+                    enabled: theme !== null && (!root.hypr || root.hypr.tilingEnabled)
                     onToggled:
                     {
+                        if (!enabled)
+                        {
+                            checked = Qt.binding(() => (root.hypr && !root.hypr.tilingEnabled) || root.themeEnabled("enableCSD"))
+                            return
+                        }
                         root.stagedEnableCSD = checked
                     }
                 }
@@ -1489,6 +1502,7 @@ Maui.ScrollColumn
 
                     ComboBox
                     {
+                        popupScrollBar: true
                         id: _widgetStyleCombo
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
@@ -1553,6 +1567,7 @@ Maui.ScrollColumn
 
                     ComboBox
                     {
+                        popupScrollBar: true
                         id: _iconThemeCombo
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
@@ -1659,6 +1674,7 @@ Maui.ScrollColumn
 
                     ComboBox
                     {
+                        popupScrollBar: true
                         id: _colorSchemeCombo
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
@@ -1806,6 +1822,7 @@ Maui.ScrollColumn
 
                     ComboBox
                     {
+                        popupScrollBar: true
                         id: _cursorThemeCombo
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
@@ -2313,6 +2330,7 @@ Maui.ScrollColumn
 
                     ComboBox
                     {
+                        popupScrollBar: true
                         id: _gtkThemeCombo
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
@@ -2381,6 +2399,7 @@ Maui.ScrollColumn
 
                     ComboBox
                     {
+                        popupScrollBar: true
                         id: _gtkIconThemeCombo
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
@@ -2446,6 +2465,7 @@ Maui.ScrollColumn
 
                     ComboBox
                     {
+                        popupScrollBar: true
                         id: _gtkCursorThemeCombo
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
@@ -3309,13 +3329,60 @@ Maui.ScrollColumn
     {
         id: _fontPickerDialogLoader
         active: false
+        onLoaded: item.open()
         sourceComponent: Component
         {
-            Maui.FontPickerDialog
+            Maui.InfoDialog
             {
+                id: _fontSettingsDialog
+                padding: 0
+                spacing: Maui.Style.space.small
+                Binding {
+                    target: _fontSettingsDialog.contentItem
+                    property: "rightPadding"
+                    value: Maui.Style.contentMargins + _fontSettingsDialog.contentItem.effectiveScrollBarWidth
+                }
+                Binding {
+                    target: _fontSettingsDialog.footer
+                    property: "padding"
+                    value: Maui.Style.contentMargins
+                }
+                width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+                height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+                property alias mfont: _settingsFontPicker.mfont
+                property alias showStyle: _settingsFontPicker.showStyle
+                readonly property alias model: _settingsFontPicker.model
+                implicitWidth: Maui.Style.units.gridUnit * 22
+                title: i18n("Fonts")
+                Maui.FontPicker
+                {
+                    id: _settingsFontPicker
+                    Layout.fillWidth: true
+                    Component.onCompleted: {
+                        for (const row of contentItem.children) {
+                            if (row instanceof Maui.FlexSectionItem || row instanceof Maui.SectionItem) {
+                                row.leftPadding = 0
+                                row.rightPadding = 0
+                                for (const field of row.content) {
+                                    if (field instanceof ComboBox)
+                                        field.popupScrollBar = true
+                                }
+                            }
+                        }
+                    }
+                }
+                Binding
+                {
+                    target: _settingsFontPicker.model
+                    property: "onlyMonospaced"
+                    value: root.fontDialogSettingName === "monospaceFont"
+                    when: !!_settingsFontPicker.model
+                }
+                standardButtons: Dialog.Cancel | Dialog.Apply
+                property Action dialogCancelAction: Action { text: i18n("Cancel"); onTriggered: _fontSettingsDialog.close() }
+                property Action dialogApplyAction: Action { text: i18n("Accept"); onTriggered: _fontSettingsDialog.accept() }
                 showStyle: false
                 mfont: root.fontDialogFont
-                model.onlyMonospaced: root.fontDialogSettingName === "monospaceFont"
 
                 onAccepted:
                 {
@@ -3324,20 +3391,38 @@ Maui.ScrollColumn
 
                     close()
                 }
+                Component.onCompleted: {
+                    standardButton(Dialog.Cancel).action = _fontSettingsDialog.dialogCancelAction
+                    standardButton(Dialog.Cancel).text = Qt.binding(() => _fontSettingsDialog.dialogCancelAction.text)
+                    standardButton(Dialog.Cancel).enabled = Qt.binding(() => _fontSettingsDialog.dialogCancelAction.enabled)
+                    standardButton(Dialog.Apply).action = _fontSettingsDialog.dialogApplyAction
+                    standardButton(Dialog.Apply).text = Qt.binding(() => _fontSettingsDialog.dialogApplyAction.text)
+                    standardButton(Dialog.Apply).enabled = Qt.binding(() => _fontSettingsDialog.dialogApplyAction.enabled)
+                }
             }
         }
     }
 
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: borderGradientDialog
-        maxWidth: Maui.Style.units.gridUnit * 30
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: borderGradientDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + borderGradientDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: borderGradientDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        implicitWidth: Maui.Style.units.gridUnit * 30
         title: i18n("Border Color Gradient")
-        persistent: true
-
-        template.visible: true
-        template.iconVisible: false
         property string pendingStartColor: root.rgbaToHex(root.borderStartColor(), "#26c6da")
         property string pendingEndColor: root.rgbaToHex(root.borderEndColor(), "#2eefff")
         property string pendingInactiveColor: root.rgbaToHex(root.inactiveBorderColor(), "#595959")
@@ -3384,6 +3469,8 @@ Maui.ScrollColumn
 
             Maui.FlexSectionItem
             {
+                leftPadding: 0
+                rightPadding: 0
                 label1.text: i18n("Hex")
                 label2.text: i18n("Use #RRGGBB format.")
                 Maui.TextField
@@ -3421,6 +3508,8 @@ Maui.ScrollColumn
 
             Maui.FlexSectionItem
             {
+                leftPadding: 0
+                rightPadding: 0
                 label1.text: i18n("Hex")
                 label2.text: i18n("Use #RRGGBB format.")
                 Maui.TextField
@@ -3458,6 +3547,8 @@ Maui.ScrollColumn
 
             Maui.FlexSectionItem
             {
+                leftPadding: 0
+                rightPadding: 0
                 label1.text: i18n("Hex")
                 label2.text: i18n("Use #RRGGBB format.")
                 Maui.TextField
@@ -3475,22 +3566,29 @@ Maui.ScrollColumn
             }
         }
 
-        actions: [
-            Action
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action
+        {
+            text: i18n("Cancel")
+            onTriggered: borderGradientDialog.close()
+        }
+        property Action dialogApplyAction: Action
+        {
+            text: i18n("Accept")
+            onTriggered:
             {
-                text: i18n("Cancel")
-                onTriggered: borderGradientDialog.close()
-            },
-            Action
-            {
-                text: i18n("Accept")
-                onTriggered:
-                {
-                    borderGradientDialog.applyPendingColors()
-                    borderGradientDialog.close()
-                }
+                borderGradientDialog.applyPendingColors()
+                borderGradientDialog.close()
             }
-        ]
+        }
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = borderGradientDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => borderGradientDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => borderGradientDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = borderGradientDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => borderGradientDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => borderGradientDialog.dialogApplyAction.enabled)
+        }
     }
 
 

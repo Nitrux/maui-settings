@@ -117,7 +117,8 @@ Maui.ScrollColumn
 
     function saveSettings()
     {
-        return info ? info.save() : false
+        const saved = info ? info.save() : false
+        return saved
     }
 
     function resetSettings()
@@ -184,7 +185,9 @@ Maui.ScrollColumn
                 Switch
                 {
                     checked: root.info ? root.info.tilingEnabled : true
-                    onToggled: if (root.info) root.info.tilingEnabled = checked
+                    onToggled: {
+                        if (root.info) root.info.tilingEnabled = checked
+                    }
                 }
             }
 
@@ -589,14 +592,25 @@ Maui.ScrollColumn
         }
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: _removeWindowRuleDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: _removeWindowRuleDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _removeWindowRuleDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _removeWindowRuleDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         title: i18n("Remove Window Rule")
-        persistent: true
-        template.visible: true
-        template.iconVisible: false
-        maxWidth: Maui.Style.units.gridUnit * 24
+        implicitWidth: Maui.Style.units.gridUnit * 24
 
         Label
         {
@@ -605,140 +619,167 @@ Maui.ScrollColumn
             wrapMode: Text.WordWrap
         }
 
-        actions: [
-            Action
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action
+        {
+            text: i18n("Cancel")
+            onTriggered: _removeWindowRuleDialog.close()
+        }
+        property Action dialogApplyAction: Action
+        {
+            text: i18n("Remove")
+            Maui.Controls.status: Maui.Controls.Negative
+            onTriggered:
             {
-                text: i18n("Cancel")
-                onTriggered: _removeWindowRuleDialog.close()
-            },
-            Action
-            {
-                text: i18n("Remove")
-                Maui.Controls.status: Maui.Controls.Negative
-                onTriggered:
-                {
-                    if (root.info)
-                        root.info.removeWindowRule(root.pendingRuleIndex)
-                    _removeWindowRuleDialog.close()
-                }
+                if (root.info)
+                    root.info.removeWindowRule(root.pendingRuleIndex)
+                _removeWindowRuleDialog.close()
             }
-        ]
-
+        }
         onClosed: root.pendingRuleIndex = -1
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = _removeWindowRuleDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => _removeWindowRuleDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => _removeWindowRuleDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = _removeWindowRuleDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => _removeWindowRuleDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => _removeWindowRuleDialog.dialogApplyAction.enabled)
+            standardButton(Dialog.Apply).Maui.Controls.status = Qt.binding(() => _removeWindowRuleDialog.dialogApplyAction.Maui.Controls.status)
+        }
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: _windowRuleDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: _windowRuleDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _windowRuleDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _windowRuleDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         title: root.editingRuleIndex >= 0 ? i18n("Modify Window Rule") : i18n("Add Window Rule")
-        persistent: true
-
-        template.visible: true
-        template.iconVisible: false
-        ColumnLayout
+        Maui.FlexSectionItem
         {
+            leftPadding: 0
+            rightPadding: 0
             Layout.fillWidth: true
-            spacing: Maui.Style.space.small
+            label1.text: i18n("Rule type")
+            enabled: root.editingRuleIndex < 0
+            label2.text: i18n("Choose whether this rule applies to a window or layer.")
 
-            Maui.FlexSectionItem
+            ComboBox
             {
                 Layout.fillWidth: true
-                label1.text: i18n("Rule type")
                 enabled: root.editingRuleIndex < 0
-                label2.text: i18n("Choose whether this rule applies to a window or layer.")
-
-                ComboBox
+                model: root.ruleTypeLabels
+                currentIndex: root.ruleTypeIndex
+                onActivated:
                 {
-                    Layout.fillWidth: true
-                    enabled: root.editingRuleIndex < 0
-                    model: root.ruleTypeLabels
-                    currentIndex: root.ruleTypeIndex
-                    onActivated:
-                    {
-                        root.ruleTypeIndex = currentIndex
-                        root.ruleMatchIndex = 0
-                        root.ruleActionIndex = 0
-                    }
-                }
-            }
-
-            Maui.FlexSectionItem
-            {
-                Layout.fillWidth: true
-                label1.text: i18n("Name")
-                label2.text: i18n("A descriptive name for this rule.")
-
-                TextField
-                {
-                    id: _ruleNameField
-                    Layout.fillWidth: true
-                    placeholderText: i18n("my-window-rule")
-                    onAccepted: _ruleMatchValueField.forceActiveFocus()
-                }
-            }
-
-            Maui.FlexSectionItem
-            {
-                Layout.fillWidth: true
-                label1.text: i18n("Match property")
-                label2.text: i18n("Select the property used to identify the surface.")
-
-                ComboBox
-                {
-                    Layout.fillWidth: true
-                    model: root.ruleTypeIndex === 1 ? root.layerMatchLabels : root.windowMatchLabels
-                    currentIndex: root.ruleMatchIndex
-                    onActivated: root.ruleMatchIndex = currentIndex
-                }
-            }
-
-            Maui.FlexSectionItem
-            {
-                Layout.fillWidth: true
-                label1.text: i18n("Match value")
-                label2.text: i18n("Enter the regular expression or namespace to match.")
-
-                TextField
-                {
-                    id: _ruleMatchValueField
-                    Layout.fillWidth: true
-                    placeholderText: i18n("org.example.Application")
-                    onAccepted: root.applyWindowRule()
-                }
-            }
-
-            Maui.FlexSectionItem
-            {
-                Layout.fillWidth: true
-                label1.text: i18n("Action")
-                label2.text: i18n("Choose the compositor behavior for matching surfaces.")
-
-                ComboBox
-                {
-                    Layout.fillWidth: true
-                    model: root.ruleTypeIndex === 1 ? root.layerActionLabels : root.windowActionLabels
-                    currentIndex: root.ruleActionIndex
-                    onActivated: root.ruleActionIndex = currentIndex
+                    root.ruleTypeIndex = currentIndex
+                    root.ruleMatchIndex = 0
+                    root.ruleActionIndex = 0
                 }
             }
         }
 
-        actions: [
-            Action
-            {
-                text: i18n("Cancel")
-                onTriggered: _windowRuleDialog.close()
-            },
-            Action
-            {
-                text: root.editingRuleIndex >= 0 ? i18n("Apply") : i18n("Add")
-                enabled: root.info && _ruleNameField.text.trim().length > 0
-                    && _ruleMatchValueField.text.trim().length > 0
-                onTriggered: root.applyWindowRule()
-            }
-        ]
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            label1.text: i18n("Name")
+            label2.text: i18n("A descriptive name for this rule.")
 
+            TextField
+            {
+                id: _ruleNameField
+                Layout.fillWidth: true
+                placeholderText: i18n("my-window-rule")
+                onAccepted: _ruleMatchValueField.forceActiveFocus()
+            }
+        }
+
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            label1.text: i18n("Match property")
+            label2.text: i18n("Select the property used to identify the surface.")
+
+            ComboBox
+            {
+                Layout.fillWidth: true
+                model: root.ruleTypeIndex === 1 ? root.layerMatchLabels : root.windowMatchLabels
+                currentIndex: root.ruleMatchIndex
+                onActivated: root.ruleMatchIndex = currentIndex
+            }
+        }
+
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            label1.text: i18n("Match value")
+            label2.text: i18n("Enter the regular expression or namespace to match.")
+
+            TextField
+            {
+                id: _ruleMatchValueField
+                Layout.fillWidth: true
+                placeholderText: i18n("org.example.Application")
+                onAccepted: root.applyWindowRule()
+            }
+        }
+
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            label1.text: i18n("Action")
+            label2.text: i18n("Choose the compositor behavior for matching surfaces.")
+
+            ComboBox
+            {
+                Layout.fillWidth: true
+                model: root.ruleTypeIndex === 1 ? root.layerActionLabels : root.windowActionLabels
+                currentIndex: root.ruleActionIndex
+                onActivated: root.ruleActionIndex = currentIndex
+            }
+        }
+
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action
+        {
+            text: i18n("Cancel")
+            onTriggered: _windowRuleDialog.close()
+        }
+        property Action dialogApplyAction: Action
+        {
+            text: root.editingRuleIndex >= 0 ? i18n("Apply") : i18n("Add")
+            enabled: root.info && _ruleNameField.text.trim().length > 0
+                && _ruleMatchValueField.text.trim().length > 0
+            onTriggered: root.applyWindowRule()
+        }
         onClosed: root.clearWindowRuleEditor()
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = _windowRuleDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => _windowRuleDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => _windowRuleDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = _windowRuleDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => _windowRuleDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => _windowRuleDialog.dialogApplyAction.enabled)
+        }
     }
 
 }

@@ -56,81 +56,95 @@ Maui.ScrollColumn
     anchors.fill: parent
     spacing: Maui.Style.space.big
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: _variableDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: _variableDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _variableDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _variableDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         title: root.editingIndex < 0
             ? i18n("Add Environment Variable")
             : i18n("Edit Environment Variable")
-        persistent: true
-
-        template.visible: true
-        template.iconVisible: false
-        ColumnLayout
+        Maui.FlexSectionItem
         {
+            leftPadding: 0
+            rightPadding: 0
             Layout.fillWidth: true
-            spacing: Maui.Style.space.small
+            flat: true
+            label1.text: i18n("Variable")
+            label2.text: i18n("Use a valid shell variable name, such as GTK_USE_PORTAL.")
+            label2.wrapMode: Text.Wrap
 
-            Maui.FlexSectionItem
+            TextField
             {
+                id: _variableField
                 Layout.fillWidth: true
-                flat: true
-                label1.text: i18n("Variable")
-                label2.text: i18n("Use a valid shell variable name, such as GTK_USE_PORTAL.")
-                label2.wrapMode: Text.Wrap
-
-                TextField
-                {
-                    id: _variableField
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    Layout.preferredWidth: root.controlWidth
-                    Layout.maximumWidth: root.controlWidth
-                    placeholderText: i18n("VARIABLE_NAME")
-                    onAccepted: _valueField.forceActiveFocus()
-                }
-            }
-
-            Maui.FlexSectionItem
-            {
-                Layout.fillWidth: true
-                flat: true
-                label1.text: i18n("Value")
-                label2.text: i18n("The value exported to applications in the Hyprland session.")
-                label2.wrapMode: Text.Wrap
-
-                TextField
-                {
-                    id: _valueField
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    Layout.preferredWidth: root.controlWidth
-                    Layout.maximumWidth: root.controlWidth
-                    placeholderText: i18n("value")
-                    onAccepted: root.applyVariable()
-                }
+                Layout.minimumWidth: 0
+                Layout.preferredWidth: root.controlWidth
+                Layout.maximumWidth: root.controlWidth
+                placeholderText: i18n("VARIABLE_NAME")
+                onAccepted: _valueField.forceActiveFocus()
             }
         }
 
-        actions: [
-            Action
-            {
-                text: i18n("Cancel")
-                onTriggered: _variableDialog.close()
-            },
-            Action
-            {
-                text: root.editingIndex < 0 ? i18n("Add") : i18n("Apply")
-                enabled: root.controller && _variableField.text.trim().length > 0
-                onTriggered: root.applyVariable()
-            }
-        ]
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            flat: true
+            label1.text: i18n("Value")
+            label2.text: i18n("The value exported to applications in the Hyprland session.")
+            label2.wrapMode: Text.Wrap
 
+            TextField
+            {
+                id: _valueField
+                Layout.fillWidth: true
+                Layout.minimumWidth: 0
+                Layout.preferredWidth: root.controlWidth
+                Layout.maximumWidth: root.controlWidth
+                placeholderText: i18n("value")
+                onAccepted: root.applyVariable()
+            }
+        }
+
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action
+        {
+            text: i18n("Cancel")
+            onTriggered: _variableDialog.close()
+        }
+        property Action dialogApplyAction: Action
+        {
+            text: root.editingIndex < 0 ? i18n("Add") : i18n("Apply")
+            enabled: root.controller && _variableField.text.trim().length > 0
+            onTriggered: root.applyVariable()
+        }
         onClosed:
         {
             root.editingIndex = -1
             _variableField.clear()
             _valueField.clear()
+        }
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = _variableDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => _variableDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => _variableDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = _variableDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => _variableDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => _variableDialog.dialogApplyAction.enabled)
         }
     }
 

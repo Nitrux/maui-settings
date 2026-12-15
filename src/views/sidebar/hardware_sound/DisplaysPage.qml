@@ -276,6 +276,7 @@ Maui.ScrollColumn
                 label2.wrapMode: Text.Wrap
                 template.content: ComboBox
                 {
+                    popupScrollBar: true
                     property Item wideParent
                     property Item responsiveSectionItem
                     readonly property bool responsiveNarrow: responsiveSectionItem && (Maui.Handy.isMobile || responsiveSectionItem.width < Maui.Style.units.gridUnit * 30)
@@ -303,6 +304,7 @@ Maui.ScrollColumn
                 label2.wrapMode: Text.Wrap
                 template.content: ComboBox
                 {
+                    popupScrollBar: true
                     property Item wideParent
                     property Item responsiveSectionItem
                     readonly property bool responsiveNarrow: responsiveSectionItem && (Maui.Handy.isMobile || responsiveSectionItem.width < Maui.Style.units.gridUnit * 30)

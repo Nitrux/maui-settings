@@ -125,6 +125,8 @@ set(settings_SRCS
     src/controllers/batterycontroller.h
     src/controllers/hyprsunsetinfo.cpp
     src/controllers/hyprsunsetinfo.h
+    src/controllers/inputmethodscontroller.cpp
+    src/controllers/inputmethodscontroller.h
     src/controllers/hyprlandinfo.cpp
     src/controllers/hyprlandinfo.h
     src/controllers/hyprlandkeybinds.cpp
@@ -323,6 +325,18 @@ target_precompile_headers(${APP_NAME} PRIVATE
     <QtQml>
     <QtQuick>
 )
+
+add_executable(maui-settings-input-methods
+    src/services/inputmethodsconfig.cpp
+    src/services/inputmethods.cpp
+    src/services/inputmethods.h)
+target_compile_features(maui-settings-input-methods PRIVATE cxx_std_23)
+target_link_libraries(maui-settings-input-methods PRIVATE Qt6::Core Qt6::DBus KF6::I18n)
+install(TARGETS maui-settings-input-methods RUNTIME DESTINATION ${KDE_INSTALL_BINDIR})
+configure_file(src/services/org.maui.Settings.InputMethods.service.in
+    org.maui.Settings.InputMethods.service @ONLY)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.maui.Settings.InputMethods.service
+    DESTINATION ${KDE_INSTALL_DATADIR}/dbus-1/services)
 
 install(TARGETS ${APP_NAME} ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/org.maui.settings.desktop

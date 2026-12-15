@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.maui.Settings.InputMethods
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/maui-settings-input-methods

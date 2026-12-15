@@ -1074,5 +1074,6 @@ bool HyprlandInfo::save()
     const QString hyprctl = QStandardPaths::findExecutable(QStringLiteral("hyprctl"));
     if (!hyprctl.isEmpty())
         QProcess::startDetached(hyprctl, {QStringLiteral("reload")});
+    Q_EMIT settingsSaved();
     return true;
 }

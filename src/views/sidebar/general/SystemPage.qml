@@ -111,140 +111,220 @@ Maui.ScrollColumn
         currentPath: FB.FM.homePath()
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: addUserDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: addUserDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + addUserDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: addUserDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         title: i18n("Add User")
-        persistent: true
-
-        template.visible: true
-        template.iconVisible: false
-        actions: [
-            Action
-            {
-                text: i18n("Cancel")
-                onTriggered: addUserDialog.close()
-            },
-            Action
-            {
-                text: i18n("Add")
-                enabled: usernameField.text.length > 0 && (!administratorSwitch.checked || passwordField.text.length > 0) && root.manager && !root.manager.busy
-                onTriggered: root.manager.addUser(usernameField.text, fullNameField.text, passwordField.text, administratorSwitch.checked, passwordQualitySwitch.checked, avatarPath)
-            }
-        ]
-
-        ColumnLayout
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action
         {
+            text: i18n("Cancel")
+            onTriggered: addUserDialog.close()
+        }
+        property Action dialogApplyAction: Action
+        {
+            text: i18n("Add")
+            enabled: usernameField.text.length > 0 && (!administratorSwitch.checked || passwordField.text.length > 0) && root.manager && !root.manager.busy
+            onTriggered: root.manager.addUser(usernameField.text, fullNameField.text, passwordField.text, administratorSwitch.checked, passwordQualitySwitch.checked, avatarPath)
+        }
+        Label { Layout.fillWidth: true; text: i18n("Create a local user account. Administrator accounts require a password."); wrapMode: Text.WordWrap; opacity: 0.8 }
+
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
             Layout.fillWidth: true
-            spacing: Maui.Style.space.small
-            Label { Layout.fillWidth: true; text: i18n("Create a local user account. Administrator accounts require a password."); wrapMode: Text.WordWrap; opacity: 0.8 }
-
-            Maui.FlexSectionItem
+            label1.text: i18n("Avatar")
+            label2.text: avatarPath.length > 0 ? avatarPath : i18n("Use the default account icon.")
+            Button
             {
-                Layout.fillWidth: true
-                label1.text: i18n("Avatar")
-                label2.text: avatarPath.length > 0 ? avatarPath : i18n("Use the default account icon.")
-                Button
-                {
-                    text: i18n("Choose")
-                    onClicked: root.pickAvatar()
-                }
+                text: i18n("Choose")
+                onClicked: root.pickAvatar()
             }
+        }
 
-            Maui.FlexSectionItem
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            label1.text: i18n("Username")
+            label2.text: i18n("Use lowercase letters, numbers, underscores, or hyphens.")
+            TextField
             {
+                id: usernameField
                 Layout.fillWidth: true
-                label1.text: i18n("Username")
-                label2.text: i18n("Use lowercase letters, numbers, underscores, or hyphens.")
-                TextField
-                {
-                    id: usernameField
-                    Layout.fillWidth: true
-                    placeholderText: i18n("username")
-                    inputMethodHints: Qt.ImhLowercaseOnly
-                }
+                placeholderText: i18n("username")
+                inputMethodHints: Qt.ImhLowercaseOnly
             }
+        }
 
-            Maui.FlexSectionItem
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            label1.text: i18n("Full name")
+            label2.text: i18n("Optional name shown for this account.")
+            TextField
             {
+                id: fullNameField
                 Layout.fillWidth: true
-                label1.text: i18n("Full name")
-                label2.text: i18n("Optional name shown for this account.")
-                TextField
-                {
-                    id: fullNameField
-                    Layout.fillWidth: true
-                    placeholderText: i18n("Full name (optional)")
-                }
+                placeholderText: i18n("Full name (optional)")
             }
+        }
 
-            Maui.FlexSectionItem
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            label1.text: i18n("Administrator")
+            label2.text: i18n("Allow this account to perform administrative tasks.")
+            Switch
             {
-                Layout.fillWidth: true
-                label1.text: i18n("Administrator")
-                label2.text: i18n("Allow this account to perform administrative tasks.")
-                Switch
-                {
-                    id: administratorSwitch
-                }
+                id: administratorSwitch
             }
+        }
 
-            Maui.FlexSectionItem
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            label1.text: i18n("Password")
+            label2.text: administratorSwitch.checked ? i18n("Required for administrator accounts.") : i18n("Optional for normal accounts.")
+            TextField
             {
+                id: passwordField
                 Layout.fillWidth: true
-                label1.text: i18n("Password")
-                label2.text: administratorSwitch.checked ? i18n("Required for administrator accounts.") : i18n("Optional for normal accounts.")
-                TextField
-                {
-                    id: passwordField
-                    Layout.fillWidth: true
-                    placeholderText: administratorSwitch.checked ? i18n("Password (required)") : i18n("Password (optional)")
-                    echoMode: TextInput.Password
-                    passwordMaskDelay: 0
-                }
+                placeholderText: administratorSwitch.checked ? i18n("Password (required)") : i18n("Password (optional)")
+                echoMode: TextInput.Password
+                passwordMaskDelay: 0
             }
+        }
 
-            Maui.FlexSectionItem
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            label1.text: i18n("Use secure password")
+            enabled: passwordField.text.length > 0
+            label2.text: i18n("Require strong passwords for user accounts.")
+            Switch
             {
-                Layout.fillWidth: true
-                label1.text: i18n("Use secure password")
+                id: passwordQualitySwitch
+                checked: passwordField.text.length > 0
                 enabled: passwordField.text.length > 0
-                label2.text: i18n("Require strong passwords for user accounts.")
-                Switch
-                {
-                    id: passwordQualitySwitch
-                    checked: passwordField.text.length > 0
-                    enabled: passwordField.text.length > 0
-                }
             }
+        }
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = addUserDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => addUserDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => addUserDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = addUserDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => addUserDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => addUserDialog.dialogApplyAction.enabled)
         }
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: editUserDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: editUserDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + editUserDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: editUserDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        implicitWidth: Maui.Style.units.gridUnit * 22
         title: i18n("Configure User")
-        persistent: true
-        template.visible: true
-        template.iconVisible: false
-        actions: [Action { text: i18n("Cancel"); Maui.Controls.status: Maui.Controls.Normal; onTriggered: editUserDialog.close() }, Action { text: i18n("Apply"); Maui.Controls.status: Maui.Controls.Positive; enabled: root.manager && !root.manager.busy; onTriggered: root.manager.updateProfile(editingUsername, profileName.text, profileEmail.text, profileGroups.text, profileGroups.text !== originalGroups, editingAvatarPath) }]
-        ColumnLayout { Layout.fillWidth: true; spacing: Maui.Style.space.small
-            Maui.FlexSectionItem { Layout.fillWidth: true; label1.text: i18n("Avatar"); label2.text: editingAvatarPath.length > 0 ? editingAvatarPath : i18n("Keep the current avatar."); Button { text: i18n("Choose"); onClicked: root.pickEditAvatar() } }
-            Maui.FlexSectionItem { Layout.fillWidth: true; label1.text: i18n("Real name"); TextField { id: profileName; Layout.fillWidth: true } }
-            Maui.FlexSectionItem { Layout.fillWidth: true; label1.text: i18n("Email"); TextField { id: profileEmail; Layout.fillWidth: true } }
-            Maui.FlexSectionItem { Layout.fillWidth: true; label1.text: i18n("Supplementary groups (comma-separated)"); TextField { id: profileGroups; Layout.fillWidth: true } }
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action { text: i18n("Cancel"); Maui.Controls.status: Maui.Controls.Normal; onTriggered: editUserDialog.close() }
+        property Action dialogApplyAction: Action { text: i18n("Apply"); Maui.Controls.status: Maui.Controls.Positive; enabled: root.manager && !root.manager.busy; onTriggered: root.manager.updateProfile(editingUsername, profileName.text, profileEmail.text, profileGroups.text, profileGroups.text !== originalGroups, editingAvatarPath) }
+        Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true; label1.text: i18n("Avatar"); label2.text: editingAvatarPath.length > 0 ? editingAvatarPath : i18n("Keep the current avatar."); Button { text: i18n("Choose"); onClicked: root.pickEditAvatar() } }
+        Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true; label1.text: i18n("Real name"); TextField { id: profileName; Layout.fillWidth: true } }
+        Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true; label1.text: i18n("Email"); TextField { id: profileEmail; Layout.fillWidth: true } }
+        Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true; label1.text: i18n("Supplementary groups (comma-separated)"); TextField { id: profileGroups; Layout.fillWidth: true } }
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = editUserDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => editUserDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => editUserDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Cancel).Maui.Controls.status = Qt.binding(() => editUserDialog.dialogCancelAction.Maui.Controls.status)
+            standardButton(Dialog.Apply).action = editUserDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => editUserDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => editUserDialog.dialogApplyAction.enabled)
+            standardButton(Dialog.Apply).Maui.Controls.status = Qt.binding(() => editUserDialog.dialogApplyAction.Maui.Controls.status)
         }
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: deleteUserDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: deleteUserDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + deleteUserDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: deleteUserDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         title: i18n("Delete User")
-        persistent: true
-        template.visible: true
-        template.iconVisible: false
-        actions: [Action { text: i18n("Cancel"); Maui.Controls.status: Maui.Controls.Normal; onTriggered: deleteUserDialog.close() }, Action { text: i18n("Delete"); Maui.Controls.status: Maui.Controls.Negative; onTriggered: root.manager.deleteUser(pendingDeleteUsername) }]
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action { text: i18n("Cancel"); Maui.Controls.status: Maui.Controls.Normal; onTriggered: deleteUserDialog.close() }
+        property Action dialogApplyAction: Action { text: i18n("Delete"); Maui.Controls.status: Maui.Controls.Negative; onTriggered: root.manager.deleteUser(pendingDeleteUsername) }
         Label { Layout.fillWidth: true; text: i18n("Delete the user account %1 and its home directory?", root.pendingDeleteUsername); wrapMode: Text.WordWrap }
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = deleteUserDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => deleteUserDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => deleteUserDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Cancel).Maui.Controls.status = Qt.binding(() => deleteUserDialog.dialogCancelAction.Maui.Controls.status)
+            standardButton(Dialog.Apply).action = deleteUserDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => deleteUserDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => deleteUserDialog.dialogApplyAction.enabled)
+            standardButton(Dialog.Apply).Maui.Controls.status = Qt.binding(() => deleteUserDialog.dialogApplyAction.Maui.Controls.status)
+        }
     }
 
     Component.onCompleted: {
@@ -257,111 +337,129 @@ Maui.ScrollColumn
     property int tempHour: root.selectedHour
     property int tempMinute: root.selectedMinute
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: dateDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: dateDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + dateDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: dateDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         title: i18n("Select Date")
-        persistent: true
-
-        template.visible: true
-        template.iconVisible: false
         onOpened:
         {
             root.tempDate = root.selectedDate
             dateCalendar.setToDate(root.tempDate)
         }
 
-        actions: [
-            Action
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action
+        {
+            text: i18n("Cancel")
+            onTriggered: dateDialog.close()
+        }
+        property Action dialogApplyAction: Action
+        {
+            text: i18n("Accept")
+            onTriggered:
             {
-                text: i18n("Cancel")
-                onTriggered: dateDialog.close()
-            },
-            Action
-            {
-                text: i18n("Accept")
-                onTriggered:
-                {
-                    root.selectedDate = root.tempDate
-                    dateDialog.close()
-                }
+                root.selectedDate = root.tempDate
+                dateDialog.close()
             }
-        ]
-
-        ColumnLayout
+        }
+        RowLayout
         {
             Layout.fillWidth: true
-            spacing: Maui.Style.space.small
 
-            RowLayout
+            Button
             {
-                Layout.fillWidth: true
-
-                Button
-                {
-                    text: "‹"
-                    onClicked: dateCalendar.previousDate()
-                }
-
-                Label
-                {
-                    Layout.fillWidth: true
-                    horizontalAlignment: Text.AlignHCenter
-                    text: Qt.formatDate(dateCalendar.firstDayOfMonth || root.tempDate, "MMMM yyyy")
-                    font.bold: true
-                }
-
-                Button
-                {
-                    text: "›"
-                    onClicked: dateCalendar.nextDate()
-                }
+                text: "‹"
+                onClicked: dateCalendar.previousDate()
             }
 
-            MauiCalendar.MonthView
+            Label
             {
-                id: dateCalendar
                 Layout.fillWidth: true
-                Layout.preferredHeight: Maui.Style.units.gridUnit * 14
-                selectedDate: root.tempDate
-                dragDropEnabled: false
-                onDateClicked: function(date) { root.tempDate = date }
+                horizontalAlignment: Text.AlignHCenter
+                text: Qt.formatDate(dateCalendar.firstDayOfMonth || root.tempDate, "MMMM yyyy")
+                font.bold: true
             }
+
+            Button
+            {
+                text: "›"
+                onClicked: dateCalendar.nextDate()
+            }
+        }
+
+        MauiCalendar.MonthView
+        {
+            id: dateCalendar
+            Layout.fillWidth: true
+            Layout.preferredHeight: Maui.Style.units.gridUnit * 14
+            selectedDate: root.tempDate
+            dragDropEnabled: false
+            onDateClicked: function(date) { root.tempDate = date }
+        }
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = dateDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => dateDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => dateDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = dateDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => dateDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => dateDialog.dialogApplyAction.enabled)
         }
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: timeDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: timeDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + timeDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: timeDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         title: i18n("Select Time")
-        persistent: true
-
-        template.visible: true
-        template.iconVisible: false
         onOpened:
         {
             root.tempHour = root.selectedHour
             root.tempMinute = root.selectedMinute
         }
 
-        actions: [
-            Action
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action
+        {
+            text: i18n("Cancel")
+            onTriggered: timeDialog.close()
+        }
+        property Action dialogApplyAction: Action
+        {
+            text: i18n("Accept")
+            onTriggered:
             {
-                text: i18n("Cancel")
-                onTriggered: timeDialog.close()
-            },
-            Action
-            {
-                text: i18n("Accept")
-                onTriggered:
-                {
-                    root.selectedHour = root.tempHour
-                    root.selectedMinute = root.tempMinute
-                    timeDialog.close()
-                }
+                root.selectedHour = root.tempHour
+                root.selectedMinute = root.tempMinute
+                timeDialog.close()
             }
-        ]
-
+        }
         RowLayout
         {
             id: timePicker
@@ -425,6 +523,14 @@ Maui.ScrollColumn
 
             Item { Layout.fillWidth: true }
         }
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = timeDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => timeDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => timeDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = timeDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => timeDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => timeDialog.dialogApplyAction.enabled)
+        }
     }
 
     Maui.SectionHeader
@@ -465,6 +571,7 @@ Maui.ScrollColumn
                 label2.text: i18n("Select the system language and regional format.")
                 template.content: ComboBox
                 {
+                    popupScrollBar: true
                     property Item wideParent
                     property Item responsiveSectionItem
                     readonly property bool responsiveNarrow: responsiveSectionItem
@@ -506,6 +613,7 @@ Maui.ScrollColumn
 
                 template.content: ComboBox
                 {
+                    popupScrollBar: true
                     property Item wideParent
                     property Item responsiveSectionItem
                     readonly property bool responsiveNarrow: responsiveSectionItem
@@ -945,6 +1053,7 @@ Maui.ScrollColumn
             label1.text: i18n("Local account")
             label2.text: i18n("Choose whose password to change.")
             ComboBox {
+                popupScrollBar: true
                 id: passwordUser
                 popup.enter: Transition {
                     PropertyAction { property: "scale"; value: 1 }
@@ -1041,6 +1150,8 @@ Maui.ScrollColumn
             }
         }
         Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
             Layout.fillWidth: true
             visible: passwordDialog.feedback.length > 0
             flat: false
@@ -1190,6 +1301,8 @@ Maui.ScrollColumn
             }
         }
         Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
             id: removalWarning
             Layout.fillWidth: true
             wide: false
@@ -1225,6 +1338,8 @@ Maui.ScrollColumn
             }
         }
         Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
             Layout.fillWidth: true
             visible: fingerprintDialog.step === "list" && fingerprintDialog.feedback.length > 0
             flat: false
@@ -1458,6 +1573,8 @@ Maui.ScrollColumn
             }
         }
         Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
             Layout.fillWidth: true
             visible: root.manager && !root.manager.credentialToolAvailable(credentialCard.operation)
             flat: false
@@ -1468,6 +1585,8 @@ Maui.ScrollColumn
         }
 
         Maui.FlexSectionItem {
+            leftPadding: 0
+            rightPadding: 0
             id: status
             visible: text.length > 0
             Layout.fillWidth: true

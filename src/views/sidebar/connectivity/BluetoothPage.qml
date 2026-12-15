@@ -82,106 +82,108 @@ Maui.ScrollColumn
         }
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: _pairingDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: _pairingDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _pairingDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _pairingDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         property string requestId: ""
 
         title: root.controller && root.controller.pairingServiceUuid.length > 0
                ? i18n("Bluetooth service request")
                : i18n("Bluetooth pairing request")
-        persistent: true
-
-        template.visible: true
-        template.iconVisible: false
-        ColumnLayout
+        Label
         {
             Layout.fillWidth: true
-            spacing: Maui.Style.space.big
+            text: root.controller
+                  ? root.controller.pairingServiceUuid.length > 0
+                    ? i18n("Allow %1 to use Bluetooth service %2?",
+                           root.controller.pairingDeviceName,
+                           root.controller.pairingServiceUuid)
+                    : root.controller.pairingCode.length > 0
+                    ? root.controller.pairingConfirmationRequired
+                      ? i18n("Pair with %1? Confirm that this passkey is shown on the other device.", root.controller.pairingDeviceName)
+                      : i18n("Enter this passkey on %1 to complete pairing.", root.controller.pairingDeviceName)
+                    : i18n("Allow %1 to pair with this computer?", root.controller.pairingDeviceName)
+                  : ""
+            textFormat: Text.PlainText
+            wrapMode: Text.WordWrap
+        }
+
+        Label
+        {
+            Layout.fillWidth: true
+            visible: root.controller && root.controller.pairingDeviceAddress.length > 0
+            text: root.controller ? i18n("Device address: %1", root.controller.pairingDeviceAddress) : ""
+            textFormat: Text.PlainText
+            opacity: 0.7
+            wrapMode: Text.WrapAnywhere
+        }
+
+        Rectangle
+        {
+            Layout.fillWidth: true
+            visible: root.controller && root.controller.pairingCode.length > 0
+            implicitHeight: _pairingCodeLabel.implicitHeight + Maui.Style.contentMargins * 2
+            radius: Maui.Style.radiusV
+            color: Maui.Theme.alternateBackgroundColor
 
             Label
             {
-                Layout.fillWidth: true
-                text: root.controller
-                      ? root.controller.pairingServiceUuid.length > 0
-                        ? i18n("Allow %1 to use Bluetooth service %2?",
-                               root.controller.pairingDeviceName,
-                               root.controller.pairingServiceUuid)
-                        : root.controller.pairingCode.length > 0
-                        ? root.controller.pairingConfirmationRequired
-                          ? i18n("Pair with %1? Confirm that this passkey is shown on the other device.", root.controller.pairingDeviceName)
-                          : i18n("Enter this passkey on %1 to complete pairing.", root.controller.pairingDeviceName)
-                        : i18n("Allow %1 to pair with this computer?", root.controller.pairingDeviceName)
-                      : ""
-                textFormat: Text.PlainText
-                wrapMode: Text.WordWrap
-            }
-
-            Label
-            {
-                Layout.fillWidth: true
-                visible: root.controller && root.controller.pairingDeviceAddress.length > 0
-                text: root.controller ? i18n("Device address: %1", root.controller.pairingDeviceAddress) : ""
-                textFormat: Text.PlainText
-                opacity: 0.7
-                wrapMode: Text.WrapAnywhere
-            }
-
-            Rectangle
-            {
-                Layout.fillWidth: true
-                visible: root.controller && root.controller.pairingCode.length > 0
-                implicitHeight: _pairingCodeLabel.implicitHeight + Maui.Style.contentMargins * 2
-                radius: Maui.Style.radiusV
-                color: Maui.Theme.alternateBackgroundColor
-
-                Label
-                {
-                    id: _pairingCodeLabel
-                    anchors.centerIn: parent
-                    text: root.controller ? root.controller.pairingCode : ""
-                    font.pointSize: Maui.Style.fontSizes.enormous
-                    font.weight: Font.Medium
-                    font.letterSpacing: 2
-                }
+                id: _pairingCodeLabel
+                anchors.centerIn: parent
+                text: root.controller ? root.controller.pairingCode : ""
+                font.pointSize: Maui.Style.fontSizes.enormous
+                font.weight: Font.Medium
+                font.letterSpacing: 2
             }
         }
 
-        actions: [
-            Action
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action
+        {
+            text: root.controller && root.controller.pairingConfirmationRequired ? i18n("Deny") : i18n("Close")
+            onTriggered:
             {
-                text: root.controller && root.controller.pairingConfirmationRequired ? i18n("Deny") : i18n("Close")
-                onTriggered:
+                if (root.controller)
                 {
-                    if (root.controller)
-                    {
-                        if (_pairingDialog.requestId.length > 0)
-                            root.controller.respondToPairingPrompt(_pairingDialog.requestId, false)
-                        else
-                            root.controller.dismissPairingPrompt()
-                    }
-                }
-            },
-            Action
-            {
-                text: root.controller && root.controller.pairingServiceUuid.length > 0
-                      ? i18n("Allow")
-                      : root.controller && root.controller.pairingConfirmationRequired
-                        ? i18n("Pair")
-                        : i18n("Done")
-                onTriggered:
-                {
-                    if (root.controller)
-                    {
-                        if (_pairingDialog.requestId.length > 0)
-                            root.controller.respondToPairingPrompt(_pairingDialog.requestId, true)
-                        else
-                            root.controller.dismissPairingPrompt()
-                    }
+                    if (_pairingDialog.requestId.length > 0)
+                        root.controller.respondToPairingPrompt(_pairingDialog.requestId, false)
+                    else
+                        root.controller.dismissPairingPrompt()
                 }
             }
-        ]
-
+        }
+        property Action dialogApplyAction: Action
+        {
+            text: root.controller && root.controller.pairingServiceUuid.length > 0
+                  ? i18n("Allow")
+                  : root.controller && root.controller.pairingConfirmationRequired
+                    ? i18n("Pair")
+                    : i18n("Done")
+            onTriggered:
+            {
+                if (root.controller)
+                {
+                    if (_pairingDialog.requestId.length > 0)
+                        root.controller.respondToPairingPrompt(_pairingDialog.requestId, true)
+                    else
+                        root.controller.dismissPairingPrompt()
+                }
+            }
+        }
         onClosed:
         {
             if (root.controller && root.controller.pairingPromptActive)
@@ -192,121 +194,144 @@ Maui.ScrollColumn
                     root.controller.dismissPairingPrompt()
             }
         }
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = _pairingDialog.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => _pairingDialog.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => _pairingDialog.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = _pairingDialog.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => _pairingDialog.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => _pairingDialog.dialogApplyAction.enabled)
+        }
     }
 
-    FB.FileListingDialog
+    Maui.InfoDialog
     {
         id: _deviceEditor
+        padding: 0
+        spacing: Maui.Style.space.small
+        Binding {
+            target: _deviceEditor.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _deviceEditor.contentItem.effectiveScrollBarWidth
+        }
+        Binding {
+            target: _deviceEditor.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        implicitWidth: Maui.Style.units.gridUnit * 22
         title: i18n("Edit Bluetooth Device")
-        persistent: true
-
-        template.visible: true
-        template.iconVisible: false
-        ColumnLayout
+        Maui.SectionItem
         {
+            leftPadding: 0
+            rightPadding: 0
             Layout.fillWidth: true
-            spacing: Maui.Style.space.small
-
-            Maui.SectionItem
+            flat: true
+            label1.text: i18n("Device name")
+            label1.elide: Text.ElideRight
+            label2.text: i18n("Use a local name that is easier to recognize.")
+            label2.wrapMode: Text.Wrap
+            template.content: TextField
             {
-                Layout.fillWidth: true
-                flat: true
-                label1.text: i18n("Device name")
-                label1.elide: Text.ElideRight
-                label2.text: i18n("Use a local name that is easier to recognize.")
-                label2.wrapMode: Text.Wrap
-                template.content: TextField
+                property Item wideParent
+                property Item responsiveSectionItem
+                readonly property bool responsiveNarrow: responsiveSectionItem && (Maui.Handy.isMobile || responsiveSectionItem.width < Maui.Style.units.gridUnit * 30)
+
+                function updateResponsiveParent()
                 {
-                    property Item wideParent
-                    property Item responsiveSectionItem
-                    readonly property bool responsiveNarrow: responsiveSectionItem && (Maui.Handy.isMobile || responsiveSectionItem.width < Maui.Style.units.gridUnit * 30)
+                    if (!wideParent || !responsiveSectionItem)
+                        return
 
-                    function updateResponsiveParent()
-                    {
-                        if (!wideParent || !responsiveSectionItem)
-                            return
-
-                        parent = responsiveNarrow ? responsiveSectionItem.contentItem : wideParent
-                    }
-
-                    onResponsiveNarrowChanged: updateResponsiveParent()
-
-                    Component.onCompleted:
-                    {
-                        const originalParent = parent
-                        responsiveSectionItem = originalParent.parent.parent.parent
-                        wideParent = originalParent
-                        updateResponsiveParent()
-                    }
-                    Layout.fillWidth: responsiveNarrow
-                    Layout.minimumWidth: responsiveNarrow ? 0 : -1
-                    Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 18
-                    id: _deviceNameField
-                    Layout.preferredWidth: Maui.Style.units.gridUnit * 12
-                    placeholderText: i18n("Device name")
+                    parent = responsiveNarrow ? responsiveSectionItem.contentItem : wideParent
                 }
-            }
 
-            Maui.SectionItem
-            {
-                Layout.fillWidth: true
-                flat: true
-                label1.text: i18n("Trusted device")
-                label1.elide: Text.ElideRight
-                label2.text: i18n("Allow future connections without another authorization prompt.")
-                label2.wrapMode: Text.Wrap
-                template.content: Switch
+                onResponsiveNarrowChanged: updateResponsiveParent()
+
+                Component.onCompleted:
                 {
-                    property Item wideParent
-                    property Item responsiveSectionItem
-                    readonly property bool responsiveNarrow: responsiveSectionItem && (Maui.Handy.isMobile || responsiveSectionItem.width < Maui.Style.units.gridUnit * 30)
-
-                    function updateResponsiveParent()
-                    {
-                        if (!wideParent || !responsiveSectionItem)
-                            return
-
-                        parent = responsiveNarrow ? responsiveSectionItem.contentItem : wideParent
-                    }
-
-                    onResponsiveNarrowChanged: updateResponsiveParent()
-
-                    Component.onCompleted:
-                    {
-                        const originalParent = parent
-                        responsiveSectionItem = originalParent.parent.parent.parent
-                        wideParent = originalParent
-                        updateResponsiveParent()
-                    }
-                    id: _trustedSwitch
+                    const originalParent = parent
+                    responsiveSectionItem = originalParent.parent.parent.parent
+                    wideParent = originalParent
+                    updateResponsiveParent()
                 }
+                Layout.fillWidth: responsiveNarrow
+                Layout.minimumWidth: responsiveNarrow ? 0 : -1
+                Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 18
+                id: _deviceNameField
+                Layout.preferredWidth: Maui.Style.units.gridUnit * 12
+                placeholderText: i18n("Device name")
             }
         }
 
-        actions: [
-            Action
+        Maui.SectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            flat: true
+            label1.text: i18n("Trusted device")
+            label1.elide: Text.ElideRight
+            label2.text: i18n("Allow future connections without another authorization prompt.")
+            label2.wrapMode: Text.Wrap
+            template.content: Switch
             {
-                text: i18n("Cancel")
-                onTriggered: _deviceEditor.close()
-            },
-            Action
-            {
-                text: i18n("Save")
-                enabled: _deviceNameField.text.trim().length > 0
-                onTriggered:
-                {
-                    if (root.controller)
-                        root.controller.updateDevice(root.selectedDevicePath, _deviceNameField.text, _trustedSwitch.checked)
-                    _deviceEditor.close()
-                }
-            }
-        ]
+                property Item wideParent
+                property Item responsiveSectionItem
+                readonly property bool responsiveNarrow: responsiveSectionItem && (Maui.Handy.isMobile || responsiveSectionItem.width < Maui.Style.units.gridUnit * 30)
 
+                function updateResponsiveParent()
+                {
+                    if (!wideParent || !responsiveSectionItem)
+                        return
+
+                    parent = responsiveNarrow ? responsiveSectionItem.contentItem : wideParent
+                }
+
+                onResponsiveNarrowChanged: updateResponsiveParent()
+
+                Component.onCompleted:
+                {
+                    const originalParent = parent
+                    responsiveSectionItem = originalParent.parent.parent.parent
+                    wideParent = originalParent
+                    updateResponsiveParent()
+                }
+                id: _trustedSwitch
+            }
+        }
+
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        property Action dialogCancelAction: Action
+        {
+            text: i18n("Cancel")
+            onTriggered: _deviceEditor.close()
+        }
+        property Action dialogApplyAction: Action
+        {
+            text: i18n("Save")
+            enabled: _deviceNameField.text.trim().length > 0
+            onTriggered:
+            {
+                if (root.controller)
+                    root.controller.updateDevice(root.selectedDevicePath, _deviceNameField.text, _trustedSwitch.checked)
+                _deviceEditor.close()
+            }
+        }
         onOpened:
         {
             _deviceNameField.text = root.selectedDeviceName
             _trustedSwitch.checked = root.selectedDeviceTrusted
             _deviceNameField.forceActiveFocus()
+        }
+        Component.onCompleted: {
+            standardButton(Dialog.Cancel).action = _deviceEditor.dialogCancelAction
+            standardButton(Dialog.Cancel).text = Qt.binding(() => _deviceEditor.dialogCancelAction.text)
+            standardButton(Dialog.Cancel).enabled = Qt.binding(() => _deviceEditor.dialogCancelAction.enabled)
+            standardButton(Dialog.Apply).action = _deviceEditor.dialogApplyAction
+            standardButton(Dialog.Apply).text = Qt.binding(() => _deviceEditor.dialogApplyAction.text)
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => _deviceEditor.dialogApplyAction.enabled)
         }
     }
 
