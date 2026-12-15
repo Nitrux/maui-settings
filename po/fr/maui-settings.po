@@ -9753,3 +9753,563 @@ msgstr "Ajoutez un raccourci avec le bouton ci-dessus."
 #: src/views/sidebar/hardware_sound/InputDevicesPage.qml
 msgid "Add a device using the + button in the Keybinds card."
 msgstr "Ajoutez un périphérique avec le bouton + de la carte des raccourcis clavier."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "English (US)"
+msgstr "Anglais (États-Unis)"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "English (UK)"
+msgstr "Anglais (Royaume-Uni)"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "German"
+msgstr "Allemand"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "French"
+msgstr "Français"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Spanish"
+msgstr "Espagnol"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Italian"
+msgstr "Italien"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Portuguese"
+msgstr "Portugais"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Portuguese (Brazil)"
+msgstr "Portugais (Brésil)"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Russian"
+msgstr "Russe"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Ukrainian"
+msgstr "Ukrainien"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Polish"
+msgstr "Polonais"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Czech"
+msgstr "Tchèque"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Slovak"
+msgstr "Slovaque"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Hungarian"
+msgstr "Hongrois"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Turkish"
+msgstr "Turc"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Swedish"
+msgstr "Suédois"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Norwegian"
+msgstr "Norvégien"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Danish"
+msgstr "Danois"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Finnish"
+msgstr "Finnois"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Dutch"
+msgstr "Néerlandais"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Belgian"
+msgstr "Belge"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "German (Switzerland)"
+msgstr "Allemand (Suisse)"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "German (Austria)"
+msgstr "Allemand (Autriche)"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Japanese"
+msgstr "Japonais"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Korean"
+msgstr "Coréen"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Hebrew"
+msgstr "Hébreu"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Arabic"
+msgstr "Arabe"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Spanish (Latin America)"
+msgstr "Espagnol (Amérique latine)"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Initial Mode"
+msgstr "Mode initial"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Shared Input State"
+msgstr "État de saisie partagé"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Vertical candidate list"
+msgstr "Liste verticale des candidats"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Expand Usage (Requires vertical candidate list)"
+msgstr "Développer les indications d’utilisation (liste verticale requise)"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Fix embedded preedit cursor at the beginning of the preedit"
+msgstr "Fixer le curseur de préédition intégré au début du texte"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Configuration Tool"
+msgstr "Outil de configuration"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Dictionary Tool"
+msgstr "Outil de dictionnaire"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Add Word"
+msgstr "Ajouter un mot"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "About Mozc"
+msgstr "À propos de Mozc"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Follow Global Configuration"
+msgstr "Utiliser la configuration globale"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "All"
+msgstr "Tous"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Program"
+msgstr "Application"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "No"
+msgstr "Non"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Always"
+msgstr "Toujours"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "On Focus"
+msgstr "À la prise de focus"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Hotkey"
+msgstr "Raccourci clavier"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Direct"
+msgstr "Direct"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Hiragana"
+msgstr "Hiragana"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Full Katakana"
+msgstr "Katakana pleine chasse"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Half ASCII"
+msgstr "ASCII demi-chasse"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Full ASCII"
+msgstr "ASCII pleine chasse"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Half Katakana"
+msgstr "Katakana demi-chasse"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Shuangpin Profile"
+msgstr "Profil Shuangpin"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show current shuangpin mode"
+msgstr "Afficher le mode Shuangpin actuel"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Candidates Per Page"
+msgstr "Candidats par page"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show English Candidates"
+msgstr "Afficher les candidats en anglais"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show symbol candidates"
+msgstr "Afficher les symboles candidats"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show Chaizi candidates"
+msgstr "Afficher les candidats Chaizi"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable more Characters after Unicode CJK Extension B"
+msgstr "Activer les caractères au-delà de l’extension B Unicode CJK"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show stroke candidates when typing with h(一), s(丨), p(丿), n(㇏), z(𠃍)"
+msgstr "Afficher les candidats par traits avec h(一), s(丨), p(丿), n(㇏), z(𠃍)"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable Cloud Pinyin"
+msgstr "Activer Pinyin en ligne"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Configure Cloud Pinyin"
+msgstr "Configurer Pinyin en ligne"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Cloud Pinyin Candidate Order"
+msgstr "Ordre des candidats Pinyin en ligne"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show animation when Cloud Pinyin is loading"
+msgstr "Animer le chargement de Pinyin en ligne"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Always show Cloud Pinyin place holder"
+msgstr "Toujours afficher l’espace réservé à Pinyin en ligne"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Preedit Mode"
+msgstr "Mode de préédition"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show complete pinyin in preedit"
+msgstr "Afficher le Pinyin complet pendant la préédition"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable Prediction"
+msgstr "Activer la prédiction"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Keep the current typed text for next input prediction"
+msgstr "Conserver le texte saisi pour la prochaine prédiction"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Keep the current typed text for future prediction."
+msgstr "Conserver le texte saisi pour les prochaines prédictions."
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Number of Predictions"
+msgstr "Nombre de prédictions"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Backspace behavior on prediction"
+msgstr "Comportement du retour arrière pendant la prédiction"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Action when switching input method"
+msgstr "Action lors du changement de méthode de saisie"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Learning"
+msgstr "Apprentissage"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Use Keypad as Selection key"
+msgstr "Utiliser le pavé numérique pour sélectionner"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Use BackSpace to cancel the selection"
+msgstr "Annuler la sélection avec Retour arrière"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Number of Sentences"
+msgstr "Nombre de phrases"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Number of Phrase Candidates"
+msgstr "Nombre de groupes de mots candidats"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Set to 0 will show all candidates."
+msgstr "Indiquer 0 pour afficher tous les candidats."
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Prompt long word length when input length over (0 for disable)"
+msgstr "Suggérer des mots longs au-delà de cette longueur de saisie (0 pour désactiver)"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Manage Dictionaries"
+msgstr "Gérer les dictionnaires"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Manage Custom Phrase"
+msgstr "Gérer les expressions personnalisées"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Punctuation"
+msgstr "Ponctuation"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Configure Simplified/Traditional Chinese Conversion"
+msgstr "Configurer la conversion entre chinois simplifié et traditionnel"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Use V to trigger quickphrase"
+msgstr "Activer les expressions rapides avec V"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Quick Phrase"
+msgstr "Expression rapide"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Regular expression to trigger quick phrase"
+msgstr "Expression régulière activant les expressions rapides"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enter quickphrase mode when current input matches any regular expression from the list."
+msgstr "Activer les expressions rapides si la saisie correspond à une expression régulière de la liste."
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Fuzzy Pinyin"
+msgstr "Pinyin approximatif"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Common Typo"
+msgstr "Fautes de frappe courantes"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Match Letter in lower case"
+msgstr "Faire correspondre les lettres minuscules"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Inner Segment (xian -> xi'an)"
+msgstr "Segmentation interne (xian -> xi'an)"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Inner Segment for Short Pinyin (qie -> qi'e)"
+msgstr "Segmentation interne du Pinyin court (qie -> qi'e)"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Match partial finals (e -> en, eng, ei)"
+msgstr "Reconnaître les finales partielles (e -> en, eng, ei)"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Match partial shuangpin if input length is longer than 4"
+msgstr "Reconnaître le Shuangpin partiel au-delà de 4 caractères"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Correction Layout"
+msgstr "Disposition de correction"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Do not show"
+msgstr "Ne pas afficher"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Composing pinyin"
+msgstr "Composition Pinyin"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Commit preview"
+msgstr "Aperçu du texte à valider"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Only Clear candidates"
+msgstr "Effacer uniquement les candidats"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Clear candidates & backspace"
+msgstr "Effacer les candidats et supprimer le caractère précédent"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Backspace when not using on-screen keyboard"
+msgstr "Supprimer le caractère précédent sans clavier virtuel"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Clear"
+msgstr "Effacer"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Commit current preedit"
+msgstr "Valider la préédition actuelle"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Commit default selection"
+msgstr "Valider la sélection par défaut"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "GB Standard"
+msgstr "Norme GB"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Custom"
+msgstr "Personnalisé"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "None"
+msgstr "Aucun"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Ziranma"
+msgstr "Ziranma"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "MS"
+msgstr "MS"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Ziguang"
+msgstr "Ziguang"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "ABC"
+msgstr "ABC"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Zhongwenzhixing"
+msgstr "Zhongwenzhixing"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "PinyinJiajia"
+msgstr "PinyinJiajia"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Xiaohe"
+msgstr "Xiaohe"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Shuangpin profile"
+msgstr "Profil Shuangpin"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose the key mapping used for Shuangpin."
+msgstr "Choisissez la disposition des touches pour Shuangpin."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "English suggestions"
+msgstr "Suggestions en anglais"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Include English words in suggestions."
+msgstr "Inclure des mots anglais dans les suggestions."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Symbol suggestions"
+msgstr "Suggestions de symboles"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Include symbols in suggestions."
+msgstr "Inclure des symboles dans les suggestions."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose what appears while composing."
+msgstr "Choisissez l’affichage pendant la composition."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Prediction"
+msgstr "Prédiction"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Suggest words from previous input."
+msgstr "Suggérer des mots à partir des saisies précédentes."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Remember words you select."
+msgstr "Mémoriser les mots sélectionnés."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Initial mode"
+msgstr "Mode initial"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Input mode used when Mozc starts."
+msgstr "Mode de saisie au démarrage de Mozc."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Vertical candidates"
+msgstr "Candidats verticaux"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Arrange suggestions in a vertical list."
+msgstr "Disposer les suggestions dans une liste verticale."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Usage details"
+msgstr "Détails d’utilisation"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose when to expand candidate details."
+msgstr "Choisissez quand développer les détails des candidats."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Composition cursor"
+msgstr "Curseur de composition"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Keep the cursor at the start of the composition."
+msgstr "Maintenir le curseur au début du texte en cours de composition."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Edit"
+msgstr "Modifier"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Edit group"
+msgstr "Modifier le groupe"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Keyboard layout and input methods are preserved."
+msgstr "La disposition du clavier et les méthodes de saisie sont conservées."
+
+#: src/services/inputmethodsconfig.cpp
+msgid "Could not rename input method group"
+msgstr "Impossible de renommer le groupe de méthodes de saisie"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Keyboard layouts"
+msgstr "Dispositions du clavier"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose keyboard layouts for this group."
+msgstr "Choisissez les dispositions du clavier pour ce groupe."
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Search keyboard layouts"
+msgstr "Rechercher des dispositions du clavier"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "No keyboard layouts found"
+msgstr "Aucune disposition du clavier trouvée"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Required for direct keyboard input."
+msgstr "Nécessaire pour la saisie directe au clavier."

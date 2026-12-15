@@ -155,8 +155,7 @@ void InputMethods::refreshStep(int step)
             list.endArray();
             QVariantList allMethods;
             for (auto it = entries.cbegin(); it != entries.cend(); ++it)
-                if (!it.key().startsWith(QStringLiteral("keyboard-")) || m_enabled.contains(it.key()))
-                    allMethods.append(it.value());
+                allMethods.append(it.value());
             m_nextState[QStringLiteral("allMethods")] = allMethods;
             QVariantList methods;
             for (const auto &id : m_enabled)

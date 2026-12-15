@@ -17,6 +17,7 @@ public Q_SLOTS:
     bool Select(const QString &id);
     bool SetEnabled(const QString &id, bool enabled);
     bool AddGroup(const QString &name);
+    bool RenameGroup(const QString &oldName, const QString &newName);
     bool SelectGroup(const QString &name);
     QVariantMap Configuration(const QString &id);
     bool SetOptions(const QString &id, const QVariantMap &changes);

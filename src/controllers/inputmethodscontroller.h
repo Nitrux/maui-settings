@@ -19,6 +19,7 @@ class InputMethodsController : public QObject
 public:
     explicit InputMethodsController(QObject *parent = nullptr);
     Q_INVOKABLE void addGroup(const QString &name);
+    Q_INVOKABLE void renameGroup(const QString &oldName, const QString &newName);
     Q_INVOKABLE void selectGroup(const QString &name);
     Q_INVOKABLE void setEnabled(const QString &id, bool enabled);
     Q_INVOKABLE void configure(const QString &id);
@@ -33,6 +34,7 @@ Q_SIGNALS:
     void allMethodsChanged();
     void groupsChanged();
     void groupAdded();
+    void groupRenamed();
     void optionsSaved();
 private:
     void mutate(const QString &method, const QVariantList &arguments, bool reloadOptions);

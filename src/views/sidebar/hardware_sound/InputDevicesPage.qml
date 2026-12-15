@@ -15,7 +15,7 @@ Maui.ScrollColumn
         const query = _inputMethodSearch.text.trim().toLowerCase()
         if (inputMethods)
             for (const method of inputMethods.allMethods)
-                if (!method.id.startsWith("keyboard-") && (!query ||
+                if (method.id.startsWith("keyboard-") === _inputMethodsDialog.keyboardLayoutsOnly && (!query ||
                     [method.name, method.nativeName, method.language, method.shortLabel].join(" ").toLowerCase().includes(query)))
                     methods.push(method)
         return methods
@@ -35,11 +35,60 @@ Maui.ScrollColumn
                 name: i18n("Candidates per page"), help: i18n("Number of suggestions shown at once.")
             }
         }
+        const chineseOptions = {
+            "ShuangpinProfile": {
+                name: i18n("Shuangpin profile"), help: i18n("Choose the key mapping used for Shuangpin.")
+            },
+            "PageSize": {
+                name: i18n("Candidates per page"), help: i18n("Number of suggestions shown at once.")
+            },
+            "SpellEnabled": {
+                name: i18n("English suggestions"), help: i18n("Include English words in suggestions.")
+            },
+            "SymbolsEnabled": {
+                name: i18n("Symbol suggestions"), help: i18n("Include symbols in suggestions.")
+            },
+            "PreeditMode": {
+                name: i18n("Composition preview"), help: i18n("Choose what appears while composing.")
+            },
+            "Prediction": {
+                name: i18n("Prediction"), help: i18n("Suggest words from previous input.")
+            },
+            "Learning": {
+                name: i18n("Learning"), help: i18n("Remember words you select.")
+            }
+        }
+        const mozcOptions = {
+            "InitialMode": {
+                name: i18n("Initial mode"), help: i18n("Input mode used when Mozc starts.")
+            },
+            "InputState": {
+                name: i18n("Input state"), help: i18n("Share the active input method.")
+            },
+            "Vertical": {
+                name: i18n("Vertical candidates"), help: i18n("Arrange suggestions in a vertical list.")
+            },
+            "ExpandMode": {
+                name: i18n("Usage details"), help: i18n("Choose when to expand candidate details.")
+            },
+            "PreeditCursorPositionAtBeginning": {
+                name: i18n("Composition cursor"), help: i18n("Keep the cursor at the start of the composition.")
+            }
+        }
+        const engine = _inputOptionsDialog.targetId
+        const chineseEngine = engine === "pinyin" || engine === "shuangpin"
         for (const option of inputMethods.options)
         {
             if (option.kind === "Key" || option.kind === "List|Key") continue
-            if (_inputOptionsDialog.targetId.length)
-                result.push(option)
+            if (engine === "mozc" && ["ConfigTool", "Dictionary Tool", "Add Word", "About Mozc"].includes(option.path)) continue
+            if (chineseEngine)
+            {
+                if (!chineseOptions[option.path] || (option.path === "ShuangpinProfile" && engine !== "shuangpin")) continue
+                result.push(Object.assign({}, option, chineseOptions[option.path]))
+            }
+            else if (engine.length)
+                result.push(engine === "mozc" && mozcOptions[option.path]
+                    ? Object.assign({}, option, mozcOptions[option.path]) : option)
             else if (globalOptions[option.path])
             {
                 let compact = Object.assign({}, option, globalOptions[option.path])
@@ -86,6 +135,36 @@ Maui.ScrollColumn
     property var moveGestureFingerLabels: [i18n("Three fingers"), i18n("Four fingers"), i18n("Five fingers")]
     property var moveGestureFingerValues: [3, 4, 5]
     property var keyboardLayouts: ["us", "gb", "de", "fr", "es", "it", "pt", "br", "ru", "ua", "pl", "cz", "sk", "hu", "tr", "se", "no", "dk", "fi", "nl", "be", "ch", "at", "jp", "kr", "il", "ara", "latam"]
+    property var keyboardLayoutLabels: [
+        i18n("English (US)"),
+        i18n("English (UK)"),
+        i18n("German"),
+        i18n("French"),
+        i18n("Spanish"),
+        i18n("Italian"),
+        i18n("Portuguese"),
+        i18n("Portuguese (Brazil)"),
+        i18n("Russian"),
+        i18n("Ukrainian"),
+        i18n("Polish"),
+        i18n("Czech"),
+        i18n("Slovak"),
+        i18n("Hungarian"),
+        i18n("Turkish"),
+        i18n("Swedish"),
+        i18n("Norwegian"),
+        i18n("Danish"),
+        i18n("Finnish"),
+        i18n("Dutch"),
+        i18n("Belgian"),
+        i18n("German (Switzerland)"),
+        i18n("German (Austria)"),
+        i18n("Japanese"),
+        i18n("Korean"),
+        i18n("Hebrew"),
+        i18n("Arabic"),
+        i18n("Spanish (Latin America)")
+    ]
 
     function responsive(control)
     {
@@ -318,10 +397,23 @@ Maui.ScrollColumn
                 ToolSeparator { topPadding: 10; bottomPadding: 10 }
                 ToolButton
                 {
+                    icon.name: "configure"
+                    display: ToolButton.IconOnly
+                    Accessible.name: i18n("Edit group")
+                    enabled: root.inputMethods && root.inputMethods.group.length > 0
+                    onClicked: {
+                        _inputGroupDialog.originalGroup = root.inputMethods.group
+                        _inputGroupName.text = root.inputMethods.group
+                        _inputGroupDialog.open()
+                    }
+                }
+                ToolButton
+                {
                     icon.name: "list-add"
                     display: ToolButton.IconOnly
                     Accessible.name: i18n("Add group")
                     onClicked: {
+                        _inputGroupDialog.originalGroup = ""
                         _inputGroupName.clear()
                         _inputGroupDialog.open()
                     }
@@ -340,6 +432,7 @@ Maui.ScrollColumn
                     text: i18n("Manage")
                     Accessible.name: i18n("Manage")
                     onClicked: {
+                        _inputMethodsDialog.keyboardLayoutsOnly = false
                         _inputMethodSearch.clear()
                         root.inputMethods.refresh()
                         _inputMethodsDialog.open()
@@ -390,7 +483,7 @@ Maui.ScrollColumn
                     readonly property bool responsiveNarrow: responsiveSectionItem && (Maui.Handy.isMobile || responsiveSectionItem.width < Maui.Style.units.gridUnit * 30)
                     function updateResponsiveParent() { if (wideParent && responsiveSectionItem) parent = responsiveNarrow ? responsiveSectionItem.contentItem : wideParent }
                     onResponsiveNarrowChanged: updateResponsiveParent(); Component.onCompleted: root.responsive(this)
-                    editable: false; model: root.keyboardLayouts
+                    editable: false; model: root.keyboardLayoutLabels
                     currentIndex: root.indexForValue(root.keyboardLayouts, root.info ? root.info.keyboardLayout : "us")
                     Layout.fillWidth: responsiveNarrow; Layout.minimumWidth: responsiveNarrow ? 0 : -1; Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : root.controlWidth; Layout.preferredWidth: root.controlWidth
                     onActivated: if (root.info) root.info.keyboardLayout = root.keyboardLayouts[currentIndex]
@@ -1001,7 +1094,8 @@ Maui.ScrollColumn
         height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         implicitWidth: Maui.Style.units.gridUnit * 22
         modal: true
-        title: i18n("Input Methods")
+        property bool keyboardLayoutsOnly: false
+        title: keyboardLayoutsOnly ? i18n("Keyboard layouts") : i18n("Input Methods")
         standardButtons: Dialog.Close
         property Action dialogCloseAction: Action { text: i18n("Close"); onTriggered: _inputMethodsDialog.close() }
         Maui.FlexSectionItem
@@ -1011,14 +1105,15 @@ Maui.ScrollColumn
             Layout.fillWidth: true
             flat: true
             wide: false
-            label1.text: i18n("Input Methods")
-            label2.text: i18n("Choose installed input methods for this group.")
+            label1.text: _inputMethodsDialog.keyboardLayoutsOnly ? i18n("Keyboard layouts") : i18n("Input Methods")
+            label2.text: _inputMethodsDialog.keyboardLayoutsOnly ? i18n("Choose keyboard layouts for this group.")
+                : i18n("Choose installed input methods for this group.")
             label2.wrapMode: Text.Wrap
             Maui.TextField
             {
                 id: _inputMethodSearch
                 Layout.fillWidth: true
-                placeholderText: i18n("Search input methods")
+                placeholderText: _inputMethodsDialog.keyboardLayoutsOnly ? i18n("Search keyboard layouts") : i18n("Search input methods")
             }
         }
         Maui.FlexSectionItem
@@ -1040,8 +1135,9 @@ Maui.ScrollColumn
             Layout.fillWidth: true
             visible: root.filteredInputMethods.length === 0
             flat: true
-            label1.text: i18n("No input methods found")
-            label2.text: _inputMethodSearch.text.trim().length ? "" : i18n("Install an Fcitx engine to add a language.")
+            label1.text: _inputMethodsDialog.keyboardLayoutsOnly ? i18n("No keyboard layouts found") : i18n("No input methods found")
+            label2.text: _inputMethodSearch.text.trim().length || _inputMethodsDialog.keyboardLayoutsOnly
+                ? "" : i18n("Install an Fcitx engine to add a language.")
             label2.wrapMode: Text.Wrap
         }
         Repeater
@@ -1049,17 +1145,21 @@ Maui.ScrollColumn
             model: root.filteredInputMethods
             delegate: Maui.FlexSectionItem
             {
+                id: inputMethodRow
+                readonly property bool requiredLayout: _inputMethodsDialog.keyboardLayoutsOnly
+                    && root.inputMethods.methods.length > 0 && root.inputMethods.methods[0].id === modelData.id
                 leftPadding: 0
                 rightPadding: 0
                 required property var modelData
                 Layout.fillWidth: true
                 flat: true
                 label1.text: modelData.name
-                label2.text: modelData.shortLabel
+                label2.text: requiredLayout ? i18n("Required for direct keyboard input.") : modelData.shortLabel
                 label2.wrapMode: Text.Wrap
                 enabled: root.inputMethods.available && !root.inputMethods.busy
                 Switch
                 {
+                    enabled: !inputMethodRow.requiredLayout
                     checked: root.inputMethods.methods.some(method => method.id === modelData.id)
                     Accessible.name: modelData.name
                     onClicked: root.inputMethods.setEnabled(modelData.id, checked)
@@ -1102,7 +1202,12 @@ Maui.ScrollColumn
         width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
         height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         modal: true
-        title: i18n("Add group")
+        property string originalGroup: ""
+        readonly property bool editing: originalGroup.length > 0
+        readonly property bool duplicateName: editing && root.inputMethods
+            && _inputGroupName.text.trim() !== originalGroup
+            && root.inputMethods.groups.indexOf(_inputGroupName.text.trim()) >= 0
+        title: editing ? i18n("Edit group") : i18n("Add group")
         standardButtons: Dialog.Cancel | Dialog.Apply
         property Action dialogCancelAction: Action { text: i18n("Cancel"); onTriggered: _inputGroupDialog.close() }
         Maui.FlexSectionItem
@@ -1113,13 +1218,16 @@ Maui.ScrollColumn
             flat: true
             wide: false
             label1.text: i18n("Name")
-            label2.text: i18n("New groups keep your keyboard layout.")
+            label2.text: _inputGroupDialog.duplicateName ? i18n("An input method group with this name already exists")
+                : _inputGroupDialog.editing ? i18n("Keyboard layout and input methods are preserved.")
+                : i18n("New groups keep your keyboard layout.")
             label2.wrapMode: Text.Wrap
             Maui.TextField
             {
                 id: _inputGroupName
                 Layout.fillWidth: true
-                onAccepted: if (text.trim().length && !root.inputMethods.busy) root.inputMethods.addGroup(text)
+                Maui.Controls.status: _inputGroupDialog.duplicateName ? Maui.Controls.Negative : Maui.Controls.Normal
+                onAccepted: _inputGroupDialog.dialogApplyAction.trigger()
             }
 
         }
@@ -1135,10 +1243,41 @@ Maui.ScrollColumn
             label2.text: root.inputMethods ? root.inputMethods.error : ""
             label2.wrapMode: Text.Wrap
         }
+        Maui.FlexSectionItem
+        {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: _inputGroupDialog.editing
+            enabled: root.inputMethods && root.inputMethods.available && !root.inputMethods.busy
+                && root.inputMethods.group === _inputGroupDialog.originalGroup
+            flat: true
+            wide: false
+            label1.text: i18n("Keyboard layouts")
+            label2.text: i18n("Choose keyboard layouts for this group.")
+            label2.wrapMode: Text.Wrap
+            Button
+            {
+                text: i18n("Manage")
+                onClicked: {
+                    _inputMethodsDialog.keyboardLayoutsOnly = true
+                    _inputMethodSearch.clear()
+                    root.inputMethods.refresh()
+                    _inputMethodsDialog.open()
+                }
+            }
+        }
         property Action dialogApplyAction: Action {
-            text: i18n("Add")
-            enabled: root.inputMethods && root.inputMethods.available && !root.inputMethods.busy && _inputGroupName.text.trim().length > 0
-            onTriggered: root.inputMethods.addGroup(_inputGroupName.text)
+            text: _inputGroupDialog.editing ? i18n("Save") : i18n("Add")
+            enabled: root.inputMethods && root.inputMethods.available && !root.inputMethods.busy
+                && _inputGroupName.text.trim().length > 0 && !_inputGroupDialog.duplicateName
+                && (!_inputGroupDialog.editing || _inputGroupName.text.trim() !== _inputGroupDialog.originalGroup)
+            onTriggered: {
+                if (_inputGroupDialog.editing)
+                    root.inputMethods.renameGroup(_inputGroupDialog.originalGroup, _inputGroupName.text)
+                else
+                    root.inputMethods.addGroup(_inputGroupName.text)
+            }
         }
         Component.onCompleted: {
             standardButton(Dialog.Apply).action = _inputGroupDialog.dialogApplyAction
@@ -1154,6 +1293,7 @@ Maui.ScrollColumn
     {
         target: root.inputMethods
         function onGroupAdded() { _inputGroupDialog.close() }
+        function onGroupRenamed() { _inputGroupDialog.close() }
         function onOptionsSaved() { _inputOptionsDialog.pendingOptions = ({}) }
     }
 

@@ -9500,3 +9500,563 @@ msgstr "使用上方按钮添加快捷键。"
 #: src/views/sidebar/hardware_sound/InputDevicesPage.qml
 msgid "Add a device using the + button in the Keybinds card."
 msgstr "使用快捷键卡片中的 + 按钮添加设备。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "English (US)"
+msgstr "英语（美国）"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "English (UK)"
+msgstr "英语（英国）"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "German"
+msgstr "德语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "French"
+msgstr "法语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Spanish"
+msgstr "西班牙语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Italian"
+msgstr "意大利语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Portuguese"
+msgstr "葡萄牙语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Portuguese (Brazil)"
+msgstr "葡萄牙语（巴西）"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Russian"
+msgstr "俄语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Ukrainian"
+msgstr "乌克兰语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Polish"
+msgstr "波兰语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Czech"
+msgstr "捷克语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Slovak"
+msgstr "斯洛伐克语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Hungarian"
+msgstr "匈牙利语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Turkish"
+msgstr "土耳其语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Swedish"
+msgstr "瑞典语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Norwegian"
+msgstr "挪威语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Danish"
+msgstr "丹麦语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Finnish"
+msgstr "芬兰语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Dutch"
+msgstr "荷兰语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Belgian"
+msgstr "比利时"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "German (Switzerland)"
+msgstr "德语（瑞士）"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "German (Austria)"
+msgstr "德语（奥地利）"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Japanese"
+msgstr "日语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Korean"
+msgstr "韩语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Hebrew"
+msgstr "希伯来语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Arabic"
+msgstr "阿拉伯语"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Spanish (Latin America)"
+msgstr "西班牙语（拉丁美洲）"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Initial Mode"
+msgstr "初始模式"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Shared Input State"
+msgstr "共享输入状态"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Vertical candidate list"
+msgstr "垂直选词列表"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Expand Usage (Requires vertical candidate list)"
+msgstr "展开用法说明（需要垂直选词列表）"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Fix embedded preedit cursor at the beginning of the preedit"
+msgstr "将内嵌预编辑光标固定在文本开头"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Configuration Tool"
+msgstr "配置工具"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Dictionary Tool"
+msgstr "词典工具"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Add Word"
+msgstr "添加词语"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "About Mozc"
+msgstr "关于 Mozc"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Follow Global Configuration"
+msgstr "遵循全局配置"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "All"
+msgstr "全部"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Program"
+msgstr "应用程序"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "No"
+msgstr "否"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Always"
+msgstr "始终"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "On Focus"
+msgstr "获得焦点时"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Hotkey"
+msgstr "快捷键"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Direct"
+msgstr "直接输入"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Hiragana"
+msgstr "平假名"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Full Katakana"
+msgstr "全角片假名"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Half ASCII"
+msgstr "半角 ASCII"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Full ASCII"
+msgstr "全角 ASCII"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Half Katakana"
+msgstr "半角片假名"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Shuangpin Profile"
+msgstr "双拼方案"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show current shuangpin mode"
+msgstr "显示当前双拼模式"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Candidates Per Page"
+msgstr "每页候选词数"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show English Candidates"
+msgstr "显示英文候选词"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show symbol candidates"
+msgstr "显示符号候选项"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show Chaizi candidates"
+msgstr "显示拆字候选项"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable more Characters after Unicode CJK Extension B"
+msgstr "启用 Unicode CJK 扩展 B 之后的字符"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show stroke candidates when typing with h(一), s(丨), p(丿), n(㇏), z(𠃍)"
+msgstr "输入 h(一)、s(丨)、p(丿)、n(㇏)、z(𠃍) 时显示笔画候选项"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable Cloud Pinyin"
+msgstr "启用云拼音"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Configure Cloud Pinyin"
+msgstr "配置云拼音"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Cloud Pinyin Candidate Order"
+msgstr "云拼音候选项位置"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show animation when Cloud Pinyin is loading"
+msgstr "加载云拼音时显示动画"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Always show Cloud Pinyin place holder"
+msgstr "始终显示云拼音占位项"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Preedit Mode"
+msgstr "预编辑模式"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show complete pinyin in preedit"
+msgstr "在预编辑文本中显示完整拼音"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable Prediction"
+msgstr "启用联想"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Keep the current typed text for next input prediction"
+msgstr "保留当前输入文本用于下次联想"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Keep the current typed text for future prediction."
+msgstr "保留当前输入文本用于后续联想。"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Number of Predictions"
+msgstr "联想词数量"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Backspace behavior on prediction"
+msgstr "联想时的退格行为"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Action when switching input method"
+msgstr "切换输入法时的操作"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Learning"
+msgstr "学习"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Use Keypad as Selection key"
+msgstr "使用数字键盘选择候选词"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Use BackSpace to cancel the selection"
+msgstr "使用退格键取消选择"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Number of Sentences"
+msgstr "句子数量"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Number of Phrase Candidates"
+msgstr "词组候选数量"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Set to 0 will show all candidates."
+msgstr "设为 0 时显示所有候选项。"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Prompt long word length when input length over (0 for disable)"
+msgstr "输入超过此长度时提示长词（0 为禁用）"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Manage Dictionaries"
+msgstr "管理词典"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Manage Custom Phrase"
+msgstr "管理自定义短语"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Punctuation"
+msgstr "标点符号"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Configure Simplified/Traditional Chinese Conversion"
+msgstr "配置简繁转换"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Use V to trigger quickphrase"
+msgstr "使用 V 触发快速短语"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Quick Phrase"
+msgstr "快速短语"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Regular expression to trigger quick phrase"
+msgstr "触发快速短语的正则表达式"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enter quickphrase mode when current input matches any regular expression from the list."
+msgstr "当前输入匹配列表中的任意正则表达式时进入快速短语模式。"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Fuzzy Pinyin"
+msgstr "模糊拼音"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Common Typo"
+msgstr "常见拼写错误"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Match Letter in lower case"
+msgstr "匹配小写字母"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Inner Segment (xian -> xi'an)"
+msgstr "内部切分（xian -> xi’an）"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Inner Segment for Short Pinyin (qie -> qi'e)"
+msgstr "短拼音内部切分（qie -> qi’e）"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Match partial finals (e -> en, eng, ei)"
+msgstr "匹配部分韵母（e -> en、eng、ei）"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Match partial shuangpin if input length is longer than 4"
+msgstr "输入长度超过 4 时匹配部分双拼"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Correction Layout"
+msgstr "纠错布局"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Do not show"
+msgstr "不显示"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Composing pinyin"
+msgstr "正在输入的拼音"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Commit preview"
+msgstr "上屏预览"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Only Clear candidates"
+msgstr "仅清除候选项"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Clear candidates & backspace"
+msgstr "清除候选项并退格"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Backspace when not using on-screen keyboard"
+msgstr "未使用屏幕键盘时退格"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Clear"
+msgstr "清除"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Commit current preedit"
+msgstr "提交当前预编辑文本"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Commit default selection"
+msgstr "提交默认候选项"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "GB Standard"
+msgstr "国标"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Custom"
+msgstr "自定义"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "None"
+msgstr "无"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Ziranma"
+msgstr "自然码"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "MS"
+msgstr "微软"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Ziguang"
+msgstr "紫光"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "ABC"
+msgstr "智能 ABC"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Zhongwenzhixing"
+msgstr "中文之星"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "PinyinJiajia"
+msgstr "拼音加加"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Xiaohe"
+msgstr "小鹤"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Shuangpin profile"
+msgstr "双拼方案"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose the key mapping used for Shuangpin."
+msgstr "选择双拼使用的按键方案。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "English suggestions"
+msgstr "英文建议"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Include English words in suggestions."
+msgstr "在建议中包含英文单词。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Symbol suggestions"
+msgstr "符号建议"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Include symbols in suggestions."
+msgstr "在建议中包含符号。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose what appears while composing."
+msgstr "选择输入过程中显示的内容。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Prediction"
+msgstr "联想"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Suggest words from previous input."
+msgstr "根据之前的输入推荐词语。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Remember words you select."
+msgstr "记住您选择的词语。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Initial mode"
+msgstr "初始模式"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Input mode used when Mozc starts."
+msgstr "Mozc 启动时使用的输入模式。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Vertical candidates"
+msgstr "垂直选词"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Arrange suggestions in a vertical list."
+msgstr "将建议排列为垂直列表。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Usage details"
+msgstr "用法详情"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose when to expand candidate details."
+msgstr "选择何时展开候选词详情。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Composition cursor"
+msgstr "输入光标"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Keep the cursor at the start of the composition."
+msgstr "将光标保持在输入文本开头。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Edit"
+msgstr "编辑"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Edit group"
+msgstr "编辑分组"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Keyboard layout and input methods are preserved."
+msgstr "保留键盘布局和输入法。"
+
+#: src/services/inputmethodsconfig.cpp
+msgid "Could not rename input method group"
+msgstr "无法重命名输入法分组"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Keyboard layouts"
+msgstr "键盘布局"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Choose keyboard layouts for this group."
+msgstr "选择此分组使用的键盘布局。"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Search keyboard layouts"
+msgstr "搜索键盘布局"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "No keyboard layouts found"
+msgstr "未找到键盘布局"
+
+#: src/views/sidebar/hardware_sound/InputDevicesPage.qml
+msgid "Required for direct keyboard input."
+msgstr "直接键盘输入所必需。"

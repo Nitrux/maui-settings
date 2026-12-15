@@ -13,7 +13,7 @@
 #include <functional>
 
 namespace {
-struct GroupItem { QString id; QString layout; };
+struct GroupItem { QString id; QString layout; bool operator==(const GroupItem &) const = default; };
 QDBusArgument &operator<<(QDBusArgument &a, const GroupItem &v)
 { a.beginStructure(); a << v.id << v.layout; a.endStructure(); return a; }
 const QDBusArgument &operator>>(const QDBusArgument &a, GroupItem &v)
@@ -68,7 +68,7 @@ bool InputMethods::SetEnabled(const QString &id, bool enabled)
     bool installed = false;
     for (const auto &method : m_state.value(QStringLiteral("allMethods")).toList())
         installed |= method.toMap().value(QStringLiteral("id")).toString() == id;
-    if (!m_state.value(QStringLiteral("available")).toBool() || !installed || id.startsWith(QStringLiteral("keyboard-")))
+    if (!m_state.value(QStringLiteral("available")).toBool() || !installed)
         return fail(i18n("Input method is unavailable"));
     const auto group = call(m_publishedOwner, QStringLiteral("CurrentInputMethodGroup"));
     if (group.type() != QDBusMessage::ReplyMessage || group.signature() != QStringLiteral("s"))
@@ -285,4 +285,101 @@ bool InputMethods::AddGroup(const QString &requestedName)
         return fail(configured.errorMessage());
     }
     return SelectGroup(name);
+}
+
+
+bool InputMethods::RenameGroup(const QString &oldName, const QString &requestedName)
+{
+    static const bool registered = [] { qDBusRegisterMetaType<GroupItem>(); qDBusRegisterMetaType<GroupItems>(); return true; }();
+    Q_UNUSED(registered)
+    const QString name = requestedName.trimmed();
+    const QString owner = m_publishedOwner;
+    const auto fail = [this](const QString &error) {
+        if (calledFromDBus()) sendErrorReply(QDBusError::Failed,
+            error.isEmpty() ? i18n("Could not rename input method group") : error);
+        refresh();
+        return false;
+    };
+    if (!m_state.value(QStringLiteral("available")).toBool()) return fail(i18n("Input method is unavailable"));
+    if (name.isEmpty()) return fail(i18n("Enter a group name"));
+    const auto groups = call(owner, QStringLiteral("InputMethodGroups"));
+    if (groups.type() != QDBusMessage::ReplyMessage || groups.signature() != QStringLiteral("as")) return fail(groups.errorMessage());
+    const auto names = qdbus_cast<QStringList>(groups.arguments().first());
+    if (!names.contains(oldName)) return fail(i18n("Input method group is unavailable"));
+    if (name == oldName) return true;
+    if (names.contains(name)) return fail(i18n("An input method group with this name already exists"));
+    const auto currentGroup = call(owner, QStringLiteral("CurrentInputMethodGroup"));
+    if (currentGroup.type() != QDBusMessage::ReplyMessage || currentGroup.signature() != QStringLiteral("s")) return fail(currentGroup.errorMessage());
+    if (currentGroup.arguments().first().toString() != oldName) return fail(i18n("Input method group changed; try again"));
+    const auto currentMethod = call(owner, QStringLiteral("CurrentInputMethod"));
+    if (currentMethod.type() != QDBusMessage::ReplyMessage || currentMethod.signature() != QStringLiteral("s")) return fail(currentMethod.errorMessage());
+    const QString selectedMethod = currentMethod.arguments().first().toString();
+    const auto info = call(owner, QStringLiteral("InputMethodGroupInfo"), {oldName});
+    if (info.type() != QDBusMessage::ReplyMessage || info.signature() != QStringLiteral("sa(ss)")) return fail(info.errorMessage());
+    const auto items = qdbus_cast<GroupItems>(info.arguments().at(1));
+    if (items.isEmpty()) return fail(i18n("Input method group is empty"));
+    const auto fullInfo = call(owner, QStringLiteral("FullInputMethodGroupInfo"), {oldName});
+    if (fullInfo.type() != QDBusMessage::ReplyMessage || fullInfo.arguments().size() < 3
+        || !fullInfo.signature().startsWith(QStringLiteral("sss"))) return fail(fullInfo.errorMessage());
+    if (fullInfo.arguments().first().toString() != oldName
+        || fullInfo.arguments().at(2).toString() != info.arguments().first().toString()) return fail(QString());
+    const QString defaultMethod = fullInfo.arguments().at(1).toString();
+
+    const auto added = call(owner, QStringLiteral("AddInputMethodGroup"), {name});
+    if (added.type() != QDBusMessage::ReplyMessage) return fail(added.errorMessage());
+    const auto rollback = [&](const QString &error) {
+        // Keep the copy if the daemon disappears or the original cannot be reselected.
+        const auto active = call(owner, QStringLiteral("CurrentInputMethodGroup"));
+        if (active.type() != QDBusMessage::ReplyMessage || active.signature() != QStringLiteral("s")) return fail(error);
+        if (active.arguments().first().toString() == name) {
+            const auto restored = call(owner, QStringLiteral("SwitchInputMethodGroup"), {oldName});
+            if (restored.type() != QDBusMessage::ReplyMessage) return fail(error);
+            call(owner, QStringLiteral("SetCurrentIM"), {selectedMethod});
+        }
+        const auto remaining = call(owner, QStringLiteral("InputMethodGroups"));
+        if (remaining.type() != QDBusMessage::ReplyMessage || remaining.signature() != QStringLiteral("as")
+            || !qdbus_cast<QStringList>(remaining.arguments().first()).contains(oldName)) return fail(error);
+        const auto restoredGroup = call(owner, QStringLiteral("CurrentInputMethodGroup"));
+        if (restoredGroup.type() != QDBusMessage::ReplyMessage || restoredGroup.signature() != QStringLiteral("s")
+            || restoredGroup.arguments().first().toString() == name) return fail(error);
+        call(owner, QStringLiteral("RemoveInputMethodGroup"), {name});
+        call(owner, QStringLiteral("Save"));
+        return fail(error);
+    };
+    const auto configured = call(owner, QStringLiteral("SetInputMethodGroupInfo"),
+        {name, info.arguments().first(), QVariant::fromValue(items)});
+    if (configured.type() != QDBusMessage::ReplyMessage) return rollback(configured.errorMessage());
+    const auto copied = call(owner, QStringLiteral("InputMethodGroupInfo"), {name});
+    if (copied.type() != QDBusMessage::ReplyMessage || copied.signature() != QStringLiteral("sa(ss)")) return rollback(copied.errorMessage());
+    if (copied.arguments().first().toString() != info.arguments().first().toString()
+        || qdbus_cast<GroupItems>(copied.arguments().at(1)) != items) return rollback(QString());
+    const auto switched = call(owner, QStringLiteral("SwitchInputMethodGroup"), {name});
+    if (switched.type() != QDBusMessage::ReplyMessage) return rollback(switched.errorMessage());
+    if (!defaultMethod.isEmpty() && defaultMethod != selectedMethod) {
+        const auto restoredDefault = call(owner, QStringLiteral("SetCurrentIM"), {defaultMethod});
+        if (restoredDefault.type() != QDBusMessage::ReplyMessage) return rollback(restoredDefault.errorMessage());
+    }
+    const auto restoredMethod = call(owner, QStringLiteral("SetCurrentIM"), {selectedMethod});
+    if (restoredMethod.type() != QDBusMessage::ReplyMessage) return rollback(restoredMethod.errorMessage());
+    const auto active = call(owner, QStringLiteral("CurrentInputMethodGroup"));
+    const auto selected = call(owner, QStringLiteral("CurrentInputMethod"));
+    if (active.type() != QDBusMessage::ReplyMessage || active.signature() != QStringLiteral("s")
+        || active.arguments().first().toString() != name
+        || selected.type() != QDBusMessage::ReplyMessage || selected.signature() != QStringLiteral("s")
+        || selected.arguments().first().toString() != selectedMethod) return rollback(QString());
+    const auto copiedFullInfo = call(owner, QStringLiteral("FullInputMethodGroupInfo"), {name});
+    if (copiedFullInfo.type() != QDBusMessage::ReplyMessage || copiedFullInfo.arguments().size() < 3
+        || !copiedFullInfo.signature().startsWith(QStringLiteral("sss"))
+        || copiedFullInfo.arguments().at(1).toString() != defaultMethod) return rollback(QString());
+    // Remove the original only after verifying the complete copy and current selection.
+    const auto removed = call(owner, QStringLiteral("RemoveInputMethodGroup"), {oldName});
+    if (removed.type() != QDBusMessage::ReplyMessage) return fail(removed.errorMessage());
+    const auto remaining = call(owner, QStringLiteral("InputMethodGroups"));
+    if (remaining.type() != QDBusMessage::ReplyMessage || remaining.signature() != QStringLiteral("as")) return fail(remaining.errorMessage());
+    const auto remainingNames = qdbus_cast<QStringList>(remaining.arguments().first());
+    if (remainingNames.contains(oldName) || !remainingNames.contains(name)) return fail(QString());
+    const auto saved = call(owner, QStringLiteral("Save"));
+    if (saved.type() != QDBusMessage::ReplyMessage) return fail(saved.errorMessage());
+    refresh();
+    return true;
 }

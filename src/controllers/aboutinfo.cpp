@@ -103,9 +103,13 @@ QString readCpuModelFromPath(const QString &path)
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
         return {};
 
-    while (!file.atEnd())
+    // /proc/cpuinfo can report size 0, so read until no more data is returned.
+    while (true)
     {
-        const QString line = QString::fromUtf8(file.readLine()).trimmed();
+        const QByteArray rawLine = file.readLine();
+        if (rawLine.isEmpty())
+            break;
+        const QString line = QString::fromUtf8(rawLine).trimmed();
         if (!line.toLower().contains(QStringLiteral("model name")))
             continue;
 
