@@ -5572,3 +5572,43 @@ msgstr ""
 #: src/views/sidebar/hardware_sound/InputDevicesPage.qml
 msgid "Required for direct keyboard input."
 msgstr ""
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable emoji in hint"
+msgstr ""
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable emoji in quickphrase"
+msgstr ""
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Choose key modifier"
+msgstr ""
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable hint by default"
+msgstr ""
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Use new compose behavior"
+msgstr ""
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show preedit when composing, and commit dead key if there is no matching sequence."
+msgstr ""
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Spell"
+msgstr ""
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Type special characters with long press"
+msgstr ""
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Applications disabled for long press"
+msgstr ""
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Long Press behavior"
+msgstr ""

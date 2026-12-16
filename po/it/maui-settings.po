@@ -10305,3 +10305,43 @@ msgstr "Nessuna disposizione della tastiera trovata"
 #: src/views/sidebar/hardware_sound/InputDevicesPage.qml
 msgid "Required for direct keyboard input."
 msgstr "Necessaria per l’immissione diretta da tastiera."
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable emoji in hint"
+msgstr "Abilita emoji nei suggerimenti"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable emoji in quickphrase"
+msgstr "Abilita emoji nelle frasi rapide"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Choose key modifier"
+msgstr "Tasto modificatore per la selezione"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable hint by default"
+msgstr "Abilita suggerimenti per impostazione predefinita"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Use new compose behavior"
+msgstr "Usa il nuovo comportamento di composizione"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show preedit when composing, and commit dead key if there is no matching sequence."
+msgstr "Mostra la premodifica durante la composizione e inserisci il tasto morto se non esiste una sequenza corrispondente."
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Spell"
+msgstr "Controllo ortografico"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Type special characters with long press"
+msgstr "Digita caratteri speciali con una pressione prolungata"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Applications disabled for long press"
+msgstr "Applicazioni con pressione prolungata disabilitata"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Long Press behavior"
+msgstr "Comportamento della pressione prolungata"

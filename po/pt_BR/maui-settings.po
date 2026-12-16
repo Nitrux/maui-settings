@@ -10228,3 +10228,43 @@ msgstr "Nenhum layout de teclado encontrado"
 #: src/views/sidebar/hardware_sound/InputDevicesPage.qml
 msgid "Required for direct keyboard input."
 msgstr "Necessário para a entrada direta pelo teclado."
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable emoji in hint"
+msgstr "Ativar emojis nas sugestões"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable emoji in quickphrase"
+msgstr "Ativar emojis nas frases rápidas"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Choose key modifier"
+msgstr "Tecla modificadora de seleção"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable hint by default"
+msgstr "Ativar sugestões por padrão"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Use new compose behavior"
+msgstr "Usar o novo comportamento de composição"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show preedit when composing, and commit dead key if there is no matching sequence."
+msgstr "Mostrar a pré-edição durante a composição e inserir a tecla morta se não houver uma sequência correspondente."
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Spell"
+msgstr "Verificação ortográfica"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Type special characters with long press"
+msgstr "Digitar caracteres especiais com um toque prolongado"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Applications disabled for long press"
+msgstr "Aplicativos com toque prolongado desativado"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Long Press behavior"
+msgstr "Comportamento do toque prolongado"

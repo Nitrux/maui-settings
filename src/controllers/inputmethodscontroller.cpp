@@ -49,6 +49,17 @@ QString localizedInputMethodText(const QString &text, const QString &id)
 {
     if (text.isEmpty()) return text;
     static const QMap<QString, KLocalizedString> translations{
+        {QStringLiteral("Candidates per page"), ki18n("Candidates per page")},
+        {QStringLiteral("Enable emoji in hint"), ki18n("Enable emoji in hint")},
+        {QStringLiteral("Enable emoji in quickphrase"), ki18n("Enable emoji in quickphrase")},
+        {QStringLiteral("Choose key modifier"), ki18n("Choose key modifier")},
+        {QStringLiteral("Enable hint by default"), ki18n("Enable hint by default")},
+        {QStringLiteral("Use new compose behavior"), ki18n("Use new compose behavior")},
+        {QStringLiteral("Show preedit when composing, and commit dead key if there is no matching sequence."), ki18n("Show preedit when composing, and commit dead key if there is no matching sequence.")},
+        {QStringLiteral("Spell"), ki18n("Spell")},
+        {QStringLiteral("Type special characters with long press"), ki18n("Type special characters with long press")},
+        {QStringLiteral("Applications disabled for long press"), ki18n("Applications disabled for long press")},
+        {QStringLiteral("Long Press behavior"), ki18n("Long Press behavior")},
         {QStringLiteral("Initial Mode"), ki18n("Initial Mode")},
         {QStringLiteral("Shared Input State"), ki18n("Shared Input State")},
         {QStringLiteral("Vertical candidate list"), ki18n("Vertical candidate list")},

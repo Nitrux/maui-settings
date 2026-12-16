@@ -10306,3 +10306,43 @@ msgstr "No se encontraron distribuciones de teclado"
 #: src/views/sidebar/hardware_sound/InputDevicesPage.qml
 msgid "Required for direct keyboard input."
 msgstr "Necesaria para la entrada directa del teclado."
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable emoji in hint"
+msgstr "Activar emojis en las sugerencias"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable emoji in quickphrase"
+msgstr "Activar emojis en las frases rápidas"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Choose key modifier"
+msgstr "Tecla modificadora de selección"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Enable hint by default"
+msgstr "Activar sugerencias de forma predeterminada"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Use new compose behavior"
+msgstr "Usar el nuevo comportamiento de composición"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Show preedit when composing, and commit dead key if there is no matching sequence."
+msgstr "Mostrar la preedición durante la composición e insertar la tecla muerta si no hay una secuencia coincidente."
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Spell"
+msgstr "Corrección ortográfica"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Type special characters with long press"
+msgstr "Escribir caracteres especiales con una pulsación prolongada"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Applications disabled for long press"
+msgstr "Aplicaciones con la pulsación prolongada desactivada"
+
+#: src/controllers/inputmethodscontroller.cpp
+msgid "Long Press behavior"
+msgstr "Comportamiento de la pulsación prolongada"

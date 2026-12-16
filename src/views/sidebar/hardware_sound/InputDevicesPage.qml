@@ -1086,34 +1086,55 @@ Maui.ScrollColumn
             value: Maui.Style.contentMargins + _inputMethodsDialog.contentItem.effectiveScrollBarWidth
         }
         Binding {
+            target: _inputMethodsDialog.contentItem
+            property: "topPadding"
+            value: 0
+        }
+        Binding {
             target: _inputMethodsDialog.footer
             property: "padding"
             value: Maui.Style.contentMargins
         }
         width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
-        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        height: Math.min(implicitHeight, keyboardLayoutsOnly ? Maui.Style.units.gridUnit * 24 : implicitHeight,
+                         parent ? parent.height - topMargin - bottomMargin : implicitHeight)
         implicitWidth: Maui.Style.units.gridUnit * 22
         modal: true
         property bool keyboardLayoutsOnly: false
         title: keyboardLayoutsOnly ? i18n("Keyboard layouts") : i18n("Input Methods")
         standardButtons: Dialog.Close
         property Action dialogCloseAction: Action { text: i18n("Close"); onTriggered: _inputMethodsDialog.close() }
-        Maui.FlexSectionItem
+        header: ColumnLayout
         {
-            leftPadding: 0
-            rightPadding: 0
-            Layout.fillWidth: true
-            flat: true
-            wide: false
-            label1.text: _inputMethodsDialog.keyboardLayoutsOnly ? i18n("Keyboard layouts") : i18n("Input Methods")
-            label2.text: _inputMethodsDialog.keyboardLayoutsOnly ? i18n("Choose keyboard layouts for this group.")
-                : i18n("Choose installed input methods for this group.")
-            label2.wrapMode: Text.Wrap
-            Maui.TextField
+            spacing: _inputMethodsDialog.spacing
+
+            Maui.DialogHeader
             {
-                id: _inputMethodSearch
                 Layout.fillWidth: true
-                placeholderText: _inputMethodsDialog.keyboardLayoutsOnly ? i18n("Search keyboard layouts") : i18n("Search input methods")
+                title: _inputMethodsDialog.title
+                onCloseRequested: _inputMethodsDialog.reject()
+            }
+
+            Maui.FlexSectionItem
+            {
+                leftPadding: 0
+                rightPadding: 0
+                Layout.fillWidth: true
+                Layout.leftMargin: _inputMethodsDialog.contentItem.leftPadding
+                Layout.rightMargin: _inputMethodsDialog.contentItem.rightPadding
+                Layout.topMargin: Maui.Style.contentMargins
+                flat: true
+                wide: false
+                label1.text: _inputMethodsDialog.keyboardLayoutsOnly ? i18n("Keyboard layouts") : i18n("Input Methods")
+                label2.text: _inputMethodsDialog.keyboardLayoutsOnly ? i18n("Choose keyboard layouts for this group.")
+                    : i18n("Choose installed input methods for this group.")
+                label2.wrapMode: Text.Wrap
+                Maui.TextField
+                {
+                    id: _inputMethodSearch
+                    Layout.fillWidth: true
+                    placeholderText: _inputMethodsDialog.keyboardLayoutsOnly ? i18n("Search keyboard layouts") : i18n("Search input methods")
+                }
             }
         }
         Maui.FlexSectionItem
