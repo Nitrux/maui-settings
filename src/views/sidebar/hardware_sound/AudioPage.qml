@@ -27,7 +27,19 @@ Maui.ScrollColumn
         return true
     }
 
-    Component.onCompleted: if (controller) controller.start()
+    function updateMonitoring()
+    {
+        if (!controller)
+            return
+        if (visible)
+            controller.start()
+        else
+            controller.stop()
+    }
+
+    onVisibleChanged: updateMonitoring()
+    Component.onCompleted: updateMonitoring()
+    Component.onDestruction: if (controller) controller.stop()
 
     Maui.SectionHeader
     {

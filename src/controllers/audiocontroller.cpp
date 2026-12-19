@@ -29,6 +29,12 @@ void AudioController::start()
     m_refreshTimer.start();
 }
 
+void AudioController::stop()
+{
+    m_refreshTimer.stop();
+    m_started = false;
+}
+
 QVariantList AudioController::sinks() const { return m_sinks; }
 QVariantList AudioController::sources() const { return m_sources; }
 QVariantList AudioController::playbackStreams() const { return m_playbackStreams; }

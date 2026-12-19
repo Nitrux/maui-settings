@@ -26,6 +26,7 @@ public:
     QStringList hiddenDevices() const;
 
     Q_INVOKABLE void start();
+    Q_INVOKABLE void stop();
     Q_INVOKABLE void refresh();
     Q_INVOKABLE void setVolume(quint32 index, qreal volume);
     Q_INVOKABLE void setMuted(quint32 index, bool muted);

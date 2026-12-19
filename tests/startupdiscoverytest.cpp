@@ -1,4 +1,5 @@
 #include "aboutinfo.h"
+#include "audiocontroller.h"
 #include "displayscontroller.h"
 #include "flatpakpermissionscontroller.h"
 #include "graphicsmodecontroller.h"
@@ -33,6 +34,21 @@ private:
     }
 
 private Q_SLOTS:
+    void audioPollingStopsAndResumes()
+    {
+        installProbe(QStringLiteral("pw-dump"), QByteArray("[]"));
+        AudioController controller;
+        QSignalSpy refreshed(&controller, &AudioController::sinksChanged);
+        controller.start();
+        QCOMPARE(refreshed.count(), 1);
+        controller.stop();
+        QTest::qWait(1100);
+        QCOMPARE(refreshed.count(), 1);
+        controller.start();
+        QCOMPARE(refreshed.count(), 2);
+        controller.stop();
+    }
+
     void init()
     {
         m_directory = std::make_unique<QTemporaryDir>();

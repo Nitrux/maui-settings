@@ -1,6 +1,7 @@
 find_package(Qt6 ${REQUIRED_QT_VERSION} REQUIRED COMPONENTS Test)
 add_executable(startupdiscoverytest
     startupdiscoverytest.cpp
+    ../src/controllers/audiocontroller.cpp
     ../src/controllers/aboutinfo.cpp
     ../src/controllers/displayscontroller.cpp
     ../src/controllers/flatpakpermissionscontroller.cpp
