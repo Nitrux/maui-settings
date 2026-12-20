@@ -40,7 +40,7 @@ msgstr "%1 V"
 # "contextual:5a4e72dfbde139a5a3ada86bf2016dd68e0f530e5779cf654b7ed993dfe9c896"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:458
 msgid "%1 Wh of %2 Wh"
-msgstr "%1 1 Wh di %2 Wh"
+msgstr "%1 Wh su %2 Wh"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -48,7 +48,7 @@ msgstr "%1 1 Wh di %2 Wh"
 # "contextual:e041c33ca47d504c4365ae054e4683d6890c73d85ed10c3bfcb94f12327e1d55"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:457
 msgid "%1 Wh of %2 Wh • %3 Wh design"
-msgstr "-%1 Wh di una batteria da %2 Wh • progettata per fornire %3 Wh"
+msgstr "%1 Wh su %2 Wh • Capacità di progetto: %3 Wh"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -68,7 +68,7 @@ msgstr[1] "%1 Impronte digitali iscritte"
 # "contextual:2760973a27b2356f85dd6c07f37def71d69613e1ca51dc6dacb680cba3886743"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:26
 msgid "%1 h"
-msgstr "%1 1 ora"
+msgstr "%1 h"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -76,7 +76,7 @@ msgstr "%1 1 ora"
 # "contextual:2760973a27b2356f85dd6c07f37def71d69613e1ca51dc6dacb680cba3886743"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:26
 msgid "%1 h %2 min"
-msgstr "%1 1 ora %2 minuti"
+msgstr "%1 h %2 min"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -100,7 +100,7 @@ msgstr "%1 min"
 # "contextual:83c94666b7006fbd65520553e56e658f757a74f90311a3137f1eac75ff9334f7"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:134
 msgid "%1 remaining"
-msgstr "%1 rimanente"
+msgstr "Tempo rimanente: %1"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -108,7 +108,7 @@ msgstr "%1 rimanente"
 # "contextual:5020404f506cc2bee165361ed6a6c9f7c377557ffc4bfaacea1a98dd68119744"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:133
 msgid "%1 until fully charged"
-msgstr "%1 fino al completo caricamento"
+msgstr "Tempo alla carica completa: %1"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -224,7 +224,7 @@ msgstr "Un piccolo campione di icone visualizzate con il tema selezionato."
 # "contextual:4b332c1f637f2c2477aafadfffea6e55d2ca8ef8f53a1518080770acbafd0454"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:168
 msgid "AC adapter"
-msgstr "Adattatore AC"
+msgstr "Alimentatore CA"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -1473,7 +1473,7 @@ msgstr "Livello di carica"
 # "contextual:f2ce383f5c500c016fda04863cf86e0bd79633c633c2b0ea857ecc8d398c3408"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:38
 msgid "Charging"
-msgstr "Carica"
+msgstr "In carica"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -3060,7 +3060,7 @@ msgstr "Tasso di scarica"
 # "contextual:8ebf600c3ea443b46c3b1364a5ac8b7acaa2cbd9109a17c37e85c67e4a016d6d"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:40
 msgid "Discharging"
-msgstr "Scaricando"
+msgstr "In scarica"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -3380,7 +3380,7 @@ msgstr "Icone emoji"
 # "contextual:4b47f578554f0d933b156cdcb7bde2aa8d054e6621b8b499d2b360a8e76522cc"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:44
 msgid "Empty"
-msgstr "Vuoto"
+msgstr "Scarica"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -4086,7 +4086,7 @@ msgstr "Nome completo (opzionale)"
 # "contextual:200512d6242ff4d662ac128de43be68dc2b19589f80e72ac711c7d28962d8113"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:42
 msgid "Fully charged"
-msgstr "Completamente carico"
+msgstr "Completamente carica"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -4295,7 +4295,7 @@ msgstr "Alto"
 # "contextual:85fd503782367ce44d0f3ed84f1a30ed95ba83af3b2bee4af2fb547e0bead87a"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:358
 msgid "History will appear after the first sample."
-msgstr "La cronologia apparirà dopo il primo campione."
+msgstr "La cronologia apparirà dopo la prima misurazione."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -5527,9 +5527,7 @@ msgstr "Monitor"
 # "contextual:31819ce7975efc312caad1f9bf13b7c7a4a74bc84403205aba2bf91b3f952659"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:74
 msgid "Monitor charge, battery health, and system power information."
-msgstr ""
-"Informazioni sulla carica dello schermo, lo stato della batteria e l’energia"
-" del sistema."
+msgstr "Monitora il livello di carica, lo stato della batteria e l’alimentazione del sistema."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:

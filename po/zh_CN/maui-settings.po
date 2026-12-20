@@ -32,7 +32,7 @@ msgstr "%1 (未检测到)"
 # "contextual:83438e5cf76f51f602258b6f533ddd465204a0ad849f0f93c551746a8d5e59fa"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:469
 msgid "%1 V"
-msgstr "“%1 V”"
+msgstr "%1 V"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -40,7 +40,7 @@ msgstr "“%1 V”"
 # "contextual:927e561d937706faeab673d6156f032d1ba7cbcfc6b9fb3691183093d557a5d4"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:458
 msgid "%1 Wh of %2 Wh"
-msgstr "“%1瓦时”的“%2瓦时”电量"
+msgstr "%1 Wh，共 %2 Wh"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -48,7 +48,7 @@ msgstr "“%1瓦时”的“%2瓦时”电量"
 # "contextual:cd1a20a76cb9877f40eb2920c27f1c98637f1ba7328266014afe4422ca87a104"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:457
 msgid "%1 Wh of %2 Wh • %3 Wh design"
-msgstr "“%1瓦时，属于%2瓦时•%3瓦时设计”"
+msgstr "%1 Wh，共 %2 Wh • 设计容量：%3 Wh"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -65,7 +65,7 @@ msgstr[0] "%1 已注册的指纹"
 # "contextual:fa917ecab1c2983dde0ef21e46874b542ae8f7ae4647eb0f777ec512d4e80f7f"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:26
 msgid "%1 h"
-msgstr "%1小时"
+msgstr "%1 小时"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -73,7 +73,7 @@ msgstr "%1小时"
 # "contextual:fa917ecab1c2983dde0ef21e46874b542ae8f7ae4647eb0f777ec512d4e80f7f"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:26
 msgid "%1 h %2 min"
-msgstr "%1小时%2分钟"
+msgstr "%1 小时 %2 分钟"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -89,7 +89,7 @@ msgstr "已选择%1，系统重启后将应用该设置。"
 # "contextual:e5fd13f485a4d9e05eb162ecf625553033334bb9171ccc2f32c9c82a13f17701"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:27
 msgid "%1 min"
-msgstr "%1 1分钟"
+msgstr "%1 分钟"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -105,7 +105,7 @@ msgstr "剩余 %1"
 # "contextual:d8ef86967aa307822c3d9bf9d22a2a31d90ae26fbca4dc6f15b94eebc216d0f0"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:133
 msgid "%1 until fully charged"
-msgstr "剩余 %1 小时即可充满电"
+msgstr "距离充满还需 %1"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -502,7 +502,7 @@ msgstr "管理员"
 # "contextual:9ec9e6308f8bfcc5fb1b292685432a530cbcc17789773209aa50bd4430fc50e1"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:203
 msgid "Aggregate charge level and discharge rate history."
-msgstr "累计充电量和放电率历史记录。"
+msgstr "总电量和放电速率的历史记录。"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -1062,7 +1062,7 @@ msgstr "电池使用记录"
 # "contextual:7d1b21529f171dc670c140065e4aa6ed6ba98ab4167023fafaaaff6a6bca6104"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:98
 msgid "Battery charge level and estimated time remaining."
-msgstr "电池电量等级及剩余预计时间。"
+msgstr "电池电量和预计剩余时间。"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -1421,7 +1421,7 @@ msgstr "更改图形模式会修改系统启动配置，需要重新启动。继
 # "contextual:1c63805750765e5ade905ed41b2b02decf0c048da5143c3c70d2d1f720007cf3"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:97
 msgid "Charge Level"
-msgstr "充电等级"
+msgstr "电量"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -1437,7 +1437,7 @@ msgstr "充电循环次数"
 # "contextual:d7c7361cc5d8ff11595d6b43790eed14c872cfa407290c032937908cb3e3f9b7"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:384
 msgid "Charge level"
-msgstr "充电电量"
+msgstr "电量"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -2954,7 +2954,7 @@ msgstr "禁用文本"
 # "contextual:c24c541886f5ac1b1367bbe89901d4dd6624fc8e1e44a5c0af92f810ec02ef22"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:403
 msgid "Discharge rate"
-msgstr "放电率"
+msgstr "放电速率"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -3278,7 +3278,7 @@ msgstr "表情符号图标"
 # "contextual:a5b30c43f3ca0588b46440b2b94b1c638d089e02587bf2e28ee2adadba50ca8b"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:44
 msgid "Empty"
-msgstr "空"
+msgstr "电量耗尽"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -4165,7 +4165,7 @@ msgstr "高"
 # "contextual:fa457a4bd618b7b4119cf26691275c8e6a93709a1a8062cd8fb909b00a506376"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:358
 msgid "History will appear after the first sample."
-msgstr "历史记录将在第一个样本之后显示。"
+msgstr "首次采样后将显示历史记录。"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -5372,7 +5372,7 @@ msgstr "显示器"
 # "contextual:61fb3eb524892c0290a1628c58fcb5e36b1dd854e493f3dca42822d5a0e8ece5"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:74
 msgid "Monitor charge, battery health, and system power information."
-msgstr "显示器电量、电池健康状况以及系统电源信息。"
+msgstr "查看电池电量、健康状况和系统供电信息。"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -5416,7 +5416,7 @@ msgstr "用多指滑动来移动焦点窗口。"
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:481
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:492
 msgid "N/A"
-msgstr "充电循环数"
+msgstr "不可用"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -6484,7 +6484,7 @@ msgstr "在或低于此电量水平时启用省电模式"
 # "contextual:fd125ba6b5e9e3236679ace5575bb66b4aeb615b7802e15126b6384ae1b5a99c"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:166
 msgid "Power source is not available."
-msgstr "电源无法使用。"
+msgstr "无法获取电源信息。"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -6500,7 +6500,7 @@ msgstr "电源类型：%1"
 # "contextual:8535a3c28228e4f35659ae5bf0997cbb8cd71bc698ca7a46b7c74fb0eaa2daf3"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:170
 msgid "Power source: %1 • Current draw: %2 W"
-msgstr "电源类型：%1 • 当前耗电：%2 瓦特"
+msgstr "电源类型：%1 • 当前功耗：%2 W"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -8486,7 +8486,7 @@ msgstr "关闭后需手动选择电源配置文件。"
 # "contextual:288861cab05cb3ba61a51ec4f2f6c70cbe6a9c28bc94e6701fcaaa0f75733c79"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:129
 msgid "UPower is not available"
-msgstr "UPower不可用"
+msgstr "UPower 不可用"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:

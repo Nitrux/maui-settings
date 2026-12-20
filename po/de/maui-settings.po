@@ -32,7 +32,7 @@ msgstr "%1 wurde nicht erkannt"
 # "contextual:98aa1c301f86b348c7c6b6c94ece715bd80b49484f2b4d203400bbe4256fff9d"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:469
 msgid "%1 V"
-msgstr "„%1 V“"
+msgstr "%1 V"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -40,7 +40,7 @@ msgstr "„%1 V“"
 # "contextual:51ec451e8d5ce3fb8ffb581a28948edc2f5aa1b6a386717a3abeaf2abb0ec21a"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:458
 msgid "%1 Wh of %2 Wh"
-msgstr "„%1 Wh von %2 Wh“"
+msgstr "%1 Wh von %2 Wh"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -48,7 +48,7 @@ msgstr "„%1 Wh von %2 Wh“"
 # "contextual:629ae29d0a81950ea93bfd48084c1d8dae5cdeb8343462584d8792ada6e6d3a0"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:457
 msgid "%1 Wh of %2 Wh • %3 Wh design"
-msgstr "„%1 Wh der Gesamtkapazität von %2 Wh – Designkapazität: %3 Wh“"
+msgstr "%1 Wh von %2 Wh • Auslegungskapazität: %3 Wh"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -68,7 +68,7 @@ msgstr[1] "„%1 enrolled fingerprints“"
 # "contextual:e6e52eb5d469d09e2cfa79ec1a754ca593d35892d5a154d1474b862183265dc1"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:26
 msgid "%1 h"
-msgstr "%1 1 Stunde"
+msgstr "%1 h"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -76,7 +76,7 @@ msgstr "%1 1 Stunde"
 # "contextual:e6e52eb5d469d09e2cfa79ec1a754ca593d35892d5a154d1474b862183265dc1"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:26
 msgid "%1 h %2 min"
-msgstr "„%1 Stunden %2 Minuten“"
+msgstr "%1 h %2 min"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -92,7 +92,7 @@ msgstr "„%1“ wurde ausgewählt und wird nach Neustart angewendet."
 # "contextual:c89154848c15f60d433f0a97f561ce99571760a21fb130cf1c9ca318d75250a2"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:27
 msgid "%1 min"
-msgstr "%1 1 Minute"
+msgstr "%1 min"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -100,7 +100,7 @@ msgstr "%1 1 Minute"
 # "contextual:cf8d849282994576b29ab15b5344654e14e49f5e1a72ddbb20c7d2da6d6e7f73"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:134
 msgid "%1 remaining"
-msgstr "Noch %1 verbleibt."
+msgstr "Noch %1"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -1079,7 +1079,7 @@ msgstr "Akkudetails"
 # "contextual:2815dd335285b4ab3e0bf90c7e321def8ba250f6a1c65f229039ec4fcd2f5775"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:202
 msgid "Battery History"
-msgstr "Akkulaufhistorie"
+msgstr "Akkuverlauf"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -1087,7 +1087,7 @@ msgstr "Akkulaufhistorie"
 # "contextual:1c70c0ade747fa73a258d90eb0c79b2cf5d4b3b4ee0cd65134caf347dd38bbdd"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:98
 msgid "Battery charge level and estimated time remaining."
-msgstr "Akkustand und verbleibende Zeit."
+msgstr "Akkuladestand und geschätzte Restlaufzeit."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -1459,7 +1459,7 @@ msgstr "Ladestand"
 # "contextual:9077c6f9d902706b9bf4d9ca5c76da20a4d0921ba386faecaecf9153d1cf6db9"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:488
 msgid "Charge cycles"
-msgstr "Ladzyklen"
+msgstr "Ladezyklen"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -2384,7 +2384,7 @@ msgstr "Verbinden"
 # "contextual:9d8b9f6b4055b72db9538d504713b539d234375d39aa2c9d34e51d4c62f19d2a"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:135
 msgid "Connect a battery to see its status."
-msgstr "Verbinden Sie eine Batterie, um ihren Status zu überprüfen."
+msgstr "Schließen Sie einen Akku an, um seinen Status anzuzeigen."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -4330,7 +4330,7 @@ msgstr "Hoch"
 # "contextual:67549dd3476ef0b6becde2e0e03b36fc3373c3bcb70f0e02ad5beb4d666a77da"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:358
 msgid "History will appear after the first sample."
-msgstr "Die Historie wird nach dem ersten Beispiel angezeigt."
+msgstr "Der Verlauf wird nach der ersten Messung angezeigt."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -5568,7 +5568,7 @@ msgstr "Monitor"
 # "contextual:26ed2f921189598bec5960eb15364bc2ae737f759471f44a65cb17fb0caec181"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:74
 msgid "Monitor charge, battery health, and system power information."
-msgstr "Systeminformationen zur Akkuladung, Akkuzustand und Systemleistung."
+msgstr "Ladestand, Akkuzustand und Stromversorgung des Systems überwachen."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -5880,7 +5880,7 @@ msgstr "Keine verfügbaren Geräte"
 # "contextual:279e8721d187f989353633e4f0b3943fed73b04c84aec830255acc066db0719e"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:130
 msgid "No battery detected"
-msgstr "Keine Batterie erkannt."
+msgstr "Kein Akku erkannt"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -6720,7 +6720,7 @@ msgstr "Stromquelle: %1"
 # "contextual:bdcff3f7cee4c1b59eca426bcde038d9502a5179a30e17d535de7258aafab9a0"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:170
 msgid "Power source: %1 • Current draw: %2 W"
-msgstr "Stromquelle: %1 • Aktiver Stromverbrauch: %2 Watt"
+msgstr "Stromquelle: %1 • Aktuelle Leistungsaufnahme: %2 W"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -8374,7 +8374,7 @@ msgstr "Systemressourcenüberwachung"
 # "contextual:e11b75edf396d0a39d99f532e58867a3207bf0a478bd4aa627bff3b87093d9ea"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:432
 msgid "Technical information about the battery."
-msgstr "Technische Informationen über die Batterie."
+msgstr "Technische Informationen zum Akku."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -8816,7 +8816,7 @@ msgstr "Unbekannt"
 # "contextual:78c9df872c98086ac81fe9db3b077501ddd4d11104fb1e4e669f1adf162ad34c"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:502
 msgid "Unknown battery"
-msgstr "Unbekannte Batterie"
+msgstr "Unbekannter Akku"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:

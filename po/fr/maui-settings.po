@@ -40,7 +40,7 @@ msgstr "%1 V"
 # "contextual:085d9b6a965663e52ed2c18ffd92984acb8509b7e163c56a05eec994197b2663"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:458
 msgid "%1 Wh of %2 Wh"
-msgstr "%1 Wh de %2 Wh"
+msgstr "%1 Wh sur %2 Wh"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -48,7 +48,7 @@ msgstr "%1 Wh de %2 Wh"
 # "contextual:9bd4d5d298fe75968c25acba570b425e4ad2f2b321a2514a460a4d5b15294972"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:457
 msgid "%1 Wh of %2 Wh • %3 Wh design"
-msgstr "%1 X %2 Wh dans un design de %3 Wh"
+msgstr "%1 Wh sur %2 Wh • Capacité nominale : %3 Wh"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -68,7 +68,7 @@ msgstr[1] "Les empreintes digitales enregistrées sont : %1"
 # "contextual:b1810b820d3e5245975a18c39cff0fc2677cbdd466eb715a3a98e6ff73f42330"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:26
 msgid "%1 h"
-msgstr "%1 01 h"
+msgstr "%1 h"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -76,7 +76,7 @@ msgstr "%1 01 h"
 # "contextual:b1810b820d3e5245975a18c39cff0fc2677cbdd466eb715a3a98e6ff73f42330"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:26
 msgid "%1 h %2 min"
-msgstr "Heures %1 minutes %2"
+msgstr "%1 h %2 min"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -92,7 +92,7 @@ msgstr "Le mode %1 a été sélectionné et sera appliqué après redémarrage."
 # "contextual:f20aee50ad65ca135129274ff1d806e1f4da524b197e966a06414cb2f95f1558"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:27
 msgid "%1 min"
-msgstr "%1 minute"
+msgstr "%1 min"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -100,7 +100,7 @@ msgstr "%1 minute"
 # "contextual:7365d315c0de1c422bc59da53ff43a3a3fb334fbf7305d5bde4accf34040d2f1"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:134
 msgid "%1 remaining"
-msgstr "%1 restant"
+msgstr "Temps restant : %1"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -108,7 +108,7 @@ msgstr "%1 restant"
 # "contextual:fa146d9efbc016f3f0a6ac7bf8b8706b6e5ef602adf128922772ed43afacee75"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:133
 msgid "%1 until fully charged"
-msgstr "%1 jusqu'à complète charge"
+msgstr "Charge complète dans %1"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -1457,7 +1457,7 @@ msgstr "Niveau de charge"
 # "contextual:978ab8b5d6c42d45f481f89a99afebfeeb1c3b08f50d2cdc40d50189d63f56ea"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:488
 msgid "Charge cycles"
-msgstr "Nombre d'cycles de charge"
+msgstr "Cycles de charge"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -1473,7 +1473,7 @@ msgstr "Niveau de charge"
 # "contextual:c5726d1c089116ec8cb2a638618de727d3e19330738292e1753568f5c1fe3ea8"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:38
 msgid "Charging"
-msgstr "Chargement"
+msgstr "En charge"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -3071,7 +3071,7 @@ msgstr "Taux de décharge"
 # "contextual:7982946e9415c9f1355ac3f6a3b37a8d78e8a748c46679f0dcf6a7f000ba7422"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:40
 msgid "Discharging"
-msgstr "Décharge"
+msgstr "En décharge"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -4092,7 +4092,7 @@ msgstr "Nom complet (facultatif)"
 # "contextual:61751fd4b106edafe21512678b136abe1dcb1e2d65d511be1acd697158c33f48"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:42
 msgid "Fully charged"
-msgstr "Complètement chargé"
+msgstr "Complètement chargée"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -4298,8 +4298,7 @@ msgstr "Élevé"
 # "contextual:7ef53f58bd5aaeab837adb3d209941daa80e7a0a3a160b6a1ff47c25c3bb93d6"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:358
 msgid "History will appear after the first sample."
-msgstr ""
-"L'historique des données apparaîtra après la première échantillonisation."
+msgstr "L’historique apparaîtra après la première mesure."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -5534,9 +5533,7 @@ msgstr "Moniteur"
 # "contextual:6713aed120c0ca75d882cea1ff9e155eebd942f5ffcf7a65f1edb022b2cbb1a8"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:74
 msgid "Monitor charge, battery health, and system power information."
-msgstr ""
-"Informations sur la charge de l'écran, l'état de la batterie et "
-"l'alimentation du système."
+msgstr "Surveillez le niveau de charge, l’état de la batterie et l’alimentation du système."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -6675,7 +6672,7 @@ msgstr "La source d'alimentation n'est pas disponible."
 # "contextual:acba77babd7db9b2d5ff61eb8ce860a0969c5ef927651d011406c38bd1b03681"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:171
 msgid "Power source: %1"
-msgstr "Source d'alimentation : %1"
+msgstr "Source d’alimentation : %1"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -6683,7 +6680,7 @@ msgstr "Source d'alimentation : %1"
 # "contextual:8af70f0d36f22c760d33056c6fae05e53fb5b2c1b0927b2a8bcc352ca5ced447"]]
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:170
 msgid "Power source: %1 • Current draw: %2 W"
-msgstr "Source d'alimentation : %1 • Consommation de courant : %2 W"
+msgstr "Source d’alimentation : %1 • Puissance instantanée : %2 W"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
