@@ -53,7 +53,7 @@ jobs:
           apt update && apt full-upgrade -y
       - name: Setup amd64 environment
         run: apt install --no-install-recommends -y build-essential devscripts equivs git gnupg lintian ruby-full sudo
-      - run: gem install package_cloud
+      - run: gem install --no-document --bindir /usr/local/bin package_cloud --version 0.3.15
       - uses: actions/checkout@v4
       - run: ./scripts/install-build-deps.sh
       - run: ./scripts/build-deb.sh
@@ -103,7 +103,7 @@ jobs:
           apt update && apt full-upgrade -y
       - name: Setup arm64 environment
         run: apt install --no-install-recommends -y build-essential devscripts equivs git gnupg lintian ruby-full sudo
-      - run: gem install package_cloud
+      - run: gem install --no-document --bindir /usr/local/bin package_cloud --version 0.3.15
       - uses: actions/checkout@v4
       - run: ./scripts/install-build-deps.sh
       - run: ./scripts/build-deb.sh
