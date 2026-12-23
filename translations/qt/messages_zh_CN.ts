@@ -309,6 +309,10 @@ TolkTolk records: [["11ad1834f626a64f1b723ed8edbbf151354e1bac1400b898fa1d8a795e4
             <translation>使用地址/前缀表示法输入IPv6地址。</translation>
         </message>
         <message>
+            <source>System Message</source>
+            <translation>系统消息</translation>
+        </message>
+        <message>
             <source>Connection Successful</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["4a19cb8a31d71f3388f0b3f3cc3a49ac1cb0aabf073d8eebb8809abcdb8f084b", "contextual:6adba7322007b39c1144172b96eab51eda70d0057d97122e694b8eedf88fa9a1"]]</translatorcomment>

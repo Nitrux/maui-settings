@@ -201,7 +201,7 @@ void sendNotification(const QString &title, const QString &message, const QStrin
     }
 
     QProcess::startDetached(notifySend,
-                            {QStringLiteral("--app-name=System Message"),
+                            {QStringLiteral("--app-name=%1").arg(NetworkController::tr("System Message")),
                              QStringLiteral("--icon=%1").arg(iconName),
                              title,
                              message});

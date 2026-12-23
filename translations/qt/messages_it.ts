@@ -309,6 +309,10 @@ TolkTolk records: [["d2f49d4e1a3be64113ef5c68bf878a9d44462838c46829d902694d74375
             <translation>Inserisci gli indirizzi IPv6 utilizzando la notazione indirizzo/prefixo.</translation>
         </message>
         <message>
+            <source>System Message</source>
+            <translation>Messaggio di sistema</translation>
+        </message>
+        <message>
             <source>Connection Successful</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["d320efe91ecb9ecf4f31fa49766e141adf761646002773b295fa372e84b4fe6e", "contextual:3cd385d7dcb7dfc456dc1c82e8c667521a82fe75bbcaf238d8afd120b3191d97"]]</translatorcomment>
