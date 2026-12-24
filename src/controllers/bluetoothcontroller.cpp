@@ -130,13 +130,11 @@ public:
         clearPrompt();
     }
 
-    void cancelPendingRequest()
+    void finishPairing()
     {
-        if (m_requestPending) {
-            m_request.cancel();
-            clearPendingRequest();
-        }
-        clearPrompt();
+        // Service authorization may already be waiting for a separate reply.
+        if (!m_requestPending)
+            clearPrompt();
     }
 
 private:
@@ -522,9 +520,9 @@ void BluetoothController::pairDevice(const QString &devicePath)
     }
     auto *call = device->pair();
     connect(call, &BluezQt::PendingCall::finished, this, [this] {
-        d->agent->cancelPendingRequest();
+        d->agent->finishPairing();
     });
-    watchCall(call, true);
+    watchCall(call);
 }
 
 void BluetoothController::unpairDevice(const QString &devicePath)
@@ -685,20 +683,16 @@ void BluetoothController::scheduleRebuild()
     d->rebuildTimer->start();
 }
 
-void BluetoothController::watchCall(QObject *object, bool ignoreCancellation)
+void BluetoothController::watchCall(QObject *object)
 {
     auto *call = qobject_cast<BluezQt::PendingCall *>(object);
     if (!call) {
         return;
     }
 
-    connect(call, &BluezQt::PendingCall::finished, this, [this, ignoreCancellation](BluezQt::PendingCall *finishedCall) {
+    connect(call, &BluezQt::PendingCall::finished, this, [this](BluezQt::PendingCall *finishedCall) {
         const int error = finishedCall->error();
-        const bool canceled = error == BluezQt::PendingCall::Canceled
-                           || error == BluezQt::PendingCall::Rejected
-                           || error == BluezQt::PendingCall::AuthenticationCanceled
-                           || error == BluezQt::PendingCall::AuthenticationRejected;
-        if (error && !(ignoreCancellation && canceled)) {
+        if (error) {
             setErrorMessage(finishedCall->errorText());
         }
         rebuild();

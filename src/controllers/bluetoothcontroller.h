@@ -85,7 +85,7 @@ private:
 
     void rebuild();
     void scheduleRebuild();
-    void watchCall(QObject *call, bool ignoreCancellation = false);
+    void watchCall(QObject *call);
     void setPairingPrompt(const QString &deviceName,
                           const QString &deviceAddress,
                           const QString &code,

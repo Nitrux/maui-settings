@@ -277,27 +277,6 @@ Maui.ScrollColumn
             label2.wrapMode: Text.Wrap
             template.content: Switch
             {
-                property Item wideParent
-                property Item responsiveSectionItem
-                readonly property bool responsiveNarrow: responsiveSectionItem && (Maui.Handy.isMobile || responsiveSectionItem.width < Maui.Style.units.gridUnit * 30)
-
-                function updateResponsiveParent()
-                {
-                    if (!wideParent || !responsiveSectionItem)
-                        return
-
-                    parent = responsiveNarrow ? responsiveSectionItem.contentItem : wideParent
-                }
-
-                onResponsiveNarrowChanged: updateResponsiveParent()
-
-                Component.onCompleted:
-                {
-                    const originalParent = parent
-                    responsiveSectionItem = originalParent.parent.parent.parent
-                    wideParent = originalParent
-                    updateResponsiveParent()
-                }
                 id: _trustedSwitch
             }
         }

@@ -6423,7 +6423,7 @@ msgstr "Dispositivos emparejados"
 # "contextual:809fa67ffce667f113c2cf6174dd9fe54d3cbbc455b3ca4c0972517a7d0c51d9"]]
 #: src/views/sidebar/connectivity/BluetoothPage.qml:560
 msgid "Paired • %1"
-msgstr "Conectado • %1"
+msgstr "Emparejado • %1"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -6431,7 +6431,7 @@ msgstr "Conectado • %1"
 # "contextual:d3eb107ebb7072eb32e005dc4a631e4d50bbd186208a3e7b8238beb0dfc571b7"]]
 #: src/views/sidebar/connectivity/BluetoothPage.qml:559
 msgid "Paired • %1 • Battery %2%"
-msgstr "Conectado • %1 • Batería %2%"
+msgstr "Emparejado • %1 • Batería %2%"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
