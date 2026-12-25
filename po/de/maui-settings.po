@@ -5461,10 +5461,8 @@ msgstr "Menüschrift"
 # [["91ee16768b3c8b0e190eee2333e6c2e50eb031893e755b71e595e3c4c8a701d5",
 # "contextual:ce58da270e09e4405b7712f91d1c1eb19c64abb75785c50a6ba63a328e0ad598"]]
 #: src/views/sidebar/desktop_shell/MarinaPage.qml:475
-msgid "Milliseconds Super must be held before the numbered badges appear."
-msgstr ""
-"Man muss „Milliseconds Super“ gedrückt halten, bevor die nummerierten Badges"
-" erscheinen."
+msgid "How long the Super key is held down, in milliseconds, before the numbered badges appear."
+msgstr "Wie lange die Super-Taste in Millisekunden gedrückt gehalten werden muss, bevor die nummerierten Badges erscheinen."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:

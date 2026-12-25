@@ -472,7 +472,7 @@ Maui.ScrollColumn
                 visible: info ? info.launcherShortcutsEnabled : false
                 label1.text: i18n("Launcher hold delay")
                 label1.elide: Text.ElideRight
-                label2.text: i18n("Milliseconds Super must be held before the numbered badges appear.")
+                label2.text: i18n("How long the Super key is held down, in milliseconds, before the numbered badges appear.")
                 label2.wrapMode: Text.Wrap
                 template.content: SpinBox
                 {

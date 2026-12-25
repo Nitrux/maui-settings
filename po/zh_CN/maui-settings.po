@@ -5267,8 +5267,8 @@ msgstr "菜单字体"
 # [["b784e7495b4d7b904965a5c5968b9e2d6fc7653aa5c8bbe2d75a9c7036acd9c4",
 # "contextual:c493a2ad108e7050c4cb23bd98fd1def41e0e86bd82a70210e4ee1a124a60882"]]
 #: src/views/sidebar/desktop_shell/MarinaPage.qml:475
-msgid "Milliseconds Super must be held before the numbered badges appear."
-msgstr "在编号徽章出现之前，必须按住“Milliseconds Super”键。"
+msgid "How long the Super key is held down, in milliseconds, before the numbered badges appear."
+msgstr "显示编号徽章前需要按住 Super 键的时间（毫秒）。"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:

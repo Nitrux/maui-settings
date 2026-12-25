@@ -5420,10 +5420,8 @@ msgstr "Fonte del menu"
 # [["1946e8cb852d92d14c53d7c73004ba82a12f9bc289fa14c0a1ab9eba37a7eeb1",
 # "contextual:778c13393faadd4ac3c919786c1ddfbee97c1a43f28d0674c42f9c58122db7eb"]]
 #: src/views/sidebar/desktop_shell/MarinaPage.qml:475
-msgid "Milliseconds Super must be held before the numbered badges appear."
-msgstr ""
-"È necessario tenere premuto “Milliseconds Super” per alcuni secondi prima "
-"che appaiano i badge numerati."
+msgid "How long the Super key is held down, in milliseconds, before the numbered badges appear."
+msgstr "Tempo in millisecondi per cui occorre tenere premuto il tasto Super prima che appaiano i badge numerati."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:

@@ -5425,10 +5425,8 @@ msgstr "Police de menu"
 # [["6342c65fc48c137de6f3487dac7a9ddc538378b0fce82b840f2ece175e73acc2",
 # "contextual:0fa3008340fee656ced391a7e63032f66b63f4665840ce7e6111a8d85747ce7c"]]
 #: src/views/sidebar/desktop_shell/MarinaPage.qml:475
-msgid "Milliseconds Super must be held before the numbered badges appear."
-msgstr ""
-"Il faut maintenir enfoncé le bouton \"Milliseconds Super\" avant que les "
-"badges numérotés ne s'affichent."
+msgid "How long the Super key is held down, in milliseconds, before the numbered badges appear."
+msgstr "Durée en millisecondes pendant laquelle la touche Super doit rester enfoncée avant que les badges numérotés apparaissent."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:

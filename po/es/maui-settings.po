@@ -5427,10 +5427,8 @@ msgstr "Fuente del menú"
 # [["d740f23b39129e68d8a18a535cb51e798b744c14855c48567865dc582656a857",
 # "contextual:6cc4984f1cb82ee7b2858e9566eb96b0ab618af8835e115eb5931ecabcf57adb"]]
 #: src/views/sidebar/desktop_shell/MarinaPage.qml:475
-msgid "Milliseconds Super must be held before the numbered badges appear."
-msgstr ""
-"Se debe mantener presionado \"Milliseconds Super\" durante unos segundos "
-"antes de que aparezcan las insignias numeradas."
+msgid "How long the Super key is held down, in milliseconds, before the numbered badges appear."
+msgstr "Tiempo en milisegundos que se debe mantener pulsada la tecla Super antes de que aparezcan las insignias numeradas."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:

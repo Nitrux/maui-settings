@@ -2735,7 +2735,7 @@ msgid "Menu font"
 msgstr ""
 
 #: src/views/sidebar/desktop_shell/MarinaPage.qml:475
-msgid "Milliseconds Super must be held before the numbered badges appear."
+msgid "How long the Super key is held down, in milliseconds, before the numbered badges appear."
 msgstr ""
 
 #: src/views/sidebar/desktop_shell/MarinaPage.qml:597
