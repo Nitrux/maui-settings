@@ -440,9 +440,7 @@ Maui.ScrollColumn
                 label1.text: i18n("Device discovery")
                 enabled: root.controller && root.controller.powered
                 label1.elide: Text.ElideRight
-                label2.text: root.controller && root.controller.discovering
-                             ? i18n("Searching for nearby Bluetooth devices…")
-                             : i18n("Search for nearby Bluetooth devices.")
+                label2.text: i18n("Search for nearby Bluetooth devices.")
                 label2.wrapMode: Text.Wrap
                 template.content: Button
                 {

@@ -1,4 +1,8 @@
 #include "kdeglobalsinfo.h"
+#include "themeimport.h"
+#include <QFutureWatcher>
+#include <QTemporaryDir>
+#include <QtConcurrentRun>
 
 #include <QApplication>
 #include <QGuiApplication>
@@ -460,6 +464,7 @@ QVariantList scanThemeOptions(bool cursorThemes)
             QVariantMap option;
             option.insert(QStringLiteral("label"), displayName);
             option.insert(QStringLiteral("value"), themeId);
+            option.insert(QStringLiteral("path"), entry.absoluteFilePath());
             themes << option;
         }
     }
@@ -770,6 +775,44 @@ void KdeGlobalsInfo::setShowIconsInMenus(bool value)
     m_showIconsInMenus = value;
     QApplication::setAttribute(Qt::AA_DontShowIconsInMenus, !m_showIconsInMenus);
     setChanged();
+}
+
+void KdeGlobalsInfo::importTheme(const QUrl &url, const QString &kind)
+{
+    auto *watcher = new QFutureWatcher<QStringList>(this);
+    connect(watcher, &QFutureWatcher<QStringList>::finished, this, [this, watcher, kind]() {
+        const auto installed = watcher->result();
+        watcher->deleteLater();
+        if (kind == "font") {
+            for (const auto &file : installed)
+                QFontDatabase::addApplicationFont(file);
+        } else if (!installed.isEmpty()) {
+            reload();
+        }
+        Q_EMIT themeImported(!installed.isEmpty());
+    });
+    watcher->setFuture(QtConcurrent::run([url, kind]() -> QStringList {
+        if (!url.isLocalFile())
+            return {};
+        QTemporaryDir staging;
+        if (!staging.isValid())
+            return {};
+        const auto source = QDir::cleanPath(url.toLocalFile());
+        const auto items = ThemeImport::prepare(source.toStdString(), kind.toStdString(),
+            QDir::homePath().toStdString(), staging.filePath("payload").toStdString());
+        if (items.empty())
+            return {};
+        QStringList installed;
+        for (const auto &item : items) {
+            const auto from = QString::fromStdString(item.source.string());
+            const auto to = QString::fromStdString(item.destination.string());
+            // mv also handles a download folder on another filesystem.
+            if (QProcess::execute("mv", {"-nT", "--", from, to}) != 0 || QFileInfo::exists(from))
+                return {};
+            installed.append(to);
+        }
+        return installed;
+    }));
 }
 
 void KdeGlobalsInfo::reload()
@@ -1232,7 +1275,7 @@ QString KdeGlobalsInfo::colorSchemeFilePath(const QString &scheme) const
     return {};
 }
 
-QStringList KdeGlobalsInfo::scanColorSchemes() const
+QStringList KdeGlobalsInfo::scanColorSchemes()
 {
     QStringList schemes;
     const QStringList locations = QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation);
@@ -1241,7 +1284,12 @@ QStringList KdeGlobalsInfo::scanColorSchemes() const
         const QDir dir(basePath + QStringLiteral("/color-schemes"));
         const QFileInfoList files = dir.entryInfoList(QStringList() << QStringLiteral("*.colors"), QDir::Files | QDir::Readable | QDir::NoSymLinks, QDir::Name);
         for (const QFileInfo &info : files)
-            addUnique(schemes, info.completeBaseName());
+        {
+            const QString name = info.completeBaseName();
+            if (!schemes.contains(name))
+                m_userThemes.record("color:" + name, info);
+            addUnique(schemes, name);
+        }
     }
 
     addUnique(schemes, m_colorScheme);
@@ -1337,6 +1385,7 @@ void KdeGlobalsInfo::load()
         }
     }
 
+    m_userThemes.clear();
     m_colorSchemes = scanColorSchemes();
     m_widgetStyleIds = scanWidgetStyles();
     m_widgetStyles = m_widgetStyleIds;
@@ -1348,6 +1397,7 @@ void KdeGlobalsInfo::load()
         const QVariantMap option = optionValue.toMap();
         m_iconThemes.append(option.value(QStringLiteral("label")).toString());
         m_iconThemeIds.append(option.value(QStringLiteral("value")).toString());
+        m_userThemes.record("icon:" + m_iconThemeIds.last(), QFileInfo(option.value("path").toString()));
     }
 
     m_cursorThemes.clear();
@@ -1358,6 +1408,7 @@ void KdeGlobalsInfo::load()
         const QVariantMap option = optionValue.toMap();
         m_cursorThemes.append(option.value(QStringLiteral("label")).toString());
         m_cursorThemeIds.append(option.value(QStringLiteral("value")).toString());
+        m_userThemes.record("cursor:" + m_cursorThemeIds.last(), QFileInfo(option.value("path").toString()));
     }
 
     setChanged();

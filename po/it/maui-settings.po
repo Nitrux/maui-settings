@@ -10413,3 +10413,103 @@ msgstr "Scegli la partizione da configurare."
 #: src/views/sidebar/general/SystemPage.qml:1102
 msgid "Set the maximum percentage of this partition that the Trash can use."
 msgstr "Imposta la percentuale massima di questa partizione che il cestino può occupare."
+
+#: src/views/sidebar/appearance/ThemePage.qml:1578
+msgid "Add icon theme"
+msgstr "Aggiungi tema delle icone"
+
+#: src/views/sidebar/appearance/ThemePage.qml:1860
+msgid "Add cursor theme"
+msgstr "Aggiungi tema del cursore"
+
+#: src/views/sidebar/appearance/ThemePage.qml:2401
+msgid "Add GTK theme"
+msgstr "Aggiungi tema GTK"
+
+#: src/views/sidebar/appearance/ThemePage.qml:2014
+msgid "Add fonts"
+msgstr "Aggiungi caratteri"
+
+#: src/views/sidebar/appearance/ThemePage.qml:1579 src/views/sidebar/appearance/ThemePage.qml:1861 src/views/sidebar/appearance/ThemePage.qml:2402
+msgid "Move a theme folder or install a theme from an archive."
+msgstr "Sposta la cartella di un tema o installa un tema da un archivio."
+
+#: src/views/sidebar/appearance/ThemePage.qml:2015
+msgid "Move font files from a folder or install them from an archive."
+msgstr "Sposta i file dei caratteri da una cartella o installali da un archivio."
+
+#: src/views/sidebar/appearance/ThemePage.qml:617
+msgid "Installation failed"
+msgstr "Installazione non riuscita"
+
+#: src/views/sidebar/appearance/ThemePage.qml:618
+msgid "Check the selected files and make sure the destination does not already exist."
+msgstr "Controlla i file selezionati e assicurati che la destinazione non esista già."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:102
+msgid "Family"
+msgstr "Famiglia"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:103
+msgid "Pick the font family."
+msgstr "Scegli la famiglia di caratteri."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:126
+msgid "Style"
+msgstr "Stile"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:127
+msgid "Font style."
+msgstr "Stile del carattere."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:146
+msgid "Size"
+msgstr "Dimensione"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:147
+msgid "Font size from recommended values."
+msgstr "Scegli una delle dimensioni consigliate per il carattere."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:166
+msgid "Monospaced Fonts"
+msgstr "Caratteri a spaziatura fissa"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:167
+msgid "Display only monospaced fonts."
+msgstr "Mostra solo i caratteri a spaziatura fissa."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:178
+msgid "Preview"
+msgstr "Anteprima"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:179
+msgid "Test the font."
+msgstr "Prova il carattere."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:186
+msgid "The Quick Brown Fox Jumps Over The Lazy Dog"
+msgstr "Quel fez sghembo copre davanti."
+
+#: src/views/sidebar/appearance/ThemePage.qml:623
+msgid "Could not move %1 to the Trash."
+msgstr "Impossibile spostare %1 nel cestino."
+
+#: src/views/sidebar/appearance/ThemePage.qml:627
+msgid "Installation successful"
+msgstr "Installazione riuscita"
+
+#: src/views/sidebar/appearance/ThemePage.qml:628
+msgid "Fonts installed."
+msgstr "Caratteri installati."
+
+#: src/views/sidebar/appearance/ThemePage.qml:628
+msgid "Theme installed."
+msgstr "Tema installato."
+
+#: src/views/sidebar/appearance/ThemePage.qml:639
+msgid "Theme removed"
+msgstr "Tema rimosso"
+
+#: src/views/sidebar/appearance/ThemePage.qml:639
+msgid "Moved %1 to the Trash."
+msgstr "%1 è stato spostato nel cestino."

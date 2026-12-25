@@ -106,6 +106,7 @@ set(settings_SRCS
     src/controllers/bluetoothcontroller.cpp
     src/controllers/desklockcontroller.cpp
     src/controllers/kdeglobalsinfo.cpp
+    src/controllers/themeimport.cpp
     src/controllers/gtksettingsinfo.cpp
     src/controllers/qmlgreetcontroller.cpp
     src/controllers/qmllogoutcontroller.cpp
@@ -176,6 +177,8 @@ target_compile_features(${DATETIME_HELPER_TARGET} PRIVATE cxx_std_23)
 target_link_libraries(${DATETIME_HELPER_TARGET} PRIVATE KF6::AuthCore Qt6::Core)
 
 find_package(PkgConfig REQUIRED)
+pkg_check_modules(ARCHIVE REQUIRED IMPORTED_TARGET libarchive)
+set_source_files_properties(src/controllers/themeimport.cpp PROPERTIES COMPILE_OPTIONS "-fexceptions" SKIP_PRECOMPILE_HEADERS ON)
 
 pkg_check_modules(GTK3 QUIET IMPORTED_TARGET gtk+-3.0)
 if(GTK3_FOUND)
@@ -293,6 +296,7 @@ target_compile_definitions(${APP_NAME} PRIVATE MAUIKIT_PACKAGE_DIR="${MAUIKIT_PA
 target_link_libraries(${APP_NAME}
     PRIVATE
     PkgConfig::PWQUALITY
+    PkgConfig::ARCHIVE
     MauiKit4
     MauiKit4::FileBrowsing
     MauiKit4::Calendar

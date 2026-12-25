@@ -1,5 +1,7 @@
 #pragma once
 
+#include "userthemefiles.h"
+
 #include <QObject>
 #include <QFont>
 #include <QVariantList>
@@ -9,6 +11,7 @@
 class GtkSettingsInfo : public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(QStringList userThemes READ userThemes NOTIFY settingsChanged)
     Q_PROPERTY(QString theme READ theme WRITE setTheme NOTIFY settingsChanged)
     Q_PROPERTY(QString iconTheme READ iconTheme WRITE setIconTheme NOTIFY settingsChanged)
     Q_PROPERTY(QString cursorTheme READ cursorTheme WRITE setCursorTheme NOTIFY settingsChanged)
@@ -63,6 +66,8 @@ public:
     void setFontRgbaOrder(const QString &value);
     void setTextScalingFactor(double value);
 
+    QStringList userThemes() const { return m_userThemes.keys(); }
+    Q_INVOKABLE bool trashTheme(const QString &key) const { return m_userThemes.moveToTrash(key); }
     Q_INVOKABLE void reload();
     Q_INVOKABLE bool save();
     Q_INVOKABLE QVariantMap defaultSettings() const;
@@ -73,6 +78,7 @@ Q_SIGNALS:
     void settingsChanged();
 
 private:
+    UserThemeFiles m_userThemes;
     void load();
     void setChanged();
     void scanThemes();

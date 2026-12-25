@@ -580,6 +580,69 @@ Maui.ScrollColumn
         }
     }
 
+    FB.FileDialog {
+        id: themeChooser
+        property string kind
+        property bool installing: false
+        singleSelection: true
+        mode: FB.FileDialog.Modes.Open
+        currentPath: FB.FM.homePath()
+
+        function choose(type) {
+            kind = type
+            open()
+        }
+
+        onFinished: (urls) => {
+            if (urls.length && root.kde) {
+                installing = true
+                root.kde.importTheme(urls[0], kind)
+            }
+        }
+    }
+
+    Connections {
+        target: themeChooser.browser.view?.browser ?? null
+        function onItemsSelected(indexes) {
+            if (!themeChooser.opened || indexes.length !== 1)
+                return
+            const item = themeChooser.browser.currentFMModel.get(indexes[0])
+            const path = String(item?.path ?? "")
+            if (item && item.isdir !== "true" && path.toLowerCase().endsWith(".tar.xz")
+                    && !themeChooser.selectionBar.contains(path))
+                themeChooser.selectionBar.append(path, item)
+        }
+    }
+
+    Connections {
+        target: root.kde
+        function onThemeImported(success) {
+            themeChooser.installing = false
+            if (!success)
+                Maui.App.rootComponent.notify("dialog-error", i18n("Installation failed"),
+                                              i18n("Check the selected files and make sure the destination does not already exist."))
+            else {
+                if (root.gtk && themeChooser.kind !== "font")
+                    root.gtk.reload()
+                Maui.App.rootComponent.notify("dialog-ok", i18n("Installation successful"),
+                                              themeChooser.kind === "font" ? i18n("Fonts installed.") : i18n("Theme installed."))
+            }
+        }
+    }
+
+    function deleteTheme(controller, key, label) {
+        if (!controller.trashTheme(key)) {
+            Maui.App.rootComponent.notify("dialog-error", i18n("Delete"), i18n("Could not move %1 to the Trash.", label))
+            return
+        }
+        if (key.startsWith("icon:") || key.startsWith("cursor:") || key.startsWith("gtk:"))
+            Maui.App.rootComponent.notify("dialog-ok", i18n("Theme removed"), i18n("Moved %1 to the Trash.", label))
+        if (root.kde)
+            root.kde.reload()
+        if (root.gtk)
+            root.gtk.reload()
+    }
+
     function openFontDialog(settingName, value)
     {
         if (!kde)
@@ -1497,7 +1560,7 @@ Maui.ScrollColumn
 
                     Layout.fillWidth: responsiveNarrow
                     Layout.minimumWidth: responsiveNarrow ? 0 : -1
-                    Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 18
+                    Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 18 + _widgetStyleDelete.implicitWidth + spacing
                     spacing: Maui.Style.space.small
 
                     ComboBox
@@ -1506,11 +1569,18 @@ Maui.ScrollColumn
                         id: _widgetStyleCombo
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
-                        Layout.preferredWidth: Maui.Style.units.gridUnit * 16
+                        Layout.maximumWidth: parent.responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 13
+                        Layout.preferredWidth: Maui.Style.units.gridUnit * 13
                         model: kde ? kde.widgetStyles : []
                         currentIndex: kde ? indexForString(kde.widgetStyleIds, stagedWidgetStyle) : -1
                         enabled: kde !== null
                         onActivated: root.stagedWidgetStyle = kde.widgetStyleIds[currentIndex]
+                    }
+
+                    ToolSeparator {
+                        Layout.alignment: Qt.AlignVCenter
+                        topPadding: root.Window.window?.toolbarSeparatorPadding ?? Maui.Style.defaultPadding
+                        bottomPadding: topPadding
                     }
 
                     ToolButton
@@ -1524,6 +1594,27 @@ Maui.ScrollColumn
                             _widgetStylePreviewDialog.open()
                         }
                     }
+
+                    ToolButton {
+                        id: _widgetStyleDelete
+                        icon.name: "edit-delete"
+                        display: ToolButton.IconOnly
+                        text: i18n("Delete")
+                        enabled: false
+                    }
+                }
+            }
+
+            Maui.FlexSectionItem {
+                Layout.fillWidth: true
+                flat: true
+                label1.text: i18n("Add icon theme")
+                label2.text: i18n("Move a theme folder or install a theme from an archive.")
+                label2.wrapMode: Text.WordWrap
+                Button {
+                    text: i18n("Choose")
+                    enabled: !!root.kde && !themeChooser.installing
+                    onClicked: themeChooser.choose("icon")
                 }
             }
 
@@ -1562,7 +1653,7 @@ Maui.ScrollColumn
                     }
                     Layout.fillWidth: responsiveNarrow
                     Layout.minimumWidth: responsiveNarrow ? 0 : -1
-                    Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 18
+                    Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 18 + _iconThemeDelete.implicitWidth + spacing
                     spacing: Maui.Style.space.small
 
                     ComboBox
@@ -1571,7 +1662,8 @@ Maui.ScrollColumn
                         id: _iconThemeCombo
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
-                        Layout.preferredWidth: Maui.Style.units.gridUnit * 16
+                        Layout.maximumWidth: parent.responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 13
+                        Layout.preferredWidth: Maui.Style.units.gridUnit * 13
                         model: kde ? kde.iconThemes : []
                         currentIndex: kde ? indexForString(kde.iconThemeIds, stagedIconTheme) : -1
                         enabled: kde !== null
@@ -1579,6 +1671,12 @@ Maui.ScrollColumn
                         {
                             root.stagedIconTheme = kde.iconThemeIds[currentIndex]
                         }
+                    }
+
+                    ToolSeparator {
+                        Layout.alignment: Qt.AlignVCenter
+                        topPadding: root.Window.window?.toolbarSeparatorPadding ?? Maui.Style.defaultPadding
+                        bottomPadding: topPadding
                     }
 
                     ToolButton
@@ -1592,6 +1690,17 @@ Maui.ScrollColumn
                             _iconThemePreviewDialog.previewIcons = kde.iconThemePreviewIcons(_iconThemePreviewDialog.previewTheme)
                             _iconThemePreviewDialog.open()
                         }
+                    }
+
+                    ToolButton {
+                        id: _iconThemeDelete
+                        icon.name: "edit-delete"
+                        display: ToolButton.IconOnly
+                        text: i18n("Delete")
+                        readonly property string themeKey: kde && _iconThemeCombo.currentIndex >= 0
+                            ? "icon:" + kde.iconThemeIds[_iconThemeCombo.currentIndex] : ""
+                        enabled: _iconThemeCombo.enabled && kde && kde.userThemes.indexOf(themeKey) >= 0
+                        onClicked: root.deleteTheme(kde, themeKey, _iconThemeCombo.currentText)
                     }
                 }
             }
@@ -1669,7 +1778,7 @@ Maui.ScrollColumn
                     }
                     Layout.fillWidth: responsiveNarrow
                     Layout.minimumWidth: responsiveNarrow ? 0 : -1
-                    Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 18
+                    Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 18 + _colorSchemeDelete.implicitWidth + spacing
                     spacing: Maui.Style.space.small
 
                     ComboBox
@@ -1678,7 +1787,8 @@ Maui.ScrollColumn
                         id: _colorSchemeCombo
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
-                        Layout.preferredWidth: Maui.Style.units.gridUnit * 16
+                        Layout.maximumWidth: parent.responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 13
+                        Layout.preferredWidth: Maui.Style.units.gridUnit * 13
                         model: root.colorSchemeModel()
                         currentIndex: kde ? indexForString(root.colorSchemeModel(), root.colorSchemeSelection()) : -1
                         enabled: kde !== null && !stagedAdaptiveColorSchemeEnabled
@@ -1686,6 +1796,12 @@ Maui.ScrollColumn
                         {
                             root.stagedColorScheme = currentText.trim()
                         }
+                    }
+
+                    ToolSeparator {
+                        Layout.alignment: Qt.AlignVCenter
+                        topPadding: root.Window.window?.toolbarSeparatorPadding ?? Maui.Style.defaultPadding
+                        bottomPadding: topPadding
                     }
 
                     ToolButton
@@ -1698,6 +1814,17 @@ Maui.ScrollColumn
                             _colorSchemePreviewDialog.preview = kde.colorSchemePreview(_colorSchemePreviewDialog.previewScheme)
                             _colorSchemePreviewDialog.open()
                         }
+                    }
+
+                    ToolButton {
+                        id: _colorSchemeDelete
+                        icon.name: "edit-delete"
+                        display: ToolButton.IconOnly
+                        text: i18n("Delete")
+                        readonly property string themeKey: kde && _colorSchemeCombo.currentIndex >= 0
+                            ? "color:" + _colorSchemeCombo.currentText : ""
+                        enabled: _colorSchemeCombo.enabled && kde && kde.userThemes.indexOf(themeKey) >= 0
+                        onClicked: root.deleteTheme(kde, themeKey, _colorSchemeCombo.currentText)
                     }
                 }
             }
@@ -1782,6 +1909,19 @@ Maui.ScrollColumn
                 }
             }
 
+            Maui.FlexSectionItem {
+                Layout.fillWidth: true
+                flat: true
+                label1.text: i18n("Add cursor theme")
+                label2.text: i18n("Move a theme folder or install a theme from an archive.")
+                label2.wrapMode: Text.WordWrap
+                Button {
+                    text: i18n("Choose")
+                    enabled: !!root.kde && !themeChooser.installing
+                    onClicked: themeChooser.choose("cursor")
+                }
+            }
+
             Maui.SectionItem
             {
                 Layout.fillWidth: true
@@ -1817,7 +1957,7 @@ Maui.ScrollColumn
                     }
                     Layout.fillWidth: responsiveNarrow
                     Layout.minimumWidth: responsiveNarrow ? 0 : -1
-                    Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 18
+                    Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 18 + _cursorThemeDelete.implicitWidth + spacing
                     spacing: Maui.Style.space.small
 
                     ComboBox
@@ -1826,11 +1966,18 @@ Maui.ScrollColumn
                         id: _cursorThemeCombo
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
-                        Layout.preferredWidth: Maui.Style.units.gridUnit * 16
+                        Layout.maximumWidth: parent.responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 13
+                        Layout.preferredWidth: Maui.Style.units.gridUnit * 13
                         model: kde ? kde.cursorThemes : []
                         currentIndex: kde ? indexForString(kde.cursorThemeIds, stagedCursorTheme) : -1
                         enabled: kde !== null
                         onActivated: root.stagedCursorTheme = kde.cursorThemeIds[currentIndex]
+                    }
+
+                    ToolSeparator {
+                        Layout.alignment: Qt.AlignVCenter
+                        topPadding: root.Window.window?.toolbarSeparatorPadding ?? Maui.Style.defaultPadding
+                        bottomPadding: topPadding
                     }
 
                     ToolButton
@@ -1844,6 +1991,17 @@ Maui.ScrollColumn
                             _cursorThemePreviewDialog.previewImages = kde.cursorThemePreviewImages(_cursorThemePreviewDialog.previewTheme)
                             _cursorThemePreviewDialog.open()
                         }
+                    }
+
+                    ToolButton {
+                        id: _cursorThemeDelete
+                        icon.name: "edit-delete"
+                        display: ToolButton.IconOnly
+                        text: i18n("Delete")
+                        readonly property string themeKey: kde && _cursorThemeCombo.currentIndex >= 0
+                            ? "cursor:" + kde.cursorThemeIds[_cursorThemeCombo.currentIndex] : ""
+                        enabled: _cursorThemeCombo.enabled && kde && kde.userThemes.indexOf(themeKey) >= 0
+                        onClicked: root.deleteTheme(kde, themeKey, _cursorThemeCombo.currentText)
                     }
                 }
             }
@@ -1914,6 +2072,19 @@ Maui.ScrollColumn
                 text1: i18n("Fonts")
                 text2: i18n("Configure the fonts.")
                 label2.wrapMode: Text.Wrap
+            }
+
+            Maui.FlexSectionItem {
+                Layout.fillWidth: true
+                flat: true
+                label1.text: i18n("Add fonts")
+                label2.text: i18n("Move font files from a folder or install them from an archive.")
+                label2.wrapMode: Text.WordWrap
+                Button {
+                    text: i18n("Choose")
+                    enabled: !!root.kde && !themeChooser.installing
+                    onClicked: themeChooser.choose("font")
+                }
             }
 
             Maui.SectionItem
@@ -2290,6 +2461,19 @@ Maui.ScrollColumn
                 label2.wrapMode: Text.Wrap
             }
 
+            Maui.FlexSectionItem {
+                Layout.fillWidth: true
+                flat: true
+                label1.text: i18n("Add GTK theme")
+                label2.text: i18n("Move a theme folder or install a theme from an archive.")
+                label2.wrapMode: Text.WordWrap
+                Button {
+                    text: i18n("Choose")
+                    enabled: !!root.kde && !themeChooser.installing
+                    onClicked: themeChooser.choose("gtk")
+                }
+            }
+
             Maui.SectionItem
             {
                 Layout.fillWidth: true
@@ -2325,7 +2509,7 @@ Maui.ScrollColumn
 
                     Layout.fillWidth: responsiveNarrow
                     Layout.minimumWidth: responsiveNarrow ? 0 : -1
-                    Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 16
+                    Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 16 + _gtkThemeDelete.implicitWidth + spacing
                     spacing: Maui.Style.space.small
 
                     ComboBox
@@ -2356,6 +2540,17 @@ Maui.ScrollColumn
                                 : i18n("No GTK preview could be rendered. Build the GTK preview helper and ensure the selected toolkit is installed.")
                             _gtkThemePreviewDialog.open()
                         }
+                    }
+
+                    ToolButton {
+                        id: _gtkThemeDelete
+                        icon.name: "edit-delete"
+                        display: ToolButton.IconOnly
+                        text: i18n("Delete")
+                        readonly property string themeKey: gtk && _gtkThemeCombo.currentIndex >= 0
+                            ? "gtk:" + gtk.themeIds[_gtkThemeCombo.currentIndex] : ""
+                        enabled: _gtkThemeCombo.enabled && gtk && gtk.userThemes.indexOf(themeKey) >= 0
+                        onClicked: root.deleteTheme(gtk, themeKey, _gtkThemeCombo.currentText)
                     }
                 }
             }
@@ -2394,7 +2589,7 @@ Maui.ScrollColumn
 
                     Layout.fillWidth: responsiveNarrow
                     Layout.minimumWidth: responsiveNarrow ? 0 : -1
-                    Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 16
+                    Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 16 + _gtkIconThemeDelete.implicitWidth + spacing
                     spacing: Maui.Style.space.small
 
                     ComboBox
@@ -2422,6 +2617,17 @@ Maui.ScrollColumn
                             _iconThemePreviewDialog.previewIcons = kde.iconThemePreviewIcons(_iconThemePreviewDialog.previewTheme)
                             _iconThemePreviewDialog.open()
                         }
+                    }
+
+                    ToolButton {
+                        id: _gtkIconThemeDelete
+                        icon.name: "edit-delete"
+                        display: ToolButton.IconOnly
+                        text: i18n("Delete")
+                        readonly property string themeKey: gtk && _gtkIconThemeCombo.currentIndex >= 0
+                            ? "icon:" + gtk.iconThemeIds[_gtkIconThemeCombo.currentIndex] : ""
+                        enabled: _gtkIconThemeCombo.enabled && gtk && gtk.userThemes.indexOf(themeKey) >= 0
+                        onClicked: root.deleteTheme(gtk, themeKey, _gtkIconThemeCombo.currentText)
                     }
                 }
             }
@@ -2460,7 +2666,7 @@ Maui.ScrollColumn
 
                     Layout.fillWidth: responsiveNarrow
                     Layout.minimumWidth: responsiveNarrow ? 0 : -1
-                    Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 16
+                    Layout.maximumWidth: responsiveNarrow ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 16 + _gtkCursorThemeDelete.implicitWidth + spacing
                     spacing: Maui.Style.space.small
 
                     ComboBox
@@ -2488,6 +2694,17 @@ Maui.ScrollColumn
                             _cursorThemePreviewDialog.previewImages = kde.cursorThemePreviewImages(_cursorThemePreviewDialog.previewTheme)
                             _cursorThemePreviewDialog.open()
                         }
+                    }
+
+                    ToolButton {
+                        id: _gtkCursorThemeDelete
+                        icon.name: "edit-delete"
+                        display: ToolButton.IconOnly
+                        text: i18n("Delete")
+                        readonly property string themeKey: gtk && _gtkCursorThemeCombo.currentIndex >= 0
+                            ? "cursor:" + gtk.cursorThemeIds[_gtkCursorThemeCombo.currentIndex] : ""
+                        enabled: _gtkCursorThemeCombo.enabled && gtk && gtk.userThemes.indexOf(themeKey) >= 0
+                        onClicked: root.deleteTheme(gtk, themeKey, _gtkCursorThemeCombo.currentText)
                     }
                 }
             }
@@ -3357,6 +3574,7 @@ Maui.ScrollColumn
                 Maui.FontPicker
                 {
                     id: _settingsFontPicker
+                    showStyle: false
                     Layout.fillWidth: true
                     Component.onCompleted: {
                         for (const row of contentItem.children) {
@@ -3381,7 +3599,6 @@ Maui.ScrollColumn
                 standardButtons: Dialog.Cancel | Dialog.Apply
                 property Action dialogCancelAction: Action { text: i18n("Cancel"); onTriggered: _fontSettingsDialog.close() }
                 property Action dialogApplyAction: Action { text: i18n("Accept"); onTriggered: _fontSettingsDialog.accept() }
-                showStyle: false
                 mfont: root.fontDialogFont
 
                 onAccepted:

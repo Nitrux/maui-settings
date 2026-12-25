@@ -232,7 +232,7 @@ QStringList iconLocations()
     return locations;
 }
 
-void appendOptions(const QStringList &locations, bool cursor, QStringList &labels, QStringList &ids)
+void appendOptions(const QStringList &locations, UserThemeFiles &userThemes, bool cursor, QStringList &labels, QStringList &ids)
 {
     QSet<QString> seen;
     for (const QString &location : locations)
@@ -248,6 +248,7 @@ void appendOptions(const QStringList &locations, bool cursor, QStringList &label
                 continue;
 
             seen.insert(entry.fileName());
+            userThemes.record((cursor ? "cursor:" : "icon:") + entry.fileName(), entry);
             const QVariantMap option = themeOption(path);
             labels.append(option.value(QStringLiteral("label")).toString());
             ids.append(option.value(QStringLiteral("id")).toString());
@@ -418,6 +419,7 @@ void GtkSettingsInfo::scanThemes()
                 continue;
 
             seen.insert(entry.fileName());
+            m_userThemes.record("gtk:" + entry.fileName(), entry);
             const QVariantMap option = themeOption(entry.absoluteFilePath());
             m_themes.append(option.value(QStringLiteral("label")).toString());
             m_themeIds.append(option.value(QStringLiteral("id")).toString());
@@ -442,11 +444,11 @@ void GtkSettingsInfo::scanIconsAndCursors()
 {
     m_iconThemes.clear();
     m_iconThemeIds.clear();
-    appendOptions(iconLocations(), false, m_iconThemes, m_iconThemeIds);
+    appendOptions(iconLocations(), m_userThemes, false, m_iconThemes, m_iconThemeIds);
 
     m_cursorThemes.clear();
     m_cursorThemeIds.clear();
-    appendOptions(iconLocations(), true, m_cursorThemes, m_cursorThemeIds);
+    appendOptions(iconLocations(), m_userThemes, true, m_cursorThemes, m_cursorThemeIds);
 }
 
 void GtkSettingsInfo::load()
@@ -479,6 +481,7 @@ void GtkSettingsInfo::load()
     m_fontRgbaOrder = gsettingsValue(QStringLiteral("org.gnome.desktop.interface"), QStringLiteral("font-rgba-order"), QStringLiteral("rgb"));
     m_textScalingFactor = gsettingsValue(QStringLiteral("org.gnome.desktop.interface"), QStringLiteral("text-scaling-factor"), QStringLiteral("1.0")).toDouble();
 
+    m_userThemes.clear();
     scanThemes();
     scanIconsAndCursors();
     setChanged();

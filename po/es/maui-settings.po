@@ -6405,7 +6405,7 @@ msgstr ""
 # "contextual:88b32f3cdc46f07c1ff4bbae34b556972b9d0f0f9757a70439a387b2a9c5d0e5"]]
 #: src/views/sidebar/connectivity/BluetoothPage.qml:636
 msgid "Pair with a nearby device to see it here."
-msgstr "Conecte-se a un dispositivo cercano para verlo aquí."
+msgstr "Empareje un dispositivo cercano para verlo aquí."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -10414,3 +10414,103 @@ msgstr "Seleccione la partición que desea configurar."
 #: src/views/sidebar/general/SystemPage.qml:1102
 msgid "Set the maximum percentage of this partition that the Trash can use."
 msgstr "Establezca el porcentaje máximo de esta partición que puede ocupar la papelera."
+
+#: src/views/sidebar/appearance/ThemePage.qml:1578
+msgid "Add icon theme"
+msgstr "Añadir tema de iconos"
+
+#: src/views/sidebar/appearance/ThemePage.qml:1860
+msgid "Add cursor theme"
+msgstr "Añadir tema del cursor"
+
+#: src/views/sidebar/appearance/ThemePage.qml:2401
+msgid "Add GTK theme"
+msgstr "Añadir tema GTK"
+
+#: src/views/sidebar/appearance/ThemePage.qml:2014
+msgid "Add fonts"
+msgstr "Añadir fuentes"
+
+#: src/views/sidebar/appearance/ThemePage.qml:1579 src/views/sidebar/appearance/ThemePage.qml:1861 src/views/sidebar/appearance/ThemePage.qml:2402
+msgid "Move a theme folder or install a theme from an archive."
+msgstr "Mueva la carpeta de un tema o instale un tema desde un archivo comprimido."
+
+#: src/views/sidebar/appearance/ThemePage.qml:2015
+msgid "Move font files from a folder or install them from an archive."
+msgstr "Mueva archivos de fuentes desde una carpeta o instálelos desde un archivo comprimido."
+
+#: src/views/sidebar/appearance/ThemePage.qml:617
+msgid "Installation failed"
+msgstr "Error de instalación"
+
+#: src/views/sidebar/appearance/ThemePage.qml:618
+msgid "Check the selected files and make sure the destination does not already exist."
+msgstr "Revise los archivos seleccionados y compruebe que el destino no exista."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:102
+msgid "Family"
+msgstr "Familia"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:103
+msgid "Pick the font family."
+msgstr "Seleccione la familia tipográfica."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:126
+msgid "Style"
+msgstr "Estilo"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:127
+msgid "Font style."
+msgstr "Estilo de la fuente."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:146
+msgid "Size"
+msgstr "Tamaño"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:147
+msgid "Font size from recommended values."
+msgstr "Seleccione uno de los tamaños de fuente recomendados."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:166
+msgid "Monospaced Fonts"
+msgstr "Fuentes monoespaciadas"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:167
+msgid "Display only monospaced fonts."
+msgstr "Mostrar solo fuentes monoespaciadas."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:178
+msgid "Preview"
+msgstr "Vista previa"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:179
+msgid "Test the font."
+msgstr "Pruebe la fuente."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:186
+msgid "The Quick Brown Fox Jumps Over The Lazy Dog"
+msgstr "El veloz murciélago hindú comía feliz cardillo y kiwi."
+
+#: src/views/sidebar/appearance/ThemePage.qml:623
+msgid "Could not move %1 to the Trash."
+msgstr "No se pudo mover %1 a la papelera."
+
+#: src/views/sidebar/appearance/ThemePage.qml:627
+msgid "Installation successful"
+msgstr "Instalación correcta"
+
+#: src/views/sidebar/appearance/ThemePage.qml:628
+msgid "Fonts installed."
+msgstr "Se instalaron las fuentes."
+
+#: src/views/sidebar/appearance/ThemePage.qml:628
+msgid "Theme installed."
+msgstr "Se instaló el tema."
+
+#: src/views/sidebar/appearance/ThemePage.qml:639
+msgid "Theme removed"
+msgstr "Tema eliminado"
+
+#: src/views/sidebar/appearance/ThemePage.qml:639
+msgid "Moved %1 to the Trash."
+msgstr "Se movió %1 a la papelera."

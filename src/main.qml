@@ -10,6 +10,7 @@ import "views"
 Maui.ApplicationWindow
 {
     id: root
+    readonly property real toolbarSeparatorPadding: _sidebarSeparator.topPadding
     title: root.sectionTitle(root.currentSection)
     color: "transparent"
     background: null
@@ -332,6 +333,7 @@ Maui.ApplicationWindow
 
                 ToolSeparator
                 {
+                    id: _sidebarSeparator
                     visible: _sidebarToggleLoader.active
                     topPadding: 10
                     bottomPadding: 10

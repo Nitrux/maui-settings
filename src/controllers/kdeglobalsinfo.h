@@ -1,6 +1,9 @@
 #pragma once
 
+#include "userthemefiles.h"
+
 #include <QObject>
+#include <QUrl>
 #include <QColor>
 #include <QFont>
 #include <QImage>
@@ -12,6 +15,7 @@
 class KdeGlobalsInfo : public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(QStringList userThemes READ userThemes NOTIFY settingsChanged)
     Q_PROPERTY(QString configPath READ configPath CONSTANT)
     Q_PROPERTY(QString widgetStyle READ widgetStyle WRITE setWidgetStyle NOTIFY settingsChanged)
     Q_PROPERTY(QString colorScheme READ colorScheme WRITE setColorScheme NOTIFY settingsChanged)
@@ -79,7 +83,10 @@ public:
     void setSingleClick(bool value);
     void setShowIconsInMenus(bool value);
 
+    QStringList userThemes() const { return m_userThemes.keys(); }
+    Q_INVOKABLE bool trashTheme(const QString &key) const { return m_userThemes.moveToTrash(key); }
     Q_INVOKABLE void reload();
+    Q_INVOKABLE void importTheme(const QUrl &url, const QString &kind);
     Q_INVOKABLE bool save();
     Q_INVOKABLE QVariantMap defaultSettings() const;
     Q_INVOKABLE void synchronizeGreeter();
@@ -95,12 +102,14 @@ public:
     Q_INVOKABLE QVariantList cursorThemePreviewImages(const QString &theme) const;
 
 Q_SIGNALS:
+    void themeImported(bool success);
     void settingsChanged();
 
 private:
+    UserThemeFiles m_userThemes;
     void load();
     void setChanged();
-    QStringList scanColorSchemes() const;
+    QStringList scanColorSchemes();
     QStringList scanWidgetStyles() const;
     QVariantList scanIconThemes() const;
     QVariantList scanCursorThemes() const;

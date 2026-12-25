@@ -10420,3 +10420,103 @@ msgstr "Choisissez la partition à configurer."
 #: src/views/sidebar/general/SystemPage.qml:1102
 msgid "Set the maximum percentage of this partition that the Trash can use."
 msgstr "Définissez le pourcentage maximal de cette partition que la corbeille peut utiliser."
+
+#: src/views/sidebar/appearance/ThemePage.qml:1578
+msgid "Add icon theme"
+msgstr "Ajouter un thème d’icônes"
+
+#: src/views/sidebar/appearance/ThemePage.qml:1860
+msgid "Add cursor theme"
+msgstr "Ajouter un thème de curseur"
+
+#: src/views/sidebar/appearance/ThemePage.qml:2401
+msgid "Add GTK theme"
+msgstr "Ajouter un thème GTK"
+
+#: src/views/sidebar/appearance/ThemePage.qml:2014
+msgid "Add fonts"
+msgstr "Ajouter des polices"
+
+#: src/views/sidebar/appearance/ThemePage.qml:1579 src/views/sidebar/appearance/ThemePage.qml:1861 src/views/sidebar/appearance/ThemePage.qml:2402
+msgid "Move a theme folder or install a theme from an archive."
+msgstr "Déplacez le dossier d’un thème ou installez un thème depuis une archive."
+
+#: src/views/sidebar/appearance/ThemePage.qml:2015
+msgid "Move font files from a folder or install them from an archive."
+msgstr "Déplacez les fichiers de polices depuis un dossier ou installez-les depuis une archive."
+
+#: src/views/sidebar/appearance/ThemePage.qml:617
+msgid "Installation failed"
+msgstr "Échec de l’installation"
+
+#: src/views/sidebar/appearance/ThemePage.qml:618
+msgid "Check the selected files and make sure the destination does not already exist."
+msgstr "Vérifiez les fichiers sélectionnés et assurez-vous que la destination n’existe pas déjà."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:102
+msgid "Family"
+msgstr "Famille"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:103
+msgid "Pick the font family."
+msgstr "Choisissez la famille de polices."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:126
+msgid "Style"
+msgstr "Style"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:127
+msgid "Font style."
+msgstr "Style de la police."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:146
+msgid "Size"
+msgstr "Taille"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:147
+msgid "Font size from recommended values."
+msgstr "Choisissez une taille de police parmi les valeurs recommandées."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:166
+msgid "Monospaced Fonts"
+msgstr "Polices à chasse fixe"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:167
+msgid "Display only monospaced fonts."
+msgstr "Afficher uniquement les polices à chasse fixe."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:178
+msgid "Preview"
+msgstr "Aperçu"
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:179
+msgid "Test the font."
+msgstr "Essayez la police."
+
+#: ../mauikit-src/src/controls.6/FontPicker.qml:186
+msgid "The Quick Brown Fox Jumps Over The Lazy Dog"
+msgstr "Portez ce vieux whisky au juge blond qui fume."
+
+#: src/views/sidebar/appearance/ThemePage.qml:623
+msgid "Could not move %1 to the Trash."
+msgstr "Impossible de déplacer %1 vers la corbeille."
+
+#: src/views/sidebar/appearance/ThemePage.qml:627
+msgid "Installation successful"
+msgstr "Installation réussie"
+
+#: src/views/sidebar/appearance/ThemePage.qml:628
+msgid "Fonts installed."
+msgstr "Polices installées."
+
+#: src/views/sidebar/appearance/ThemePage.qml:628
+msgid "Theme installed."
+msgstr "Thème installé."
+
+#: src/views/sidebar/appearance/ThemePage.qml:639
+msgid "Theme removed"
+msgstr "Thème supprimé"
+
+#: src/views/sidebar/appearance/ThemePage.qml:639
+msgid "Moved %1 to the Trash."
+msgstr "%1 a été déplacé vers la corbeille."

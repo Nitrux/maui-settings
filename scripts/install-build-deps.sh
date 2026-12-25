@@ -37,6 +37,7 @@ $APT_COMMAND install -y --no-install-recommends \
     gnupg2 \
     libgtk-3-dev \
     libgtk-4-dev \
+    libarchive-dev \
     libkf6auth-dev \
     libkf6bluezqt-dev \
     libkf6calendarcore-dev \
