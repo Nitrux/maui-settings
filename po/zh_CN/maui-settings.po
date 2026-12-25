@@ -7854,7 +7854,7 @@ msgstr "指定时间的显示格式。"
 # "contextual:c4291af6d217bbdcbc62cedb5bb49dc5f9371a9aa250b984abe90a838cb9dfa7"]]
 #: src/views/sidebar/appearance/BackgroundPage.qml:766
 msgid "Splash"
-msgstr "启动画面"
+msgstr "欢迎文字"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -7862,7 +7862,7 @@ msgstr "启动画面"
 # "contextual:9799367f3f15914b9d8af0dfc142c839f6dbea0a921d044cab6f43dc0c06b5d2"]]
 #: src/views/sidebar/appearance/BackgroundPage.qml:807
 msgid "Splash offset"
-msgstr "启动画面偏移量"
+msgstr "欢迎文字偏移量"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -7870,7 +7870,7 @@ msgstr "启动画面偏移量"
 # "contextual:fec858c256b002e348a3297c595db3384b8244f07af5671c98648569361ca969"]]
 #: src/views/sidebar/appearance/BackgroundPage.qml:856
 msgid "Splash opacity"
-msgstr "启动界面不透明度"
+msgstr "欢迎文字不透明度"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -7878,7 +7878,7 @@ msgstr "启动界面不透明度"
 # "contextual:d0897b81dc1847a48e109d3d76e14fe9e66d56c08dd2904fd722fa495f189132"]]
 #: src/views/sidebar/appearance/BackgroundPage.qml:859
 msgid "Splash text opacity as a percentage."
-msgstr "splash文本的不透明度以百分比表示。"
+msgstr "以百分比表示欢迎文字的不透明度。"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:

@@ -8068,7 +8068,7 @@ msgstr "Specifiez le format d'affichage de l'heure."
 # "contextual:45194279ef99770ec0dc8b458093be340078dce6821329072590975322e6aa93"]]
 #: src/views/sidebar/appearance/BackgroundPage.qml:766
 msgid "Splash"
-msgstr "Écran d'accueil"
+msgstr "Texte de bienvenue"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -8076,7 +8076,7 @@ msgstr "Écran d'accueil"
 # "contextual:02360f6a7747e931e130a9fb0fc43ad56f3267075704be2120474d387b4a21a9"]]
 #: src/views/sidebar/appearance/BackgroundPage.qml:807
 msgid "Splash offset"
-msgstr "Décalage de l'écran d'accueil"
+msgstr "Décalage du texte de bienvenue"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -8084,7 +8084,7 @@ msgstr "Décalage de l'écran d'accueil"
 # "contextual:823fa3d262c7a0bf3611b47f4075930c405537d9a4e7040a500962e94fad44b2"]]
 #: src/views/sidebar/appearance/BackgroundPage.qml:856
 msgid "Splash opacity"
-msgstr "Opacité de l'écran d'accueil"
+msgstr "Opacité du texte de bienvenue"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -8092,7 +8092,7 @@ msgstr "Opacité de l'écran d'accueil"
 # "contextual:2eac7764380420e38ba33c9c8f72d4c2e39a42aa6837ed35ada1f8c306bc04ae"]]
 #: src/views/sidebar/appearance/BackgroundPage.qml:859
 msgid "Splash text opacity as a percentage."
-msgstr "Opacité du texte de l'écran d'accueil en pourcentage."
+msgstr "Opacité du texte de bienvenue en pourcentage."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:

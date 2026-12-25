@@ -8122,7 +8122,7 @@ msgstr "Geben Sie die Anzeigeformatierung der Zeit an."
 # "contextual:08b3327fee52b7a74da91d50b0f453fb7b2003d26273d97543b251e1fbd42aa1"]]
 #: src/views/sidebar/appearance/BackgroundPage.qml:766
 msgid "Splash"
-msgstr "Startbildschirm"
+msgstr "Willkommenstext"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -8130,7 +8130,7 @@ msgstr "Startbildschirm"
 # "contextual:6902ca85fc301f4c6147c80bca3f51d4b7b134935aa6dbcd6313438bb463ff96"]]
 #: src/views/sidebar/appearance/BackgroundPage.qml:807
 msgid "Splash offset"
-msgstr "Sprungausrichtung"
+msgstr "Versatz des Willkommenstextes"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -8138,7 +8138,7 @@ msgstr "Sprungausrichtung"
 # "contextual:c092be46d9d1956ea3214d9b20985f37ec8956bb38039cb350b8e1f338b02c11"]]
 #: src/views/sidebar/appearance/BackgroundPage.qml:856
 msgid "Splash opacity"
-msgstr "Sichtbarkeitsgrad des Splash-Bildes"
+msgstr "Deckkraft des Willkommenstextes"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -8146,7 +8146,7 @@ msgstr "Sichtbarkeitsgrad des Splash-Bildes"
 # "contextual:b8ec34476941f5f524c784a0a5b7b864d9c23d7711ac85d3c45b1eaa4ccbddf1"]]
 #: src/views/sidebar/appearance/BackgroundPage.qml:859
 msgid "Splash text opacity as a percentage."
-msgstr "Die Transparenz des Splash-Bildes als Prozentsatz."
+msgstr "Deckkraft des Willkommenstextes in Prozent."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
