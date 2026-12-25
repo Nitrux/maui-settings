@@ -4966,7 +4966,7 @@ msgstr "Linker Mittelfinger"
 # TolkTolk records:
 # [["bb3cfb4de150dccbfb0956b3ed4da7accd8e224cb92a2d3794b6cb1ac002de57",
 # "contextual:9447c9d80df63966ef4b7ea6167e5155a9f26158f171095ee0c67c0f6dec2b63"]]
-#: src/views/sidebar/general/SystemPage.qml:1097
+#: src/views/sidebar/general/SystemPage.qml:1101
 msgid "Left ring finger"
 msgstr "Linker Ringfinger"
 
@@ -10450,3 +10450,35 @@ msgstr "Lautstärke für %1"
 #: src/views/sidebar/hardware_sound/AudioPage.qml:386
 msgid "Could not switch the Bluetooth codec for %1."
 msgstr "Der Bluetooth-Codec für %1 konnte nicht geändert werden."
+
+#: src/views/sidebar/general/SystemPage.qml:1044
+msgid "Miscellaneous Settings"
+msgstr "Sonstige Einstellungen"
+
+#: src/views/sidebar/general/SystemPage.qml:1045
+msgid "Set the maximum percentage of each drive that your Trash can use."
+msgstr "Legen Sie fest, wie viel Prozent jedes Laufwerks der Papierkorb höchstens belegen darf."
+
+#: src/views/sidebar/general/SystemPage.qml:1050 src/views/sidebar/general/SystemPage.qml:1066 src/views/sidebar/general/SystemPage.qml:1101
+msgid "Trash limit"
+msgstr "Papierkorblimit"
+
+#: src/views/sidebar/general/SystemPage.qml:1052
+msgid "Choose a partition and adjust its Trash limit."
+msgstr "Wählen Sie eine Partition und passen Sie das Papierkorblimit an."
+
+#: src/views/sidebar/general/SystemPage.qml:1083
+msgid "Partition"
+msgstr "Partition"
+
+#: src/views/sidebar/general/SystemPage.qml:1051
+msgid "Could not save the Trash limit."
+msgstr "Das Papierkorblimit konnte nicht gespeichert werden."
+
+#: src/views/sidebar/general/SystemPage.qml:1084
+msgid "Choose the partition to configure."
+msgstr "Wählen Sie die einzurichtende Partition aus."
+
+#: src/views/sidebar/general/SystemPage.qml:1102
+msgid "Set the maximum percentage of this partition that the Trash can use."
+msgstr "Legen Sie fest, wie viel Prozent dieser Partition der Papierkorb höchstens belegen darf."

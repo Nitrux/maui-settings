@@ -42,6 +42,8 @@ public:
     void setAutomaticLocation(bool enabled);
 
     Q_INVOKABLE void initialize();
+    Q_INVOKABLE void loadTrashLocations();
+    Q_INVOKABLE bool setTrashLimit(const QString &path, int percent);
 
     Q_INVOKABLE void setTimezone(const QString &timezone);
     Q_INVOKABLE void setLocale(const QString &locale);
@@ -62,6 +64,7 @@ public:
     Q_INVOKABLE void lookupTimezoneByLocation();
 
 Q_SIGNALS:
+    void trashLocationsLoaded(const QVariantList &locations);
     void timezoneChanged();
     void timezonesChanged();
     void localeChanged();

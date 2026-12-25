@@ -46,8 +46,13 @@ Maui.ScrollColumn
     readonly property string selectedDateTime: Qt.formatDate(selectedDate, "yyyy-MM-dd")
         + "T" + ("0" + selectedHour).slice(-2)
         + ":" + ("0" + selectedMinute).slice(-2) + ":00"
+    property var trashLocations: []
+    property var savedLimits: []
+    property var selectedLimits: []
+    property bool trashSaveFailed: false
     readonly property bool saveAvailable: root.manager && !root.manager.busy
-        && (root.selectedHostName !== root.savedHostName
+        && (root.selectedLimits.some((value, index) => value !== root.savedLimits[index])
+            || root.selectedHostName !== root.savedHostName
             || (!automaticTimezoneSwitch.checked && root.selectedDateTime !== root.savedDateTime))
 
     property string timezoneFilter: ""
@@ -64,11 +69,27 @@ Maui.ScrollColumn
         root.savedDateTime = root.selectedDateTime
         root.selectedHostName = root.manager ? root.manager.hostName : ""
         root.savedHostName = root.selectedHostName
+        root.selectedLimits = root.savedLimits.slice()
+        root.trashSaveFailed = false
     }
 
     function saveSettings()
     {
         if (!root.saveAvailable)
+            return false
+
+        const saved = root.savedLimits.slice()
+        root.trashSaveFailed = false
+        for (let i = 0; i < saved.length; ++i) {
+            if (saved[i] === root.selectedLimits[i])
+                continue
+            if (root.manager.setTrashLimit(root.trashLocations[i].path, root.selectedLimits[i]))
+                saved[i] = root.selectedLimits[i]
+            else
+                root.trashSaveFailed = true
+        }
+        root.savedLimits = saved
+        if (root.trashSaveFailed)
             return false
 
         if (root.selectedHostName !== root.savedHostName)
@@ -81,6 +102,12 @@ Maui.ScrollColumn
     Connections
     {
         target: root.manager
+
+        function onTrashLocationsLoaded(locations) {
+            root.trashLocations = locations
+            root.savedLimits = locations.map(location => location.percent)
+            root.selectedLimits = root.savedLimits.slice()
+        }
 
         function onOperationSucceeded(message)
         {
@@ -328,8 +355,10 @@ Maui.ScrollColumn
     }
 
     Component.onCompleted: {
-        if (root.manager)
+        if (root.manager) {
             root.manager.initialize()
+            root.manager.loadTrashLocations()
+        }
         root.reloadSettings()
     }
 
@@ -995,6 +1024,102 @@ Maui.ScrollColumn
                 }
             }
 
+        }
+    }
+
+    Rectangle {
+        Layout.fillWidth: true
+        color: Maui.Theme.alternateBackgroundColor
+        radius: Maui.Style.radiusV
+        implicitHeight: miscellaneousLayout.implicitHeight + Maui.Style.contentMargins * 2
+
+        ColumnLayout {
+            id: miscellaneousLayout
+            anchors.fill: parent
+            anchors.margins: Maui.Style.contentMargins
+            spacing: Maui.Style.space.small
+
+            Maui.SectionHeader {
+                Layout.fillWidth: true
+                text1: i18n("Miscellaneous Settings")
+                text2: i18n("Set the maximum percentage of each drive that your Trash can use.")
+            }
+
+            Maui.FlexSectionItem {
+                Layout.fillWidth: true
+                label1.text: i18n("Trash limit")
+                label2.text: root.trashSaveFailed ? i18n("Could not save the Trash limit.")
+                                                : i18n("Choose a partition and adjust its Trash limit.")
+                label2.wrapMode: Text.WordWrap
+
+                Button {
+                    text: i18n("Configure")
+                    enabled: root.trashLocations.length > 0
+                    onClicked: trashDialog.open()
+                }
+            }
+        }
+    }
+
+    Maui.InfoDialog {
+        id: trashDialog
+        title: i18n("Trash limit")
+        modal: true
+        standardButtons: Dialog.Cancel | Dialog.Ok
+        property var draft: []
+
+        Component.onCompleted: {
+            standardButton(Dialog.Ok).text = i18n("Accept")
+            standardButton(Dialog.Cancel).text = i18n("Cancel")
+        }
+        onAboutToShow: draft = root.selectedLimits.slice()
+        onAccepted: root.selectedLimits = draft.slice()
+
+        Maui.FlexSectionItem {
+            Layout.fillWidth: true
+            wide: false
+            flat: true
+            horizontalPadding: 0
+            label1.text: i18n("Partition")
+            label2.text: i18n("Choose the partition to configure.")
+            label2.wrapMode: Text.WordWrap
+
+            ComboBox {
+                id: trashPartition
+                popup.enter: Transition {
+                    PropertyAction { property: "scale"; value: 1 }
+                    NumberAnimation {
+                        property: "opacity"
+                        from: 0
+                        to: 1
+                        duration: Maui.Style.enableEffects ? Maui.Style.units.shortDuration : 0
+                    }
+                }
+                Layout.fillWidth: true
+                model: Array.from(root.trashLocations, location => location.label)
+                popupScrollBar: true
+            }
+        }
+
+        Maui.FlexSectionItem {
+            Layout.fillWidth: true
+            wide: false
+            flat: true
+            horizontalPadding: 0
+            label1.text: i18n("Trash limit") + " (" + Math.round(trashSlider.value) + "%)"
+            label2.text: i18n("Set the maximum percentage of this partition that the Trash can use.")
+            label2.wrapMode: Text.WordWrap
+
+            Slider {
+                id: trashSlider
+                Layout.fillWidth: true
+                from: 1
+                to: 100
+                stepSize: 1
+                snapMode: Slider.SnapAlways
+                value: trashDialog.draft[trashPartition.currentIndex] ?? from
+                onMoved: trashDialog.draft[trashPartition.currentIndex] = Math.round(value)
+            }
         }
     }
 

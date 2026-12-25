@@ -4929,7 +4929,7 @@ msgstr "Izquierdo medio"
 # TolkTolk records:
 # [["a60c6dd9887f83a95a41e6f18caa553b83a77f066b1275d81a3d7ab912eeb493",
 # "contextual:be6d370533c2de527daabc1d290e1fdbca6963ba0fe1f4357f020c167764e6a1"]]
-#: src/views/sidebar/general/SystemPage.qml:1097
+#: src/views/sidebar/general/SystemPage.qml:1101
 msgid "Left ring finger"
 msgstr "Dedo anular izquierdo"
 
@@ -10384,3 +10384,35 @@ msgstr "Volumen de %1"
 #: src/views/sidebar/hardware_sound/AudioPage.qml:386
 msgid "Could not switch the Bluetooth codec for %1."
 msgstr "No se pudo cambiar el códec Bluetooth de %1."
+
+#: src/views/sidebar/general/SystemPage.qml:1044
+msgid "Miscellaneous Settings"
+msgstr "Ajustes varios"
+
+#: src/views/sidebar/general/SystemPage.qml:1045
+msgid "Set the maximum percentage of each drive that your Trash can use."
+msgstr "Establezca el porcentaje máximo de cada unidad que puede ocupar la papelera."
+
+#: src/views/sidebar/general/SystemPage.qml:1050 src/views/sidebar/general/SystemPage.qml:1066 src/views/sidebar/general/SystemPage.qml:1101
+msgid "Trash limit"
+msgstr "Límite de la papelera"
+
+#: src/views/sidebar/general/SystemPage.qml:1052
+msgid "Choose a partition and adjust its Trash limit."
+msgstr "Seleccione una partición y ajuste el límite de la papelera."
+
+#: src/views/sidebar/general/SystemPage.qml:1083
+msgid "Partition"
+msgstr "Partición"
+
+#: src/views/sidebar/general/SystemPage.qml:1051
+msgid "Could not save the Trash limit."
+msgstr "No se pudo guardar el límite de la papelera."
+
+#: src/views/sidebar/general/SystemPage.qml:1084
+msgid "Choose the partition to configure."
+msgstr "Seleccione la partición que desea configurar."
+
+#: src/views/sidebar/general/SystemPage.qml:1102
+msgid "Set the maximum percentage of this partition that the Trash can use."
+msgstr "Establezca el porcentaje máximo de esta partición que puede ocupar la papelera."

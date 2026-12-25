@@ -25,7 +25,14 @@ extern "C" {
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QRegularExpression>
+#include <QStandardPaths>
+#include <QStorageInfo>
+#include <QFutureWatcher>
+#include <QtConcurrentRun>
 #include <QSysInfo>
+#include <sys/stat.h>
+#include <KConfig>
+#include <KConfigGroup>
 #include <algorithm>
 #include <QUrl>
 #include <pwd.h>
@@ -58,6 +65,72 @@ SystemManager::SystemManager(QObject *parent)
     : QObject(parent)
     , m_network(new QNetworkAccessManager(this))
 {
+}
+
+static QVariantList readTrashLocations()
+{
+    const KConfig config(QStringLiteral("ktrashrc"));
+    QVariantList locations;
+    const auto addLocation = [&](const QString &path, const QString &label) {
+        const auto group = config.group(path);
+        locations.append(QVariantMap{{"path", path}, {"label", label},
+                                     {"percent", group.readEntry("Percent", 10.0)}});
+    };
+
+    const QString data = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
+    const QStorageInfo home(data);
+    const QString uid = QString::number(getuid());
+    const auto volumes = QStorageInfo::mountedVolumes();
+    for (const auto &volume : volumes) {
+        const QString root = volume.rootPath();
+        if (root != "/home" && root != "/var/lib" && !root.startsWith("/media/"))
+            continue;
+        if (!volume.isReady() || volume.isReadOnly() || !volume.device().startsWith("/dev/")
+            || !QFileInfo(root).isDir() || volume.name().isEmpty())
+            continue;
+
+        if (volume.device() == home.device()) {
+            if (root == home.rootPath())
+                addLocation(data + "/Trash", volume.name());
+            continue;
+        }
+
+        // KIO prefers a shared sticky Trash directory over .Trash-<uid>.
+        const QDir mount(root);
+        const QString shared = mount.filePath(".Trash");
+        const QString personal = shared + "/" + uid;
+        struct stat info;
+        const QByteArray encoded = QFile::encodeName(shared);
+        const QFileInfo userDir(personal);
+        const bool useShared = lstat(encoded.constData(), &info) == 0 && S_ISDIR(info.st_mode)
+            && (info.st_mode & S_ISVTX) && access(encoded.constData(), W_OK | X_OK) == 0
+            && !userDir.isSymLink() && (!userDir.exists()
+                || (userDir.isDir() && userDir.isWritable() && userDir.isExecutable()));
+        addLocation(useShared ? personal : mount.filePath(".Trash-" + uid), volume.name());
+    }
+    return locations;
+}
+
+void SystemManager::loadTrashLocations()
+{
+    auto *watcher = new QFutureWatcher<QVariantList>(this);
+    connect(watcher, &QFutureWatcher<QVariantList>::finished, this, [this, watcher]() {
+        Q_EMIT trashLocationsLoaded(watcher->result());
+        watcher->deleteLater();
+    });
+    watcher->setFuture(QtConcurrent::run(&readTrashLocations));
+}
+
+bool SystemManager::setTrashLimit(const QString &path, int percent)
+{
+    if (path.isEmpty() || percent < 1 || percent > 100)
+        return false;
+
+    KConfig config(QStringLiteral("ktrashrc"));
+    auto group = config.group(path);
+    group.writeEntry("UseSizeLimit", true);
+    group.writeEntry("Percent", double(percent));
+    return config.sync();
 }
 
 void SystemManager::initialize()

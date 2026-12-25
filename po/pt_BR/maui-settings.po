@@ -4881,7 +4881,7 @@ msgstr "Médio dedo esquerdo"
 # TolkTolk records:
 # [["1b9ea5f087e6b8ab866ebba7224642dcf40bc621a280fafb086b08b9d54915ac",
 # "contextual:6e1ec25c1f2689b5ecfa9911fc68f8ef80a9a83d85366f5c82dceb838da1135c"]]
-#: src/views/sidebar/general/SystemPage.qml:1097
+#: src/views/sidebar/general/SystemPage.qml:1101
 msgid "Left ring finger"
 msgstr "Dedo anelar esquerdo"
 
@@ -10306,3 +10306,35 @@ msgstr "Volume de %1"
 #: src/views/sidebar/hardware_sound/AudioPage.qml:386
 msgid "Could not switch the Bluetooth codec for %1."
 msgstr "Não foi possível alterar o codec Bluetooth de %1."
+
+#: src/views/sidebar/general/SystemPage.qml:1044
+msgid "Miscellaneous Settings"
+msgstr "Configurações diversas"
+
+#: src/views/sidebar/general/SystemPage.qml:1045
+msgid "Set the maximum percentage of each drive that your Trash can use."
+msgstr "Defina a porcentagem máxima de cada unidade que a lixeira pode ocupar."
+
+#: src/views/sidebar/general/SystemPage.qml:1050 src/views/sidebar/general/SystemPage.qml:1066 src/views/sidebar/general/SystemPage.qml:1101
+msgid "Trash limit"
+msgstr "Limite da lixeira"
+
+#: src/views/sidebar/general/SystemPage.qml:1052
+msgid "Choose a partition and adjust its Trash limit."
+msgstr "Escolha uma partição e ajuste o limite da lixeira."
+
+#: src/views/sidebar/general/SystemPage.qml:1083
+msgid "Partition"
+msgstr "Partição"
+
+#: src/views/sidebar/general/SystemPage.qml:1051
+msgid "Could not save the Trash limit."
+msgstr "Não foi possível salvar o limite da lixeira."
+
+#: src/views/sidebar/general/SystemPage.qml:1084
+msgid "Choose the partition to configure."
+msgstr "Escolha a partição a configurar."
+
+#: src/views/sidebar/general/SystemPage.qml:1102
+msgid "Set the maximum percentage of this partition that the Trash can use."
+msgstr "Defina a porcentagem máxima desta partição que a lixeira pode ocupar."

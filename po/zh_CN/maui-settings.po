@@ -4785,7 +4785,7 @@ msgstr "左中指"
 # TolkTolk records:
 # [["803bce928f68f2e5e623af5fb32fbbeaee7fbb3d91515a0f853fb3222d41bd67",
 # "contextual:ac4c19f34091529da2166242d587858d00b664340a6f2b418b8cda556defa834"]]
-#: src/views/sidebar/general/SystemPage.qml:1097
+#: src/views/sidebar/general/SystemPage.qml:1101
 msgid "Left ring finger"
 msgstr "左无名指"
 
@@ -10140,3 +10140,35 @@ msgstr "%1 的音量"
 #: src/views/sidebar/hardware_sound/AudioPage.qml:386
 msgid "Could not switch the Bluetooth codec for %1."
 msgstr "无法更改 %1 的蓝牙编解码器。"
+
+#: src/views/sidebar/general/SystemPage.qml:1044
+msgid "Miscellaneous Settings"
+msgstr "其他设置"
+
+#: src/views/sidebar/general/SystemPage.qml:1045
+msgid "Set the maximum percentage of each drive that your Trash can use."
+msgstr "设置回收站最多可占用每个驱动器空间的百分比。"
+
+#: src/views/sidebar/general/SystemPage.qml:1050 src/views/sidebar/general/SystemPage.qml:1066 src/views/sidebar/general/SystemPage.qml:1101
+msgid "Trash limit"
+msgstr "回收站容量上限"
+
+#: src/views/sidebar/general/SystemPage.qml:1052
+msgid "Choose a partition and adjust its Trash limit."
+msgstr "选择分区并调整其回收站容量上限。"
+
+#: src/views/sidebar/general/SystemPage.qml:1083
+msgid "Partition"
+msgstr "分区"
+
+#: src/views/sidebar/general/SystemPage.qml:1051
+msgid "Could not save the Trash limit."
+msgstr "无法保存回收站容量上限。"
+
+#: src/views/sidebar/general/SystemPage.qml:1084
+msgid "Choose the partition to configure."
+msgstr "选择要配置的分区。"
+
+#: src/views/sidebar/general/SystemPage.qml:1102
+msgid "Set the maximum percentage of this partition that the Trash can use."
+msgstr "设置回收站最多可占用此分区空间的百分比。"
