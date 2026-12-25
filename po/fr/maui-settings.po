@@ -10350,3 +10350,43 @@ msgstr "Applications où l’appui prolongé est désactivé"
 #: src/controllers/inputmethodscontroller.cpp
 msgid "Long Press behavior"
 msgstr "Comportement de l’appui prolongé"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:385 src/views/sidebar/hardware_sound/AudioPage.qml:407
+msgid "Bluetooth Audio"
+msgstr "Audio Bluetooth"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:408
+msgid "Automatic uses the highest priority audio profile available for each device."
+msgstr "Le mode automatique utilise le profil audio disponible le plus prioritaire pour chaque appareil."
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:425
+msgid "Incoming audio"
+msgstr "Audio entrant"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:425
+msgid "Audio output"
+msgstr "Sortie audio"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:427
+msgid "Codec: %1"
+msgstr "Codec : %1"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:429
+msgid "%1 Hz"
+msgstr "%1 Hz"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:431
+msgid "Codec negotiated automatically"
+msgstr "Codec négocié automatiquement"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:158 src/views/sidebar/hardware_sound/AudioPage.qml:439
+msgid "Preferred codec for %1"
+msgstr "Codec préféré pour %1"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:455
+msgid "Volume for %1"
+msgstr "Volume de %1"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:386
+msgid "Could not switch the Bluetooth codec for %1."
+msgstr "Impossible de changer le codec Bluetooth de %1."

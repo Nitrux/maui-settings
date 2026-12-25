@@ -12,6 +12,7 @@ class AudioController final : public QObject
     Q_OBJECT
     Q_PROPERTY(QVariantList sinks READ sinks NOTIFY sinksChanged)
     Q_PROPERTY(QVariantList sources READ sources NOTIFY sourcesChanged)
+    Q_PROPERTY(QVariantList bluetoothAudio READ bluetoothAudio NOTIFY bluetoothAudioChanged)
     Q_PROPERTY(QVariantList playbackStreams READ playbackStreams NOTIFY playbackStreamsChanged)
     Q_PROPERTY(QVariantList captureStreams READ captureStreams NOTIFY captureStreamsChanged)
     Q_PROPERTY(QStringList hiddenDevices READ hiddenDevices NOTIFY hiddenDevicesChanged)
@@ -21,6 +22,7 @@ public:
 
     QVariantList sinks() const;
     QVariantList sources() const;
+    QVariantList bluetoothAudio() const { return m_bluetoothAudio; }
     QVariantList playbackStreams() const;
     QVariantList captureStreams() const;
     QStringList hiddenDevices() const;
@@ -28,6 +30,7 @@ public:
     Q_INVOKABLE void start();
     Q_INVOKABLE void stop();
     Q_INVOKABLE void refresh();
+    Q_INVOKABLE void setBluetoothCodec(const QString &address, const QString &codec);
     Q_INVOKABLE void setVolume(quint32 index, qreal volume);
     Q_INVOKABLE void setMuted(quint32 index, bool muted);
     Q_INVOKABLE void setSourceMuted(quint32 index, bool muted);
@@ -37,6 +40,8 @@ public:
 Q_SIGNALS:
     void sinksChanged();
     void sourcesChanged();
+    void bluetoothAudioChanged();
+    void bluetoothCodecFailed(const QString &device);
     void playbackStreamsChanged();
     void captureStreamsChanged();
     void hiddenDevicesChanged();
@@ -51,6 +56,7 @@ private:
 
     QVariantList m_sinks;
     QVariantList m_sources;
+    QVariantList m_bluetoothAudio;
     QVariantList m_playbackStreams;
     QVariantList m_captureStreams;
     QStringList m_hiddenDevices;

@@ -10100,3 +10100,43 @@ msgstr "禁用长按的应用程序"
 #: src/controllers/inputmethodscontroller.cpp
 msgid "Long Press behavior"
 msgstr "长按行为"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:385 src/views/sidebar/hardware_sound/AudioPage.qml:407
+msgid "Bluetooth Audio"
+msgstr "蓝牙音频"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:408
+msgid "Automatic uses the highest priority audio profile available for each device."
+msgstr "自动模式会为每台设备使用可用的最高优先级音频配置。"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:425
+msgid "Incoming audio"
+msgstr "传入音频"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:425
+msgid "Audio output"
+msgstr "音频输出"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:427
+msgid "Codec: %1"
+msgstr "编解码器：%1"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:429
+msgid "%1 Hz"
+msgstr "%1 Hz"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:431
+msgid "Codec negotiated automatically"
+msgstr "已自动协商编解码器"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:158 src/views/sidebar/hardware_sound/AudioPage.qml:439
+msgid "Preferred codec for %1"
+msgstr "%1 的首选编解码器"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:455
+msgid "Volume for %1"
+msgstr "%1 的音量"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:386
+msgid "Could not switch the Bluetooth codec for %1."
+msgstr "无法更改 %1 的蓝牙编解码器。"

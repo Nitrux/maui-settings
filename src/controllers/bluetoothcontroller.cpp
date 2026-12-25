@@ -13,6 +13,7 @@
 #include <utility>
 
 #include <QDBusObjectPath>
+#include <QPointer>
 #include <QRandomGenerator>
 #include <QTimer>
 #include <QUuid>
@@ -211,6 +212,8 @@ public:
 
     BluezQt::Manager *manager;
     PairingAgent *agent = nullptr;
+    BluezQt::AdapterPtr scanAdapter;
+    QPointer<BluezQt::PendingCall> scanCall;
     QList<BluetoothEntry> entries;
     int pairedDeviceCount = 0;
     int availableDeviceCount = 0;
@@ -256,6 +259,9 @@ BluetoothController::BluetoothController(QObject *parent)
             watchCall(d->manager->registerAgent(d->agent));
         } else if (!d->manager->isOperational()) {
             d->agentRegistrationRequested = false;
+            d->scanAdapter.clear();
+            d->scanCall.clear();
+            Q_EMIT discoveringChanged();
         }
         Q_EMIT availableChanged();
         rebuild();
@@ -266,13 +272,22 @@ BluetoothController::BluetoothController(QObject *parent)
         Q_EMIT adapterNameChanged();
         rebuild();
     });
-    connect(d->manager, &BluezQt::Manager::adapterRemoved, this, [this] {
+    connect(d->manager, &BluezQt::Manager::adapterRemoved, this, [this](BluezQt::AdapterPtr adapter) {
+        if (d->scanAdapter == adapter) {
+            d->scanAdapter.clear();
+            d->scanCall.clear();
+            Q_EMIT discoveringChanged();
+        }
         Q_EMIT availableChanged();
         Q_EMIT poweredChanged();
         Q_EMIT adapterNameChanged();
         rebuild();
     });
-    connect(d->manager, &BluezQt::Manager::adapterChanged, this, [this] {
+    connect(d->manager, &BluezQt::Manager::adapterChanged, this, [this](BluezQt::AdapterPtr adapter) {
+        if (d->scanAdapter == adapter && !adapter->isPowered()) {
+            d->scanAdapter.clear();
+            d->scanCall.clear();
+        }
         Q_EMIT poweredChanged();
         Q_EMIT discoveringChanged();
         Q_EMIT adapterNameChanged();
@@ -399,24 +414,18 @@ void BluetoothController::setPowered(bool powered)
     clearError();
     if (powered) {
         d->manager->setBluetoothBlocked(false);
+    } else {
+        stopDiscovery();
     }
 
     for (const auto &adapter : d->manager->adapters()) {
-        if (!powered && adapter->isDiscovering()) {
-            watchCall(adapter->stopDiscovery());
-        }
         watchCall(adapter->setPowered(powered));
     }
 }
 
 bool BluetoothController::discovering() const
 {
-    for (const auto &adapter : d->manager->adapters()) {
-        if (adapter->isDiscovering()) {
-            return true;
-        }
-    }
-    return false;
+    return bool(d->scanAdapter);
 }
 
 QString BluetoothController::adapterName() const
@@ -481,13 +490,59 @@ QString BluetoothController::pairingRequestId() const
 
 void BluetoothController::setDiscoveryEnabled(bool enabled)
 {
+    if (!enabled) {
+        stopDiscovery();
+        return;
+    }
+    if (d->scanAdapter || d->scanCall)
+        return;
+
     clearError();
     const auto adapter = d->manager->usableAdapter();
     if (!adapter) {
         setErrorMessage(tr("Turn on a Bluetooth adapter before scanning."));
         return;
     }
-    watchCall(enabled ? adapter->startDiscovery() : adapter->stopDiscovery());
+    d->scanAdapter = adapter;
+    d->scanCall = adapter->startDiscovery();
+    connect(d->scanCall, &BluezQt::PendingCall::finished, this, [this](BluezQt::PendingCall *call) {
+        if (d->scanCall != call)
+            return;
+        d->scanCall.clear();
+        if (call->error())
+            d->scanAdapter.clear();
+    });
+    watchCall(d->scanCall);
+    Q_EMIT discoveringChanged();
+}
+
+void BluetoothController::stopDiscovery(std::function<void()> next)
+{
+    // BlueZ rejects StopDiscovery while StartDiscovery is still pending.
+    if (d->scanCall) {
+        connect(d->scanCall, &BluezQt::PendingCall::finished, this, [this, next](BluezQt::PendingCall *call) {
+            if (!call->error() || !d->scanAdapter)
+                stopDiscovery(next);
+        });
+        return;
+    }
+    if (!d->scanAdapter) {
+        if (next)
+            next();
+        return;
+    }
+    d->scanCall = d->scanAdapter->stopDiscovery();
+    connect(d->scanCall, &BluezQt::PendingCall::finished, this, [this, next](BluezQt::PendingCall *call) {
+        if (d->scanCall != call)
+            return;
+        d->scanCall.clear();
+        if (call->error())
+            return;
+        d->scanAdapter.clear();
+        if (next)
+            next();
+    });
+    watchCall(d->scanCall);
 }
 
 void BluetoothController::setAdapterName(const QString &name)
@@ -513,16 +568,27 @@ void BluetoothController::setAdapterName(const QString &name)
 void BluetoothController::pairDevice(const QString &devicePath)
 {
     clearError();
-    const auto device = d->manager->deviceForUbi(devicePath);
-    if (!device) {
-        setErrorMessage(tr("The Bluetooth device is no longer available."));
-        return;
-    }
-    auto *call = device->pair();
-    connect(call, &BluezQt::PendingCall::finished, this, [this] {
-        d->agent->finishPairing();
+    stopDiscovery([this, devicePath] {
+        const auto device = d->manager->deviceForUbi(devicePath);
+        if (!device) {
+            setErrorMessage(tr("The Bluetooth device is no longer available."));
+            return;
+        }
+        auto *call = device->pair();
+        connect(call, &BluezQt::PendingCall::finished, this, [this, device](BluezQt::PendingCall *pair) {
+            d->agent->finishPairing();
+            if (pair->error())
+                return;
+
+            auto *trust = device->setTrusted(true);
+            connect(trust, &BluezQt::PendingCall::finished, this, [this, device](BluezQt::PendingCall *result) {
+                if (!result->error())
+                    watchCall(device->connectToDevice());
+            });
+            watchCall(trust);
+        });
+        watchCall(call);
     });
-    watchCall(call);
 }
 
 void BluetoothController::unpairDevice(const QString &devicePath)
@@ -539,12 +605,14 @@ void BluetoothController::unpairDevice(const QString &devicePath)
 void BluetoothController::connectDevice(const QString &devicePath)
 {
     clearError();
-    const auto device = d->manager->deviceForUbi(devicePath);
-    if (!device) {
-        setErrorMessage(tr("The Bluetooth device is no longer available."));
-        return;
-    }
-    watchCall(device->connectToDevice());
+    stopDiscovery([this, devicePath] {
+        const auto device = d->manager->deviceForUbi(devicePath);
+        if (!device) {
+            setErrorMessage(tr("The Bluetooth device is no longer available."));
+            return;
+        }
+        watchCall(device->connectToDevice());
+    });
 }
 
 void BluetoothController::disconnectDevice(const QString &devicePath)

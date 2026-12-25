@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QAbstractListModel>
+#include <functional>
 
 class BluetoothController : public QAbstractListModel
 {
@@ -85,6 +86,7 @@ private:
 
     void rebuild();
     void scheduleRebuild();
+    void stopDiscovery(std::function<void()> next = {});
     void watchCall(QObject *call);
     void setPairingPrompt(const QString &deviceName,
                           const QString &deviceAddress,

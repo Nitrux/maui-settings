@@ -10266,3 +10266,43 @@ msgstr "Aplicativos com toque prolongado desativado"
 #: src/controllers/inputmethodscontroller.cpp
 msgid "Long Press behavior"
 msgstr "Comportamento do toque prolongado"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:385 src/views/sidebar/hardware_sound/AudioPage.qml:407
+msgid "Bluetooth Audio"
+msgstr "Áudio Bluetooth"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:408
+msgid "Automatic uses the highest priority audio profile available for each device."
+msgstr "O modo automático usa o perfil de áudio disponível de maior prioridade para cada dispositivo."
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:425
+msgid "Incoming audio"
+msgstr "Áudio recebido"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:425
+msgid "Audio output"
+msgstr "Saída de áudio"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:427
+msgid "Codec: %1"
+msgstr "Codec: %1"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:429
+msgid "%1 Hz"
+msgstr "%1 Hz"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:431
+msgid "Codec negotiated automatically"
+msgstr "Codec negociado automaticamente"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:158 src/views/sidebar/hardware_sound/AudioPage.qml:439
+msgid "Preferred codec for %1"
+msgstr "Codec preferido para %1"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:455
+msgid "Volume for %1"
+msgstr "Volume de %1"
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:386
+msgid "Could not switch the Bluetooth codec for %1."
+msgstr "Não foi possível alterar o codec Bluetooth de %1."

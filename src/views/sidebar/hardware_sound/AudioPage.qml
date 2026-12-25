@@ -367,6 +367,112 @@ Rectangle
         }
     }
 
+    Connections
+    {
+        target: root.controller
+        function onBluetoothCodecFailed(device)
+        {
+            Maui.App.rootComponent.notify("dialog-error", i18n("Bluetooth Audio"),
+                                          i18n("Could not switch the Bluetooth codec for %1.", device))
+        }
+    }
+
+    Rectangle
+    {
+        Layout.fillWidth: true
+        color: Maui.Theme.alternateBackgroundColor
+        radius: Maui.Style.radiusV
+        border.color: Maui.Theme.backgroundColor
+        visible: bluetoothDevices.count > 0
+        implicitHeight: bluetoothLayout.implicitHeight + Maui.Style.contentMargins * 2
+        ColumnLayout
+        {
+            id: bluetoothLayout
+            anchors.fill: parent
+            anchors.margins: Maui.Style.contentMargins
+            spacing: Maui.Style.space.small
+            Maui.SectionHeader
+            {
+                Layout.fillWidth: true
+                text1: i18n("Bluetooth Audio")
+                text2: i18n("Automatic uses the highest priority audio profile available for each device.")
+                label2.wrapMode: Text.Wrap
+            }
+            Repeater
+            {
+                id: bluetoothDevices
+                readonly property real volumeGroupWidth: {
+                    for (let i = 0; i < count; ++i) {
+                        const row = itemAt(i)
+                        if (row && row.device.incoming)
+                            return row.volumeGroupWidth
+                    }
+                    return 0
+                }
+                model: root.controller ? root.controller.bluetoothAudio : []
+
+                delegate: Maui.FlexSectionItem
+                {
+                    id: bluetoothRow
+                    readonly property real volumeGroupWidth: bluetoothVolume.parent.width
+                    required property var modelData
+                    readonly property var device: modelData
+                    readonly property bool selectable: device.codecs.length > 0
+                    label1.text: device.description || device.name
+                    label1.elide: Text.ElideRight
+                    label2.text: {
+                        const details = [device.incoming ? i18n("Incoming audio") : i18n("Audio output")]
+                        if (device.codec)
+                            details.push(i18n("Codec: %1", device.codec))
+                        if (device.rate)
+                            details.push(i18n("%1 Hz", device.rate))
+                        if (!selectable)
+                            details.push(i18n("Codec negotiated automatically"))
+                        return details.join(" • ")
+                    }
+                    label2.wrapMode: Text.Wrap
+
+                    ComboBox
+                    {
+                        visible: bluetoothRow.selectable
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: bluetoothDevices.volumeGroupWidth
+                                               || (bluetoothVolume.implicitWidth + parent.spacing + bluetoothMute.implicitWidth)
+                        Accessible.name: i18n("Preferred codec for %1", bluetoothRow.device.description)
+                        model: [i18n("Automatic"), ...bluetoothRow.device.codecs]
+                        currentIndex: bluetoothRow.device.codecs.indexOf(bluetoothRow.device.preferred) + 1
+                        onActivated: (index) => root.controller.setBluetoothCodec(bluetoothRow.device.address,
+                                                                                 index ? bluetoothRow.device.codecs[index - 1] : "")
+                    }
+
+                    Slider
+                    {
+                        id: bluetoothVolume
+                        visible: bluetoothRow.device.incoming
+                        Layout.fillWidth: true
+                        Maui.Theme.highlightColor: bluetoothRow.device.muted ? root.mutedVolumeBarColor : root.volumeBarColor
+                        from: 0
+                        to: 150
+                        stepSize: 1
+                        value: bluetoothRow.device.volume
+                        Accessible.name: i18n("Volume for %1", bluetoothRow.device.description)
+                        onMoved: root.controller.setVolume(bluetoothRow.device.index, value)
+                        onPressedChanged: if (!pressed) root.controller.refresh()
+                    }
+
+                    ToolButton
+                    {
+                        id: bluetoothMute
+                        visible: bluetoothRow.device.incoming
+                        icon.name: bluetoothRow.device.muted ? "audio-volume-muted" : "audio-volume-high"
+                        display: ToolButton.IconOnly
+                        onClicked: root.controller.setMuted(bluetoothRow.device.index, !bluetoothRow.device.muted)
+                    }
+                }
+            }
+        }
+    }
+
     Rectangle
     {
         Layout.fillWidth: true

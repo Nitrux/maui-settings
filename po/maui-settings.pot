@@ -5612,3 +5612,43 @@ msgstr ""
 #: src/controllers/inputmethodscontroller.cpp
 msgid "Long Press behavior"
 msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:385 src/views/sidebar/hardware_sound/AudioPage.qml:407
+msgid "Bluetooth Audio"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:408
+msgid "Automatic uses the highest priority audio profile available for each device."
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:425
+msgid "Incoming audio"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:425
+msgid "Audio output"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:427
+msgid "Codec: %1"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:429
+msgid "%1 Hz"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:431
+msgid "Codec negotiated automatically"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:158 src/views/sidebar/hardware_sound/AudioPage.qml:439
+msgid "Preferred codec for %1"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:455
+msgid "Volume for %1"
+msgstr ""
+
+#: src/views/sidebar/hardware_sound/AudioPage.qml:386
+msgid "Could not switch the Bluetooth codec for %1."
+msgstr ""

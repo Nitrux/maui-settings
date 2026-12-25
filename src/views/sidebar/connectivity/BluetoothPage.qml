@@ -28,57 +28,24 @@ Maui.ScrollColumn
     anchors.fill: parent
     spacing: Maui.Style.space.big
 
+    readonly property bool scanVisible: visible && Window.window !== null
+                                       && Window.window.visibility !== Window.Hidden
+                                       && Window.window.visibility !== Window.Minimized
+    onScanVisibleChanged: {
+        if (!scanVisible && controller && controller.discovering)
+            controller.setDiscoveryEnabled(false)
+    }
+    Component.onDestruction: {
+        if (controller && controller.discovering)
+            controller.setDiscoveryEnabled(false)
+    }
+
     onVisibleChanged:
     {
         if (!visible)
         {
             _pairingDialog.close()
             _deviceEditor.close()
-            _errorToast.close()
-        }
-    }
-
-    Maui.Popup
-    {
-        id: _errorToast
-        parent: Overlay.overlay
-        anchors.centerIn: null
-        x: parent ? Math.round((parent.width - width) / 2) : 0
-        y: parent ? parent.height - height - Maui.Style.contentMargins : 0
-        width: parent
-               ? Math.min(parent.width - Maui.Style.contentMargins * 2, Maui.Style.units.gridUnit * 24)
-               : Maui.Style.units.gridUnit * 24
-        height: _errorToastItem.implicitHeight + Maui.Style.contentMargins * 2
-        modal: false
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-        padding: Maui.Style.contentMargins
-
-        property string message: ""
-
-        function showError(message)
-        {
-            _errorToast.message = message
-            _errorToast.open()
-            _errorToastTimer.restart()
-        }
-
-        Maui.SectionItem
-        {
-            id: _errorToastItem
-            anchors.fill: parent
-            flat: true
-            template.iconSource: "dialog-error"
-            label1.text: i18n("Bluetooth error")
-            label1.elide: Text.ElideRight
-            label2.text: _errorToast.message
-            label2.wrapMode: Text.Wrap
-        }
-
-        Timer
-        {
-            id: _errorToastTimer
-            interval: 5000
-            onTriggered: _errorToast.close()
         }
     }
 
@@ -336,7 +303,7 @@ Maui.ScrollColumn
             if (!root.controller || root.controller.errorMessage.length === 0)
                 return
 
-            _errorToast.showError(root.controller.errorMessage)
+            Maui.App.rootComponent.notify("dialog-error", i18n("Bluetooth error"), root.controller.errorMessage)
             root.controller.clearError()
         }
 
