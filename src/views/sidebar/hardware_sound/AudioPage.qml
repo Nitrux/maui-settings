@@ -426,7 +426,9 @@ Rectangle
                             details.push(i18n("Codec: %1", device.codec))
                         if (device.rate)
                             details.push(i18n("%1 Hz", device.rate))
-                        if (!selectable)
+                        if (device.incoming)
+                            details.push(Math.round(bluetoothVolume.value) + "%")
+                        else if (!selectable)
                             details.push(i18n("Codec negotiated automatically"))
                         return details.join(" • ")
                     }
