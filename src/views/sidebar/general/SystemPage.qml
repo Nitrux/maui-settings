@@ -572,7 +572,7 @@ Maui.ScrollColumn
     Rectangle
     {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1
@@ -726,7 +726,7 @@ Maui.ScrollColumn
     Rectangle
     {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1
@@ -841,7 +841,7 @@ Maui.ScrollColumn
     Rectangle
     {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1
@@ -906,7 +906,7 @@ Maui.ScrollColumn
     Rectangle
     {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1
@@ -966,7 +966,7 @@ Maui.ScrollColumn
 
     Rectangle {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         implicitHeight: credentialCard.implicitHeight + Maui.Style.contentMargins * 2
         ColumnLayout {
@@ -1029,7 +1029,7 @@ Maui.ScrollColumn
 
     Rectangle {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         implicitHeight: miscellaneousLayout.implicitHeight + Maui.Style.contentMargins * 2
 
@@ -1042,7 +1042,7 @@ Maui.ScrollColumn
             Maui.SectionHeader {
                 Layout.fillWidth: true
                 text1: i18n("Miscellaneous Settings")
-                text2: i18n("Set the maximum percentage of each drive that your Trash can use.")
+                text2: i18n("Configure miscellaneous system settings.")
             }
 
             Maui.FlexSectionItem {

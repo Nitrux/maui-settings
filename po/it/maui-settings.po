@@ -10387,8 +10387,8 @@ msgid "Miscellaneous Settings"
 msgstr "Impostazioni varie"
 
 #: src/views/sidebar/general/SystemPage.qml:1045
-msgid "Set the maximum percentage of each drive that your Trash can use."
-msgstr "Imposta la percentuale massima di ciascuna unità che il cestino può occupare."
+msgid "Configure miscellaneous system settings."
+msgstr "Configura varie impostazioni di sistema."
 
 #: src/views/sidebar/general/SystemPage.qml:1050 src/views/sidebar/general/SystemPage.qml:1066 src/views/sidebar/general/SystemPage.qml:1101
 msgid "Trash limit"
@@ -10513,3 +10513,11 @@ msgstr "Tema rimosso"
 #: src/views/sidebar/appearance/ThemePage.qml:639
 msgid "Moved %1 to the Trash."
 msgstr "%1 è stato spostato nel cestino."
+
+#: src/views/sidebar/appearance/ThemePage.qml:1750
+msgid "Add color scheme"
+msgstr "Aggiungi schema di colori"
+
+#: src/views/sidebar/appearance/ThemePage.qml:1751
+msgid "Install a KDE color scheme from a .colors file."
+msgstr "Installa uno schema di colori di KDE da un file .colors."

@@ -10454,8 +10454,8 @@ msgid "Miscellaneous Settings"
 msgstr "Sonstige Einstellungen"
 
 #: src/views/sidebar/general/SystemPage.qml:1045
-msgid "Set the maximum percentage of each drive that your Trash can use."
-msgstr "Legen Sie fest, wie viel Prozent jedes Laufwerks der Papierkorb höchstens belegen darf."
+msgid "Configure miscellaneous system settings."
+msgstr "Sonstige Systemeinstellungen konfigurieren."
 
 #: src/views/sidebar/general/SystemPage.qml:1050 src/views/sidebar/general/SystemPage.qml:1066 src/views/sidebar/general/SystemPage.qml:1101
 msgid "Trash limit"
@@ -10580,3 +10580,11 @@ msgstr "Design entfernt"
 #: src/views/sidebar/appearance/ThemePage.qml:639
 msgid "Moved %1 to the Trash."
 msgstr "%1 wurde in den Papierkorb verschoben."
+
+#: src/views/sidebar/appearance/ThemePage.qml:1750
+msgid "Add color scheme"
+msgstr "Farbschema hinzufügen"
+
+#: src/views/sidebar/appearance/ThemePage.qml:1751
+msgid "Install a KDE color scheme from a .colors file."
+msgstr "Ein KDE-Farbschema aus einer .colors-Datei installieren."

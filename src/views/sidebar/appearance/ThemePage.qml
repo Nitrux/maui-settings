@@ -584,6 +584,7 @@ Maui.ScrollColumn
         id: themeChooser
         property string kind
         property bool installing: false
+        browser.settings.filters: kind === "color" ? ["*.colors"] : []
         singleSelection: true
         mode: FB.FileDialog.Modes.Open
         currentPath: FB.FM.homePath()
@@ -608,7 +609,7 @@ Maui.ScrollColumn
                 return
             const item = themeChooser.browser.currentFMModel.get(indexes[0])
             const path = String(item?.path ?? "")
-            if (item && item.isdir !== "true" && path.toLowerCase().endsWith(".tar.xz")
+            if (item && item.isdir !== "true" && path.toLowerCase().endsWith(themeChooser.kind === "color" ? ".colors" : ".tar.xz")
                     && !themeChooser.selectionBar.contains(path))
                 themeChooser.selectionBar.append(path, item)
         }
@@ -622,7 +623,7 @@ Maui.ScrollColumn
                 Maui.App.rootComponent.notify("dialog-error", i18n("Installation failed"),
                                               i18n("Check the selected files and make sure the destination does not already exist."))
             else {
-                if (root.gtk && themeChooser.kind !== "font")
+                if (root.gtk && themeChooser.kind !== "font" && themeChooser.kind !== "color")
                     root.gtk.reload()
                 Maui.App.rootComponent.notify("dialog-ok", i18n("Installation successful"),
                                               themeChooser.kind === "font" ? i18n("Fonts installed.") : i18n("Theme installed."))
@@ -677,7 +678,7 @@ Maui.ScrollColumn
     Rectangle
     {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1
@@ -1275,7 +1276,7 @@ Maui.ScrollColumn
     {
         Layout.fillWidth: true
         enabled: root.hypr ? root.hypr.available : false
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1
@@ -1504,7 +1505,7 @@ Maui.ScrollColumn
     Rectangle
     {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1
@@ -1740,6 +1741,20 @@ Maui.ScrollColumn
                     }
                     checked: root.stagedShowIconsInMenus
                     onToggled: root.stagedShowIconsInMenus = checked
+                }
+            }
+
+            Maui.FlexSectionItem {
+                Layout.fillWidth: true
+                flat: true
+                label1.text: i18n("Add color scheme")
+                label2.text: i18n("Install a KDE color scheme from a .colors file.")
+                label2.wrapMode: Text.WordWrap
+                enabled: kde !== null && !stagedAdaptiveColorSchemeEnabled
+                Button {
+                    text: i18n("Choose")
+                    enabled: !!root.kde && !themeChooser.installing
+                    onClicked: themeChooser.choose("color")
                 }
             }
 
@@ -2053,7 +2068,7 @@ Maui.ScrollColumn
     Rectangle
     {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1
@@ -2440,7 +2455,7 @@ Maui.ScrollColumn
     Rectangle
     {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1
@@ -2526,6 +2541,12 @@ Maui.ScrollColumn
                         onActivated: root.stagedGtkTheme = gtk.themeIds[currentIndex]
                     }
 
+                    ToolSeparator {
+                        Layout.alignment: Qt.AlignVCenter
+                        topPadding: root.Window.window?.toolbarSeparatorPadding ?? Maui.Style.defaultPadding
+                        bottomPadding: topPadding
+                    }
+
                     ToolButton
                     {
                         enabled: gtk !== null && _gtkThemeCombo.currentIndex >= 0
@@ -2606,6 +2627,12 @@ Maui.ScrollColumn
                         onActivated: root.stagedGtkIconTheme = gtk.iconThemeIds[currentIndex]
                     }
 
+                    ToolSeparator {
+                        Layout.alignment: Qt.AlignVCenter
+                        topPadding: root.Window.window?.toolbarSeparatorPadding ?? Maui.Style.defaultPadding
+                        bottomPadding: topPadding
+                    }
+
                     ToolButton
                     {
                         enabled: gtk !== null && kde !== null && _gtkIconThemeCombo.currentIndex >= 0
@@ -2681,6 +2708,12 @@ Maui.ScrollColumn
                         currentIndex: gtk ? indexFor(gtk.cursorThemeIds, stagedGtkCursorTheme) : -1
                         enabled: gtk !== null
                         onActivated: root.stagedGtkCursorTheme = gtk.cursorThemeIds[currentIndex]
+                    }
+
+                    ToolSeparator {
+                        Layout.alignment: Qt.AlignVCenter
+                        topPadding: root.Window.window?.toolbarSeparatorPadding ?? Maui.Style.defaultPadding
+                        bottomPadding: topPadding
                     }
 
                     ToolButton
@@ -2844,7 +2877,7 @@ Maui.ScrollColumn
     Rectangle
     {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1

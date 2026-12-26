@@ -5658,7 +5658,7 @@ msgid "Miscellaneous Settings"
 msgstr ""
 
 #: src/views/sidebar/general/SystemPage.qml:1045
-msgid "Set the maximum percentage of each drive that your Trash can use."
+msgid "Configure miscellaneous system settings."
 msgstr ""
 
 #: src/views/sidebar/general/SystemPage.qml:1050 src/views/sidebar/general/SystemPage.qml:1066 src/views/sidebar/general/SystemPage.qml:1101
@@ -5783,4 +5783,12 @@ msgstr ""
 
 #: src/views/sidebar/appearance/ThemePage.qml:639
 msgid "Moved %1 to the Trash."
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1750
+msgid "Add color scheme"
+msgstr ""
+
+#: src/views/sidebar/appearance/ThemePage.qml:1751
+msgid "Install a KDE color scheme from a .colors file."
 msgstr ""

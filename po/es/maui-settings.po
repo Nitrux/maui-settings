@@ -897,7 +897,7 @@ msgstr ""
 #: src/main.qml:205 src/views/sidebar/security_login/AutostartItem.qml:5
 #: src/views/sidebar/security_login/AutostartPage.qml:110
 msgid "Autostart"
-msgstr "Autostart"
+msgstr "Inicio automático"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -10388,8 +10388,8 @@ msgid "Miscellaneous Settings"
 msgstr "Ajustes varios"
 
 #: src/views/sidebar/general/SystemPage.qml:1045
-msgid "Set the maximum percentage of each drive that your Trash can use."
-msgstr "Establezca el porcentaje máximo de cada unidad que puede ocupar la papelera."
+msgid "Configure miscellaneous system settings."
+msgstr "Configura otros ajustes del sistema."
 
 #: src/views/sidebar/general/SystemPage.qml:1050 src/views/sidebar/general/SystemPage.qml:1066 src/views/sidebar/general/SystemPage.qml:1101
 msgid "Trash limit"
@@ -10514,3 +10514,11 @@ msgstr "Tema eliminado"
 #: src/views/sidebar/appearance/ThemePage.qml:639
 msgid "Moved %1 to the Trash."
 msgstr "Se movió %1 a la papelera."
+
+#: src/views/sidebar/appearance/ThemePage.qml:1750
+msgid "Add color scheme"
+msgstr "Añadir esquema de colores"
+
+#: src/views/sidebar/appearance/ThemePage.qml:1751
+msgid "Install a KDE color scheme from a .colors file."
+msgstr "Instala un esquema de colores de KDE desde un archivo .colors."

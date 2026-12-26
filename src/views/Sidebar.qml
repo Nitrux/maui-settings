@@ -16,20 +16,19 @@ Loader
     required property string filterQuery
     property var groups: []
 
+    signal filterEdited(string text)
     signal sectionSelected(string section)
 
-    function matchesFilter(text)
-    {
-        const query = filterQuery.trim().toLowerCase()
-        if (!query.length)
-            return true
+    readonly property string query: filterQuery.trim().toLowerCase()
 
-        return String(text).toLowerCase().indexOf(query) >= 0
+    function matchesItem(entry)
+    {
+        return !query || entry.label.toLowerCase().includes(query)
+            || (settingsSearchIndex[entry.section] || "").includes(query)
     }
 
     function visibleItemCount()
     {
-        const query = filterQuery.trim().toLowerCase()
         if (!query.length)
         {
             let total = 0
@@ -42,7 +41,7 @@ Loader
         for (let i = 0; i < control.groups.length; ++i)
         {
             const group = control.groups[i]
-            if (matchesFilter(group.title))
+            if (group.title.toLowerCase().includes(query))
             {
                 count += group.items.length
                 continue
@@ -50,7 +49,7 @@ Loader
 
             for (let j = 0; j < group.items.length; ++j)
             {
-                if (matchesFilter(group.items[j].label))
+                if (matchesItem(group.items[j]))
                     ++count
             }
         }
@@ -59,12 +58,12 @@ Loader
 
     function groupVisible(group)
     {
-        if (matchesFilter(group.title))
+        if (group.title.toLowerCase().includes(query))
             return true
 
         for (let i = 0; i < group.items.length; ++i)
         {
-            if (matchesFilter(group.items[i].label))
+            if (matchesItem(group.items[i]))
                 return true
         }
 
@@ -168,8 +167,8 @@ Loader
                     placeholderText: i18n("Filter modules")
                     icon.source: "view-filter"
                     text: control.filterQuery
-                    onTextEdited: control.filterQuery = text
-                    onCleared: control.filterQuery = ""
+                    onTextEdited: control.filterEdited(text)
+                    onCleared: control.filterEdited("")
                 }
 
                 ScrollView
@@ -194,6 +193,7 @@ Loader
 
                             delegate: ColumnLayout
                             {
+                                id: groupDelegate
                                 required property var modelData
                                 Layout.fillWidth: true
                                 spacing: Maui.Style.space.small
@@ -220,7 +220,7 @@ Loader
                                         delegate: Maui.ListDelegate
                                         {
                                             required property var modelData
-                                            readonly property bool shown: control.matchesFilter(modelData.label)
+                                            readonly property bool shown: groupDelegate.modelData.title.toLowerCase().includes(control.query) || control.matchesItem(modelData)
                                             Layout.fillWidth: true
                                             visible: shown
                                             enabled: shown

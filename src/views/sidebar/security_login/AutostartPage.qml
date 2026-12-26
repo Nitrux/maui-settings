@@ -128,7 +128,7 @@ Maui.ScrollColumn
     {
         Layout.fillWidth: true
         enabled: root.controller ? root.controller.available : false
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1
@@ -210,7 +210,7 @@ Maui.ScrollColumn
     {
         visible: root.controller && root.controller.errorMessage.length > 0
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.negativeTextColor
         border.width: 1

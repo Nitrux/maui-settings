@@ -285,7 +285,7 @@ Maui.ScrollColumn
             visible: cardData.section === "application"
                 || (root.controller && root.controller.selectedAppId.length > 0)
             Layout.fillWidth: true
-            color: Maui.Theme.alternateBackgroundColor
+            color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
             radius: Maui.Style.radiusV
             border.color: Maui.Theme.backgroundColor
             border.width: 1

@@ -51,6 +51,36 @@ Maui.ApplicationWindow
     property string filterQuery: ""
     property var pendingResetPage: null
 
+    function cardColor(card)
+    {
+        const background = card.Maui.Theme.alternateBackgroundColor
+        if (!sidebar.query || !cardMatches(card))
+            return background
+
+        const accent = card.Maui.Theme.highlightColor
+        return Qt.tint(background, Qt.rgba(accent.r, accent.g, accent.b, 0.25))
+    }
+
+    function cardMatches(item)
+    {
+        if (!item.visible)
+            return false
+
+        if (item instanceof Maui.SectionHeader || item instanceof Maui.SectionItem || item instanceof Maui.FlexSectionItem)
+        {
+            if ((item.label1.visible && item.label1.text.toLowerCase().includes(sidebar.query))
+                || (item.label2.visible && item.label2.text.toLowerCase().includes(sidebar.query)))
+                return true
+        }
+
+        for (let child of item.children)
+        {
+            if (cardMatches(child))
+                return true
+        }
+        return false
+    }
+
     function currentSettingsPage()
     {
         switch (root.currentSection)
@@ -259,10 +289,12 @@ Maui.ApplicationWindow
 
             Sidebar
             {
+                id: sidebar
                 anchors.fill: parent
                 anchors.rightMargin: 0
                 currentSection: root.currentSection
                 filterQuery: root.filterQuery
+                onFilterEdited: (text) => root.filterQuery = text
                 onSectionSelected: (section) =>
                 {
                     root.currentSection = section

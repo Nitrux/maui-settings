@@ -348,7 +348,7 @@ Maui.ScrollColumn
     Rectangle
     {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1
@@ -461,7 +461,7 @@ Maui.ScrollColumn
     {
         Layout.fillWidth: true
         enabled: root.info ? root.info.available : false
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1
@@ -636,7 +636,7 @@ Maui.ScrollColumn
     {
         Layout.fillWidth: true
         enabled: root.info ? root.info.available : false
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1
@@ -698,7 +698,7 @@ Maui.ScrollColumn
     {
         Layout.fillWidth: true
         enabled: root.info ? root.info.available : false
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1
@@ -816,7 +816,7 @@ Maui.ScrollColumn
     {
         Layout.fillWidth: true
         enabled: root.info ? root.info.available : false
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1
@@ -851,7 +851,7 @@ Maui.ScrollColumn
     {
         Layout.fillWidth: true
         enabled: root.info ? root.info.available : false
-        color: Maui.Theme.alternateBackgroundColor
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1

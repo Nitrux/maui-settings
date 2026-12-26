@@ -4,6 +4,8 @@
 #include <QDate>
 #include <QDebug>
 #include <QDir>
+#include <QDirIterator>
+#include <QFile>
 #include <QIcon>
 #include <QFileInfo>
 #include <QImageReader>
@@ -12,6 +14,7 @@
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQmlComponent>
+#include <QRegularExpression>
 #include <QScopedPointer>
 #include <QStandardPaths>
 #include <QSurfaceFormat>
@@ -59,6 +62,68 @@
 #include "controllers/displayscontroller.h"
 
 static constexpr auto SETTINGS_URI = "org.maui.settings";
+
+// Read the paired sidebar resources without constructing inactive settings pages.
+static QVariantMap settingsSearchIndex()
+{
+    const QRegularExpression sectionPattern(QStringLiteral(R"re(section:\s*"([^"]+)")re"));
+    // Only search labels inside the highlighted cards. Dialogs, tooltips and
+    // option models can contain text that is absent from the settings page.
+    const QRegularExpression comments(QStringLiteral(R"(^[ \t]*//[^\n]*)"), QRegularExpression::MultilineOption);
+    const QRegularExpression cardPattern(
+        QStringLiteral(R"re(^([ ]*)    color: Window\.window\?\.cardColor\(this\).*?^\1\})re"),
+        QRegularExpression::MultilineOption | QRegularExpression::DotMatchesEverythingOption);
+    const QRegularExpression labelPattern(
+        QStringLiteral(R"re(\b(?:text[12]|label[12]\.text):\s*i18n\("([^"]+)")re"));
+    const QRegularExpression modelPattern(
+        QStringLiteral(R"re(\b(title|description|headerText|details):\s*i18n\("([^"]+)")re"));
+    QVariantMap index;
+    QDirIterator pages(QStringLiteral(":/app/maui/settings/src/views/sidebar"),
+                       {QStringLiteral("*Page.qml")}, QDir::Files, QDirIterator::Subdirectories);
+    while (pages.hasNext()) {
+        QFile page(pages.next());
+        QString itemPath = page.fileName();
+        itemPath.chop(8); // Page.qml
+        QFile item(itemPath + QStringLiteral("Item.qml"));
+        if (!page.open(QIODevice::ReadOnly) || !item.open(QIODevice::ReadOnly))
+            continue;
+
+        const QString section = sectionPattern.match(QString::fromUtf8(item.readAll())).captured(1);
+        if (section.isEmpty())
+            continue;
+
+        const QString source = QString::fromUtf8(page.readAll()).remove(comments);
+        QStringList terms;
+        const auto addTerm = [&terms](const QString &message) {
+            auto translated = ki18n(message.toUtf8().constData());
+            // Leave runtime values out of translated format strings.
+            for (int n = 1; message.contains(QStringLiteral("%") + QString::number(n)); ++n)
+                translated = translated.subs(QString());
+            terms.append(translated.toString());
+        };
+
+        auto cards = cardPattern.globalMatch(source);
+        while (cards.hasNext()) {
+            const QString card = cards.next().captured();
+            auto labels = labelPattern.globalMatch(card);
+            while (labels.hasNext())
+                addTerm(labels.next().captured(1));
+
+            // Repeated cards can bind their labels to translated model fields.
+            if (card.contains(QStringLiteral("modelData.title")) || card.contains(QStringLiteral("cardData.headerText"))) {
+                auto fields = modelPattern.globalMatch(source);
+                while (fields.hasNext()) {
+                    const auto field = fields.next();
+                    if (card.contains(QStringLiteral("modelData.") + field.captured(1))
+                        || card.contains(QStringLiteral("cardData.") + field.captured(1)))
+                        addTerm(field.captured(2));
+                }
+            }
+        }
+        index.insert(section, terms.join(QLatin1Char('\n')).toLower());
+    }
+    return index;
+}
 
 static int synchronizeVicinaeColorScheme()
 {
@@ -246,6 +311,7 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
     MauiApp::instance()->setIconName(QStringLiteral("preferences-system"));
 
     QQmlApplicationEngine engine;
+    engine.rootContext()->setContextProperty(QStringLiteral("settingsSearchIndex"), settingsSearchIndex());
     engine.rootContext()->setContextObject(new KLocalizedQmlContext(&engine));
 
     SystemManager systemManager;

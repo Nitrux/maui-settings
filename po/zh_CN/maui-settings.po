@@ -10146,8 +10146,8 @@ msgid "Miscellaneous Settings"
 msgstr "其他设置"
 
 #: src/views/sidebar/general/SystemPage.qml:1045
-msgid "Set the maximum percentage of each drive that your Trash can use."
-msgstr "设置回收站最多可占用每个驱动器空间的百分比。"
+msgid "Configure miscellaneous system settings."
+msgstr "配置其他系统设置。"
 
 #: src/views/sidebar/general/SystemPage.qml:1050 src/views/sidebar/general/SystemPage.qml:1066 src/views/sidebar/general/SystemPage.qml:1101
 msgid "Trash limit"
@@ -10272,3 +10272,11 @@ msgstr "主题已移除"
 #: src/views/sidebar/appearance/ThemePage.qml:639
 msgid "Moved %1 to the Trash."
 msgstr "已将 %1 移至回收站。"
+
+#: src/views/sidebar/appearance/ThemePage.qml:1750
+msgid "Add color scheme"
+msgstr "添加配色方案"
+
+#: src/views/sidebar/appearance/ThemePage.qml:1751
+msgid "Install a KDE color scheme from a .colors file."
+msgstr "从 .colors 文件安装 KDE 配色方案。"

@@ -794,10 +794,28 @@ void KdeGlobalsInfo::importTheme(const QUrl &url, const QString &kind)
     watcher->setFuture(QtConcurrent::run([url, kind]() -> QStringList {
         if (!url.isLocalFile())
             return {};
+        const auto source = QDir::cleanPath(url.toLocalFile());
+        if (kind == "color") {
+            const QFileInfo file(source);
+            if (!file.isFile() || file.suffix() != "colors" || file.completeBaseName().trimmed().isEmpty())
+                return {};
+
+            QSettings scheme(source, QSettings::IniFormat);
+            if (!readKdeColor(scheme, QStringLiteral("Colors:Window/BackgroundNormal"), QColor()).isValid()
+                || !readKdeColor(scheme, QStringLiteral("Colors:View/BackgroundNormal"), QColor()).isValid()
+                || scheme.status() != QSettings::NoError)
+                return {};
+
+            const QDir directory(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/color-schemes"));
+            const QString destination = directory.filePath(file.fileName());
+            if (!directory.mkpath(".") || !QFile::copy(source, destination))
+                return {};
+            return {destination};
+        }
+
         QTemporaryDir staging;
         if (!staging.isValid())
             return {};
-        const auto source = QDir::cleanPath(url.toLocalFile());
         const auto items = ThemeImport::prepare(source.toStdString(), kind.toStdString(),
             QDir::homePath().toStdString(), staging.filePath("payload").toStdString());
         if (items.empty())

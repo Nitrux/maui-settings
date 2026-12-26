@@ -12,3 +12,9 @@ target_compile_definitions(startupdiscoverytest PRIVATE MAUIKIT_PACKAGE_DIR="${M
 target_link_libraries(startupdiscoverytest PRIVATE
     Qt6::Test Qt6::Concurrent Qt6::Gui KF6::AuthCore KF6::ConfigCore)
 add_test(NAME startupdiscoverytest COMMAND startupdiscoverytest)
+
+find_package(Python3 QUIET COMPONENTS Interpreter)
+find_program(MSGFMT_EXECUTABLE msgfmt)
+if(Python3_Interpreter_FOUND AND MSGFMT_EXECUTABLE)
+    add_test(NAME sidebarsearchtest COMMAND Python3::Interpreter "${CMAKE_CURRENT_SOURCE_DIR}/sidebarsearchtest.py")
+endif()
