@@ -31,6 +31,7 @@ QString execute(const QString &program, const QStringList &args, const Progress 
 {
     QProcess process;
     auto env = QProcessEnvironment::systemEnvironment();
+    env.insert("PATH", "/usr/sbin:/usr/bin:/sbin:/bin");
     // Waydroid buffers download progress when its output is piped.
     env.insert("PYTHONUNBUFFERED", "1");
     process.setProcessEnvironment(env);
@@ -135,7 +136,7 @@ QString manage(const QString &action, const QString &variant, const Progress &pr
             existing.append(path);
     }
     const bool initialized = existing.contains(config);
-    if (!initialized && (action != "install" || !existing.isEmpty()))
+    if (!initialized && ((action != "install" && action != "repair") || !existing.isEmpty()))
         return QStringLiteral("No managed Waydroid configuration");
     if (action == "install" && QFileInfo(paths.work + "/rootfs").isDir()
         && std::all_of(files.cbegin(), files.cend(), [](const auto &f) { return QFileInfo(f).size() > 0; }))
@@ -164,6 +165,8 @@ QString manage(const QString &action, const QString &variant, const Progress &pr
         args.append(QStringList{"-c", system.section('/', 0, -4), "-r", system.section('/', -3, -3),
                                 "-v", vendor.section('/', 0, -3)});
     }
+    if (!initialized && action == "repair")
+        args = QStringList{"init", "-s", variant};
     if (action == "upgrade")
         args = QStringList{"upgrade"};
 

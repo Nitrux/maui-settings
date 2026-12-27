@@ -241,7 +241,8 @@ void WaydroidController::request(const QString &action, const QStringList &argum
     Q_EMIT progressChanged();
     Q_EMIT changed();
     if (Waydroid::imageActions.contains(action)) {
-        const bool select = action == "change" || action == "install" || action == "prefer";
+        const bool select = action == "change" || action == "install" || action == "prefer"
+            || (action == "repair" && m_state.value("image").toString().isEmpty());
         manage(select ? arguments.value(0) : m_state.value("image").toString(), arguments);
     } else {
         run(action, arguments, false);

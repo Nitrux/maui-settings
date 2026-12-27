@@ -11148,3 +11148,15 @@ msgstr "Adressen, Gateway und DNS anzeigen."
 #: src/views/sidebar/connectivity/NetworkPage.qml:460
 msgid "Join when available."
 msgstr "Bei Verfügbarkeit verbinden."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:174
+msgid "Reinitialize Waydroid with %1? Existing Android apps and data will be kept."
+msgstr "Waydroid mit %1 neu initialisieren? Vorhandene Android-Apps und Daten bleiben erhalten."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:775
+msgid "Restore the missing Waydroid images and keep your Android apps and data."
+msgstr "Fehlende Waydroid-Abbilder wiederherstellen und Android-Apps und Daten behalten."
+
+#: src/main.qml:57
+msgid "Waydroid images repaired."
+msgstr "Waydroid-Abbilder wurden repariert."

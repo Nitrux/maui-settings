@@ -144,6 +144,31 @@ private Q_SLOTS:
         QVERIFY(read(config).contains("vendor_datetime = 2"));
     }
 
+    void repairAfterRootReplacement()
+    {
+        write(paths.data + "/example", "preserved");
+        write(paths.work + "/fixture.cfg", read(config));
+        QVERIFY(QFile::remove(config));
+        fake("test \"$PATH\" = /usr/sbin:/usr/bin:/sbin:/bin\n"
+             "echo \"$@\" > args\nmkdir -p rootfs images\ncp fixture.cfg waydroid.cfg\n"
+             "echo system > images/system.img\necho vendor > images/vendor.img\n");
+        QVERIFY(!manage("repair").isEmpty());
+        QVERIFY(!QFile::exists(paths.work + "/args"));
+        QVERIFY(QFile::remove(system));
+        QVERIFY(QFile::remove(paths.work + "/images/vendor.img"));
+        QVERIFY(QDir(paths.work).rmdir("rootfs"));
+        const auto before = Waydroid::query("probe", {}, paths);
+        QCOMPARE(before.value("status").toString(), QString("uninitialized"));
+        QVERIFY(before.value("hasData").toBool());
+        QCOMPARE(before.value("imageBytes").toLongLong(), 0LL);
+        QVERIFY(before.value("managed").toBool());
+        QVERIFY(before.value("image").toString().isEmpty());
+        QCOMPARE(manage("repair"), QString());
+        QCOMPARE(read(paths.work + "/args").trimmed(), QByteArray("init -s GAPPS"));
+        QCOMPARE(read(paths.data + "/example"), QByteArray("preserved"));
+        QVERIFY(Waydroid::query("probe", {}, paths).value("installed").toBool());
+    }
+
     void externalImages()
     {
         write(config, read(config) + "images_path=/external\n");

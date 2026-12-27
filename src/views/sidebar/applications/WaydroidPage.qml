@@ -12,12 +12,14 @@ Maui.ScrollColumn
     readonly property var info: waydroidController.state
     readonly property bool available: !!info.status
     readonly property bool showCards: !info.restricted && !info.missing
+    readonly property bool recoverable: info.status === "uninitialized" && !!info.managed
+                                        && !!info.hasData && !info.image && info.imageBytes === 0
     readonly property bool sessionUnknown: info.status === "unknown"
     readonly property bool stopped: info.status === "stopped"
     readonly property bool waitingForDetails: !available || sessionUnknown || (activeSession && !ready)
     readonly property bool activeSession: info.status === "running" || info.status === "frozen" || info.status === "freezing"
     readonly property bool ready: activeSession && !!info.apps
-    readonly property string loginCommand: "gdbus wait --session --timeout 20 org.freedesktop.Notifications; exec /usr/bin/waydroid session start"
+    readonly property string loginCommand: autostartController.waydroidCommand
     readonly property int loginIndex: autostartController.commands.indexOf(loginCommand)
     readonly property int controlWidth: Maui.Style.units.gridUnit * 13
     readonly property int spinnerWidth: Maui.Style.units.gridUnit * 7
@@ -51,6 +53,8 @@ Maui.ScrollColumn
     }
 
     function ask(action, args = []) {
+        if (action === "repair")
+            repairOffset = maintenanceCard.y - flickable.contentY
         pending = action
         confirmedArgs = args
         confirm.open()
@@ -62,6 +66,38 @@ Maui.ScrollColumn
         repeat: true
         triggeredOnStart: true
         onTriggered: waydroidController.probe()
+    }
+
+    // Recovery adds session and settings rows above Maintenance.
+    property real repairOffset: 0
+    readonly property bool repairingImages: waydroidController.busy && operation === "repair"
+    onRepairingImagesChanged: {
+        if (requestedButton === "repair")
+            repairPosition.enabled = true
+    }
+
+    Connections {
+        id: repairPosition
+        target: root.Window.window
+        enabled: false
+        function onFrameSwapped() {
+            repairPosition.enabled = false
+            root.restoreRepairPosition()
+        }
+    }
+
+    function restoreRepairPosition() {
+        const top = flickable.originY
+        const bottom = top + flickable.contentHeight - flickable.height
+        flickable.contentY = Math.max(top, Math.min(maintenanceCard.y - repairOffset, bottom))
+    }
+
+    Connections {
+        target: root.flickable
+        enabled: root.repairingImages
+        function onMovementEnded() {
+            root.repairOffset = maintenanceCard.y - root.flickable.contentY
+        }
     }
 
     property string requestedButton: ""
@@ -79,7 +115,7 @@ Maui.ScrollColumn
     readonly property bool imageChanged: !!images.selection && images.selection !== info.preferred
     readonly property bool propertiesChanged: Object.keys(edits).length > 0
     readonly property bool saveAvailable: !waydroidController.busy && !saving && available
-        && (loginChanged || imageChanged || propertiesChanged)
+        && (loginChanged || autostartController.waydroidMigrationPending || imageChanged || propertiesChanged)
         && (!propertiesChanged || (ready && info.status !== "freezing"))
         && (!imageChanged || (info.managed && imageValues.includes(images.selection)))
 
@@ -120,6 +156,8 @@ Maui.ScrollColumn
                                  : autostartController.removeCommand(loginIndex)
             if (!ok)
                 return false
+        } else if (autostartController.waydroidMigrationPending && !autostartController.save()) {
+            return false
         }
         loginEdit = undefined
         const args = []
@@ -168,6 +206,8 @@ Maui.ScrollColumn
         message: root.pending === "change"
             ? i18n("Replace the system image with %1 for all users? Android apps and data may be lost. Back up your data first.", root.imageLabel(root.confirmedArgs[0] || ""))
             : root.pending === "upgrade" ? i18n("Download and apply Android system and vendor updates for all users?")
+            : root.pending === "repair" && root.confirmedArgs.length
+                ? i18n("Reinitialize Waydroid with %1? Existing Android apps and data will be kept.", root.imageLabel(root.confirmedArgs[0]))
             : root.pending === "repair" ? i18n("Download both images again for all users? Back up your data first.")
             : root.pending === "remove" ? i18n("Remove both images for all users? Android data will be kept.")
             : root.pending === "factory" ? i18n("Move your Android data to a backup and start with an empty profile?")
@@ -219,12 +259,6 @@ Maui.ScrollColumn
              : root.info.missing ? i18n("Install Waydroid to manage Android applications.")
              : i18n("Manage Android images, desktop integration and app compatibility.")
         label2.wrapMode: Text.Wrap
-    }
-
-    Button {
-        visible: waydroidController.busy && ["install", "change", "upgrade", "repair"].includes(root.operation)
-        text: i18n("Cancel")
-        onClicked: waydroidController.cancel()
     }
 
     Button {
@@ -301,7 +335,7 @@ Maui.ScrollColumn
     Rectangle {
         Layout.fillWidth: true
         visible: root.showCards
-        enabled: root.available && !waydroidController.busy
+        enabled: root.available
         color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
@@ -324,6 +358,7 @@ Maui.ScrollColumn
 
             Maui.SectionItem {
                 id: checkRow
+                enabled: !waydroidController.busy
                 Layout.fillWidth: true
                 flat: true
                 visible: !!root.info.managed
@@ -358,16 +393,17 @@ Maui.ScrollColumn
                     Component.onCompleted: root.responsive(this, buildRow)
                     Layout.fillWidth: root.narrow(buildRow)
                     Layout.maximumWidth: root.narrow(buildRow) ? Number.POSITIVE_INFINITY : implicitWidth
-                    enabled: !root.sessionUnknown && !root.activeSession
-                    readonly property bool operating: root.activeButton === "upgrade"
-                    text: operating ? i18n("Updating") : i18n("Update")
+                    enabled: operating || !waydroidController.busy && !root.sessionUnknown && !root.activeSession
+                    readonly property bool operating: waydroidController.busy && root.operation === "upgrade"
+                    text: operating ? i18n("Cancel") : i18n("Update")
                     contentItem: ActionOperationLabel { busy: parent.operating }
-                    onClicked: root.ask("upgrade", [String(root.info.builds[root.info.image] || 0), String(root.info.vendorUpdate)])
+                    onClicked: operating ? waydroidController.cancel() : root.ask("upgrade", [String(root.info.builds[root.info.image] || 0), String(root.info.vendorUpdate)])
                 }
             }
 
             Maui.SectionItem {
                 id: imageRow
+                enabled: !waydroidController.busy
                 Layout.fillWidth: true
                 flat: true
                 visible: images.count > 0
@@ -396,7 +432,7 @@ Maui.ScrollColumn
                 id: installRow
                 Layout.fillWidth: true
                 flat: true
-                visible: !!root.info.available && images.count > 0
+                visible: !root.recoverable && !!root.info.available && images.count > 0
                 label1.text: root.info.installed ? i18n("Change Image") : i18n("Install Image")
                 label1.elide: Text.ElideRight
                 label2.text: root.info.builds?.[images.variant] ? i18n("Available build • %1", root.buildDate(root.info.builds[images.variant])) : ""
@@ -405,11 +441,11 @@ Maui.ScrollColumn
                     Component.onCompleted: root.responsive(this, installRow)
                     Layout.fillWidth: root.narrow(installRow)
                     Layout.maximumWidth: root.narrow(installRow) ? Number.POSITIVE_INFINITY : implicitWidth
-                    readonly property bool operating: root.activeButton === (root.info.installed ? "change" : "install")
-                    text: operating ? (root.info.installed ? i18n("Changing") : i18n("Installing")) : root.info.installed ? i18n("Change") : i18n("Install")
+                    readonly property bool operating: waydroidController.busy && (root.operation === "change" || root.operation === "install")
+                    text: operating ? i18n("Cancel") : root.info.installed ? i18n("Change") : i18n("Install")
                     contentItem: ActionOperationLabel { busy: parent.operating }
-                    enabled: !root.sessionUnknown && !root.activeSession && !!images.variant && (!root.info.installed || images.variant !== root.info.image)
-                    onClicked: root.ask(root.info.installed ? "change" : "install", [images.variant])
+                    enabled: operating || !waydroidController.busy && !root.sessionUnknown && !root.activeSession && !!images.variant && (!root.info.installed || images.variant !== root.info.image)
+                    onClicked: operating ? waydroidController.cancel() : root.ask(root.info.installed ? "change" : "install", [images.variant])
                 }
             }
         }
@@ -743,9 +779,10 @@ Maui.ScrollColumn
     }
 
     Rectangle {
+        id: maintenanceCard
         Layout.fillWidth: true
         visible: root.showCards
-        enabled: root.available && !waydroidController.busy
+        enabled: root.available
         color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
@@ -767,8 +804,11 @@ Maui.ScrollColumn
 
             Repeater {
                 model: [
-                    { title: i18n("Repair Images"), description: i18n("Download the system and vendor images again."),
-                      button: i18n("Repair"), show: !!root.info.managed && !!root.info.image, allowed: !root.sessionUnknown && !root.activeSession,
+                    { title: i18n("Repair Images"), description: root.recoverable
+                          ? i18n("Restore the missing Waydroid images and keep your Android apps and data.")
+                          : i18n("Download the system and vendor images again."),
+                      button: i18n("Repair"), show: root.recoverable || (!!root.info.managed && !!root.info.image),
+                      allowed: !root.sessionUnknown && !root.activeSession,
                       action: "repair", working: i18n("Repairing") },
                     { title: i18n("Reset Settings"), description: i18n("Restore desktop, display and compatibility defaults."),
                       button: i18n("Reset"), show: true, allowed: root.ready, action: "reset", working: i18n("Resetting") },
@@ -783,7 +823,8 @@ Maui.ScrollColumn
                 ]
                 delegate: Maui.SectionItem {
                     id: maintenanceRow
-                    enabled: modelData.allowed
+                    readonly property bool repairing: waydroidController.busy && root.operation === "repair" && modelData.action === "repair"
+                    enabled: repairing || (!waydroidController.busy && modelData.allowed)
                     required property var modelData
                     Layout.fillWidth: true
                     flat: true
@@ -797,10 +838,19 @@ Maui.ScrollColumn
                         Component.onCompleted: root.responsive(this, maintenanceRow)
                         Layout.fillWidth: root.narrow(maintenanceRow)
                         Layout.maximumWidth: root.narrow(maintenanceRow) ? Number.POSITIVE_INFINITY : implicitWidth
-                        readonly property bool operating: root.activeButton === modelData.action
-                        text: operating ? modelData.working : modelData.button
+                        readonly property bool operating: maintenanceRow.repairing || root.activeButton === modelData.action
+                        text: maintenanceRow.repairing ? i18n("Cancel") : operating ? modelData.working : modelData.button
                         contentItem: ActionOperationLabel { busy: parent.operating }
-                        onClicked: modelData.action === "export" ? root.request(modelData.action) : root.ask(modelData.action)
+                        onClicked: {
+                            if (maintenanceRow.repairing)
+                                waydroidController.cancel()
+                            else if (modelData.action === "export")
+                                root.request(modelData.action)
+                            else if (modelData.action === "repair" && root.recoverable)
+                                root.ask("repair", [images.variant])
+                            else
+                                root.ask(modelData.action)
+                        }
                     }
                 }
             }

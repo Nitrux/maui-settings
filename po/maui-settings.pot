@@ -6352,3 +6352,15 @@ msgstr ""
 #: src/views/sidebar/connectivity/NetworkPage.qml:460
 msgid "Join when available."
 msgstr ""
+
+#: src/views/sidebar/applications/WaydroidPage.qml:174
+msgid "Reinitialize Waydroid with %1? Existing Android apps and data will be kept."
+msgstr ""
+
+#: src/views/sidebar/applications/WaydroidPage.qml:775
+msgid "Restore the missing Waydroid images and keep your Android apps and data."
+msgstr ""
+
+#: src/main.qml:57
+msgid "Waydroid images repaired."
+msgstr ""

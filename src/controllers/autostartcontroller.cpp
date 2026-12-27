@@ -12,6 +12,8 @@
 
 namespace
 {
+const QString waydroidService = QStringLiteral("waydroid-session");
+
 struct ManagedServices
 {
     QStringList names;
@@ -70,7 +72,7 @@ ManagedServices readManagedServices(const QString &directory)
     ManagedServices result;
     const QDir serviceDirectory(directory);
     const QFileInfoList files = serviceDirectory.entryInfoList(
-        {QStringLiteral("maui-autostart-*")},
+        {QStringLiteral("maui-autostart-*"), waydroidService},
         QDir::Files | QDir::NoDotAndDotDot | QDir::Readable,
         QDir::Name);
 
@@ -85,6 +87,9 @@ ManagedServices readManagedServices(const QString &directory)
         }
 
         const QByteArray data = file.readAll();
+        if (fileInfo.fileName() == waydroidService
+            && (fileInfo.isSymLink() || !data.startsWith("#!/sbin/openrc-run\n# Managed by Maui Settings.\n")))
+            continue;
         const QByteArray headerPrefix = QByteArrayLiteral("# Command-Base64: ");
         QByteArray header;
         for (const QByteArray &line : data.split(static_cast<char>(10)))
@@ -135,6 +140,17 @@ bool AutostartController::available() const
     return m_available;
 }
 
+QString AutostartController::waydroidCommand() const
+{
+    return QStringLiteral("gdbus wait --session --timeout 20 org.freedesktop.Notifications; exec /usr/bin/waydroid session start");
+}
+
+bool AutostartController::waydroidMigrationPending() const
+{
+    const auto index = m_commands.indexOf(waydroidCommand());
+    return index >= 0 && m_serviceNames.value(index) != waydroidService;
+}
+
 QStringList AutostartController::commands() const
 {
     return m_commands;
@@ -165,7 +181,7 @@ void AutostartController::reload()
         names = managed.names;
     }
 
-    const bool changed = commands != m_commands;
+    const bool changed = commands != m_commands || names != m_serviceNames;
     m_commands = commands;
     m_serviceNames = names;
     if (changed)
@@ -194,13 +210,31 @@ bool AutostartController::save()
         return false;
     }
 
+    const auto waydroidIndex = m_commands.indexOf(waydroidCommand());
+    const bool enroll = waydroidIndex >= 0 && !previous.names.contains(waydroidService);
+    if (enroll) {
+        const QFileInfo service(QDir(m_configPath), waydroidService);
+        const QFileInfo runner(QDir(runnerDirectory), waydroidService);
+        if (service.exists() || service.isSymLink() || runner.exists() || runner.isSymLink()) {
+            setErrorMessage(tr("Could not write the Maui Settings OpenRC service."));
+            return false;
+        }
+    }
+
+    QStringList names = m_serviceNames;
+    const auto oldIndex = names.indexOf(waydroidService);
+    if (oldIndex >= 0 && oldIndex != waydroidIndex)
+        names[oldIndex] = newServiceName();
+    if (waydroidIndex >= 0)
+        names[waydroidIndex] = waydroidService;
+
     const QFileDevice::Permissions permissions = QFileDevice::ReadOwner
         | QFileDevice::WriteOwner
         | QFileDevice::ExeOwner;
 
     for (int index = 0; index < m_commands.size(); ++index)
     {
-        const QString &serviceName = m_serviceNames.at(index);
+        const QString &serviceName = names.at(index);
         const QString runnerPath = runnerDirectory + QLatin1Char('/') + serviceName;
         const QString runner = QStringLiteral("#!/bin/sh\nexec /bin/sh -c %1\n")
             .arg(shellQuote(m_commands.at(index)));
@@ -225,12 +259,27 @@ bool AutostartController::save()
                 shellQuote(runnerPath));
 
         if (!writeOwnedFile(servicePath, service.toUtf8(), permissions)) {
+            if (enroll && serviceName == waydroidService)
+                QFile::remove(runnerPath);
             setErrorMessage(tr("Could not write the Maui Settings OpenRC service."));
             return false;
         }
     }
 
     const QString rcUpdate = QStandardPaths::findExecutable(QStringLiteral("rc-update"));
+    // NWSM remembers previously enrolled names even after a service is disabled.
+    if (enroll && QProcess::execute(rcUpdate, {QStringLiteral("-U"), QStringLiteral("add"),
+            waydroidService, QStringLiteral("desktop")}) != 0) {
+        QFile::remove(QDir(m_configPath).filePath(waydroidService));
+        QFile::remove(QDir(runnerDirectory).filePath(waydroidService));
+        setErrorMessage(tr("OpenRC user-service management is unavailable."));
+        return false;
+    }
+    const bool migrated = names != m_serviceNames;
+    m_serviceNames = names;
+    if (migrated)
+        Q_EMIT commandsChanged();
+
     for (const QString &name : previous.names)
     {
         if (!m_serviceNames.contains(name))

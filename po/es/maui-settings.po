@@ -11082,3 +11082,15 @@ msgstr "Muestra direcciones, puerta de enlace y DNS."
 #: src/views/sidebar/connectivity/NetworkPage.qml:460
 msgid "Join when available."
 msgstr "Conectar cuando esté disponible."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:174
+msgid "Reinitialize Waydroid with %1? Existing Android apps and data will be kept."
+msgstr "¿Reinicializar Waydroid con %1? Se conservarán las aplicaciones y los datos de Android."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:775
+msgid "Restore the missing Waydroid images and keep your Android apps and data."
+msgstr "Restaura las imágenes faltantes de Waydroid y conserva tus aplicaciones y datos de Android."
+
+#: src/main.qml:57
+msgid "Waydroid images repaired."
+msgstr "Se repararon las imágenes de Waydroid."

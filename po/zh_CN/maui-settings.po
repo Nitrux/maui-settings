@@ -10840,3 +10840,15 @@ msgstr "显示地址、网关和 DNS。"
 #: src/views/sidebar/connectivity/NetworkPage.qml:460
 msgid "Join when available."
 msgstr "可用时连接。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:174
+msgid "Reinitialize Waydroid with %1? Existing Android apps and data will be kept."
+msgstr "使用 %1 重新初始化 Waydroid 吗？现有的 Android 应用和数据将保留。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:775
+msgid "Restore the missing Waydroid images and keep your Android apps and data."
+msgstr "恢复缺失的 Waydroid 镜像并保留 Android 应用和数据。"
+
+#: src/main.qml:57
+msgid "Waydroid images repaired."
+msgstr "Waydroid 镜像已修复。"

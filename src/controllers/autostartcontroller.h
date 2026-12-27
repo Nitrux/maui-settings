@@ -9,6 +9,8 @@ class AutostartController : public QObject
     Q_OBJECT
     Q_PROPERTY(QString configPath READ configPath CONSTANT)
     Q_PROPERTY(bool available READ available CONSTANT)
+    Q_PROPERTY(QString waydroidCommand READ waydroidCommand CONSTANT)
+    Q_PROPERTY(bool waydroidMigrationPending READ waydroidMigrationPending NOTIFY commandsChanged)
     Q_PROPERTY(QStringList commands READ commands NOTIFY commandsChanged)
     Q_PROPERTY(QString errorMessage READ errorMessage NOTIFY errorMessageChanged)
 
@@ -17,6 +19,8 @@ public:
 
     QString configPath() const;
     bool available() const;
+    QString waydroidCommand() const;
+    bool waydroidMigrationPending() const;
     QStringList commands() const;
     QString errorMessage() const;
 
