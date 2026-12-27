@@ -18,3 +18,8 @@ find_program(MSGFMT_EXECUTABLE msgfmt)
 if(Python3_Interpreter_FOUND AND MSGFMT_EXECUTABLE)
     add_test(NAME sidebarsearchtest COMMAND Python3::Interpreter "${CMAKE_CURRENT_SOURCE_DIR}/sidebarsearchtest.py")
 endif()
+
+add_executable(waydroidtest waydroidtest.cpp ../src/helpers/waydroid.cpp)
+set_target_properties(waydroidtest PROPERTIES AUTOMOC ON)
+target_link_libraries(waydroidtest PRIVATE waydroid-images Qt6::DBus Qt6::Network Qt6::Test)
+add_test(NAME waydroidtest COMMAND waydroidtest)

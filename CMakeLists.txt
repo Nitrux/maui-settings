@@ -113,6 +113,8 @@ set(settings_SRCS
     src/controllers/qmllogoutcontroller.h
     src/controllers/marinainfo.cpp
     src/controllers/mimecontroller.cpp
+    src/controllers/waydroidcontroller.cpp
+    src/helpers/waydroid.cpp
     src/controllers/nudgeosdinfo.cpp
     src/controllers/networkcontroller.cpp
     src/controllers/valenzinfo.cpp
@@ -221,6 +223,21 @@ install(TARGETS ${GRAPHICS_HELPER_TARGET} DESTINATION ${KAUTH_HELPER_INSTALL_DIR
 kauth_install_helper_files(${GRAPHICS_HELPER_TARGET} ${GRAPHICS_HELPER_ID} root)
 kauth_install_actions(${GRAPHICS_HELPER_ID} src/helpers/org.maui.settings.graphics.actions)
 
+set(WAYDROID_HELPER_ID org.maui.settings.waydroid)
+add_library(waydroid-images STATIC src/helpers/waydroidimages.cpp)
+target_link_libraries(waydroid-images PUBLIC Qt6::Core)
+target_compile_features(waydroid-images PUBLIC cxx_std_23)
+add_executable(maui-settings-waydroid-helper src/helpers/waydroidhelper.cpp)
+set_target_properties(maui-settings-waydroid-helper PROPERTIES AUTOMOC ON)
+target_link_libraries(maui-settings-waydroid-helper PRIVATE waydroid-images KF6::AuthCore)
+install(TARGETS maui-settings-waydroid-helper DESTINATION ${KAUTH_HELPER_INSTALL_DIR})
+kauth_install_helper_files(maui-settings-waydroid-helper ${WAYDROID_HELPER_ID} root)
+kauth_install_actions(${WAYDROID_HELPER_ID} src/helpers/org.maui.settings.waydroid.actions)
+
+add_executable(maui-settings-waydroid src/helpers/waydroidrecovery.cpp)
+target_link_libraries(maui-settings-waydroid PRIVATE waydroid-images)
+install(TARGETS maui-settings-waydroid DESTINATION libexec)
+
 configure_file(org.maui.settings.desktop.in
     ${CMAKE_CURRENT_BINARY_DIR}/org.maui.settings.desktop
     @ONLY
@@ -259,6 +276,10 @@ qt_add_qml_module(${APP_NAME} URI app.maui.settings
     src/views/sidebar/applications/DefaultsPage.qml
     src/views/sidebar/applications/DefaultAppsItem.qml
     src/views/sidebar/applications/DefaultAppsPage.qml
+    src/views/sidebar/applications/WaydroidItem.qml
+    src/views/sidebar/applications/WaydroidPage.qml
+    src/views/sidebar/applications/ActionBusyIndicator.qml
+    src/views/sidebar/applications/ActionOperationLabel.qml
     src/views/sidebar/connectivity/ConnectivityGroup.qml
     src/views/sidebar/connectivity/BluetoothItem.qml
     src/views/sidebar/connectivity/BluetoothPage.qml

@@ -265,11 +265,9 @@ Maui.ScrollColumn
         text1: i18n("Flatpak Permissions")
         text2: !root.controller || !root.controller.available
             ? i18n("Flatpak is not available on this system.")
-            : root.controller.errorMessage.length > 0
-                ? root.controller.errorMessage
-                : root.controller.selectedAppId.length === 0
-                    ? i18n("Install a Flatpak application to manage its sandbox permissions.")
-                    : i18n("Manage the sandbox permissions granted to Flatpak applications.")
+            : root.controller.selectedAppId.length === 0
+                ? i18n("Install a Flatpak application to manage its sandbox permissions.")
+                : i18n("Manage the sandbox permissions granted to Flatpak applications.")
         label2.wrapMode: Text.Wrap
     }
 

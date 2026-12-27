@@ -242,40 +242,5 @@ Maui.ScrollColumn
         }
     }
 
-    Rectangle
-    {
-        visible: root.controller && root.controller.errorMessage.length > 0
-        Layout.fillWidth: true
-        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
-        radius: Maui.Style.radiusV
-        border.color: Maui.Theme.negativeTextColor
-        border.width: 1
-        implicitHeight: _errorLayout.implicitHeight + Maui.Style.contentMargins * 2
-
-        ColumnLayout
-        {
-            id: _errorLayout
-            anchors.fill: parent
-            anchors.margins: Maui.Style.contentMargins
-            spacing: Maui.Style.space.small
-
-            Maui.SectionHeader
-            {
-                Layout.fillWidth: true
-                text1: i18n("Could Not Update Environment")
-                text2: root.controller ? root.controller.errorMessage : ""
-                template.iconSource: "dialog-error"
-                label2.wrapMode: Text.Wrap
-            }
-
-            Button
-            {
-                Layout.alignment: Qt.AlignRight
-                text: i18n("Dismiss")
-                onClicked: root.controller.clearError()
-            }
-        }
-    }
-
     Component.onCompleted: root.reloadSettings()
 }

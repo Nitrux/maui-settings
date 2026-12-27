@@ -10280,3 +10280,563 @@ msgstr "添加配色方案"
 #: src/views/sidebar/appearance/ThemePage.qml:1751
 msgid "Install a KDE color scheme from a .colors file."
 msgstr "从 .colors 文件安装 KDE 配色方案。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:84
+msgid "Change Android Image"
+msgstr "更换 Android 镜像"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:85
+msgid "Update Android Image"
+msgstr "更新 Android 镜像"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:86
+msgid "Install Android Image"
+msgstr "安装 Android 镜像"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:86 src/views/sidebar/applications/WaydroidPage.qml:715
+msgid "Maintenance"
+msgstr "维护"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:89
+msgid "Replace the system image with %1 for all users? Android apps and data may be lost. Back up your data first."
+msgstr "要为所有用户将系统镜像替换为 %1 吗？Android 应用和数据可能会丢失。请先备份数据。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:90
+msgid "Download and apply Android system and vendor updates for all users?"
+msgstr "要为所有用户下载并应用 Android 系统和厂商更新吗？"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:91
+msgid "Download both images again for all users? Back up your data first."
+msgstr "要为所有用户重新下载两个镜像吗？请先备份数据。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:92
+msgid "Remove both images for all users? Android data will be kept."
+msgstr "要为所有用户移除两个镜像吗？Android 数据将保留。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:93
+msgid "Move your Android data to a backup and start with an empty profile?"
+msgstr "要将 Android 数据移至备份并使用空白配置启动吗？"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:94
+msgid "Restore the default desktop, display and compatibility settings?"
+msgstr "要恢复桌面、显示和兼容性的默认设置吗？"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:95
+msgid "Download and install %1 for all users?"
+msgstr "要为所有用户下载并安装 %1 吗？"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:102
+msgid "Waydroid is unavailable"
+msgstr "Waydroid 不可用"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:103
+msgid "Waydroid requires an installed system running outside a virtual machine."
+msgstr "Waydroid 需要在非虚拟机上安装的系统中运行。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:104
+msgid "Install Waydroid to manage Android applications."
+msgstr "请安装 Waydroid 以管理 Android 应用。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:131
+msgid "Downloading and applying Android images…"
+msgstr "正在下载并应用 Android 镜像…"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:132
+msgid "Checking Android images…"
+msgstr "正在检查 Android 镜像…"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:132
+msgid "Reading or applying Waydroid settings…"
+msgstr "正在读取或应用 Waydroid 设置…"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:140
+msgid "Saved to %1"
+msgstr "已保存到 %1"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:146
+msgid "Restart Waydroid to Apply Changes"
+msgstr "重启 Waydroid 以应用更改"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:152
+msgid "Retry"
+msgstr "重试"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:173
+msgid "Android Environment"
+msgstr "Android 环境"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:174
+msgid "Running"
+msgstr "运行中"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:175
+msgid "Suspended"
+msgstr "已挂起"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:176
+msgid "Stopped"
+msgstr "已停止"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:176
+msgid "Not initialized"
+msgstr "未初始化"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:177
+msgid "Android %1"
+msgstr "Android %1"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:185
+msgid "Start"
+msgstr "启动"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:187 src/views/sidebar/applications/WaydroidPage.qml:188
+msgid "Restart"
+msgstr "重启"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:189
+msgid "Android Settings"
+msgstr "Android 设置"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:192
+msgid "Refresh"
+msgstr "刷新"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:234 src/views/sidebar/applications/WaydroidPage.qml:266
+msgid "Android Image"
+msgstr "Android 镜像"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:235
+msgid "This image is managed externally."
+msgstr "此镜像由外部管理。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:236
+msgid "Stop Waydroid before changing or updating the image."
+msgstr "更换或更新镜像前请停止 Waydroid。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:250
+msgid "Check which images are available for this architecture."
+msgstr "检查此架构的可用镜像。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:268
+msgid "Android build • %1"
+msgstr "Android 构建版本 • %1"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:310
+msgid "Preferred image • %1"
+msgstr "首选镜像 • %1"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:246
+msgid "Check for Images and Updates"
+msgstr "检查镜像和更新"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:248
+msgid "An Android update is available."
+msgstr "有可用的 Android 更新。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:249
+msgid "Android is up to date."
+msgstr "Android 已是最新版本。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:234
+msgid "Update Image"
+msgstr "更新镜像"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:331
+msgid "Available build • %1"
+msgstr "可用构建版本 • %1"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:269
+msgid "Vendor update • %1"
+msgstr "厂商更新 • %1"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:256
+msgid "Set as Preferred Image"
+msgstr "设为首选镜像"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:289
+msgid "Includes Google apps and services."
+msgstr "包含 Google 应用和服务。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:290
+msgid "Includes free and open-source applications."
+msgstr "包含自由开源应用。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:291
+msgid "Standard Android image without Google apps or services."
+msgstr "不含 Google 应用和服务的标准 Android 镜像。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:329
+msgid "Change Image"
+msgstr "更换镜像"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:329
+msgid "Install Image"
+msgstr "安装镜像"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:363
+msgid "Restart Waydroid to apply changes to window behavior."
+msgstr "重启 Waydroid 以应用窗口行为更改。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:364
+msgid "Start Waydroid to configure Android windows and input."
+msgstr "启动 Waydroid 以配置 Android 窗口和输入。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:372
+msgid "Start Waydroid at login"
+msgstr "登录时启动 Waydroid"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:400
+msgid "Open apps in separate windows"
+msgstr "在独立窗口中打开应用"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:401
+msgid "Suspend when idle"
+msgstr "空闲时挂起"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:402
+msgid "Reverse scrolling"
+msgstr "反向滚动"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:444
+msgid "Set the Android display size and padding in pixels. Restart Waydroid after applying changes."
+msgstr "以像素为单位设置 Android 显示尺寸和内边距。应用更改后请重启 Waydroid。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:445
+msgid "Start Waydroid to configure the display."
+msgstr "启动 Waydroid 以配置显示。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:454
+msgid "Automatic size"
+msgstr "自动调整尺寸"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:472
+msgid "Horizontal padding"
+msgstr "水平内边距"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:473
+msgid "Vertical padding"
+msgstr "垂直内边距"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:529
+msgid "Restore Defaults"
+msgstr "恢复默认值"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:561
+msgid "Application Compatibility"
+msgstr "应用兼容性"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:562
+msgid "Start Waydroid to configure individual applications."
+msgstr "启动 Waydroid 以单独配置应用。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:563
+msgid "No applications found."
+msgstr "未找到应用。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:563
+msgid "Restart the selected app after changing these options."
+msgstr "更改这些选项后请重启所选应用。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:593
+msgid "Simulate touch input"
+msgstr "模拟触控输入"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:594
+msgid "Report a Wi-Fi connection"
+msgstr "模拟 Wi-Fi 连接"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:609
+msgid "Enabled by an existing wildcard rule."
+msgstr "已由现有通配符规则启用。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:610
+msgid "Android’s property length limit has been reached."
+msgstr "已达到 Android 属性长度上限。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:644
+msgid "Only accessible Android files are counted."
+msgstr "仅统计可访问的 Android 文件。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:683
+msgid "Android Storage Settings"
+msgstr "Android 存储设置"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:716
+msgid "Stop Waydroid before repairing, removing or resetting Android."
+msgstr "修复、移除或重置 Android 前请停止 Waydroid。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:717
+msgid "Back up your Android data before making changes."
+msgstr "更改前请备份 Android 数据。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:723
+msgid "Repair Images"
+msgstr "修复镜像"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:726
+msgid "Reset Settings"
+msgstr "重置设置"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:728
+msgid "Factory Reset"
+msgstr "恢复出厂设置"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:731
+msgid "Remove Images"
+msgstr "移除镜像"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:734
+msgid "Export Diagnostics"
+msgstr "导出诊断信息"
+
+#: src/controllers/waydroidcontroller.cpp:19
+msgid "Operation cancelled."
+msgstr "操作已取消。"
+
+#: src/controllers/waydroidcontroller.cpp:21
+msgid "Could not check Android images. Check your connection and try again."
+msgstr "无法检查 Android 镜像。请检查网络连接后重试。"
+
+#: src/controllers/waydroidcontroller.cpp:23
+msgid "Android did not finish starting. Check the Waydroid container and try again."
+msgstr "Android 未完成启动。请检查 Waydroid 容器后重试。"
+
+#: src/controllers/waydroidcontroller.cpp:25
+msgid "Could not read Waydroid settings."
+msgstr "无法读取 Waydroid 设置。"
+
+#: src/controllers/waydroidcontroller.cpp:26
+msgid "Waydroid could not complete the operation. Refresh its status and try again."
+msgstr "Waydroid 无法完成操作。请刷新状态后重试。"
+
+#: src/views/sidebar/applications/WaydroidItem.qml:5
+msgid "Waydroid"
+msgstr "Waydroid"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:32
+msgid "Free software (FOSS)"
+msgstr "自由软件 (FOSS)"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:184
+msgid "Start or stop Android for the current user."
+msgstr "为当前用户启动或停止 Android。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:187
+msgid "Close running apps and restart Android."
+msgstr "关闭正在运行的应用并重启 Android。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:189
+msgid "Manage Android accounts, permissions and applications."
+msgstr "管理 Android 账号、权限和应用。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:191
+msgid "Reload the session status and Android settings."
+msgstr "重新加载会话状态和 Android 设置。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:237
+msgid "Manage the Android image for all users."
+msgstr "管理所有用户的 Android 镜像。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:256
+msgid "Check"
+msgstr "检查"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:277
+msgid "Update"
+msgstr "更新"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:287
+msgid "Image type"
+msgstr "镜像类型"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:312
+msgid "Use this image for new installations."
+msgstr "新安装时使用此镜像。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:337
+msgid "Change"
+msgstr "更换"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:337
+msgid "Install"
+msgstr "安装"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:374
+msgid "Start Android automatically when you sign in."
+msgstr "登录时自动启动 Android。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:400
+msgid "Give each Android app its own desktop window."
+msgstr "在独立的桌面窗口中打开每个 Android 应用。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:401
+msgid "Pause Android when no apps are active."
+msgstr "没有活动应用时挂起 Android。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:402
+msgid "Invert the scroll direction inside Android apps."
+msgstr "在 Android 应用中反转滚动方向。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:456
+msgid "Match the size of the desktop display."
+msgstr "匹配桌面显示尺寸。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:470
+msgid "Set the width of the Android display in pixels."
+msgstr "设置 Android 显示宽度（像素）。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:471
+msgid "Set the height of the Android display in pixels."
+msgstr "设置 Android 显示高度（像素）。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:472
+msgid "Reserve space along the sides of the display."
+msgstr "在屏幕左右两侧预留空间。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:473
+msgid "Reserve space above and below the display."
+msgstr "在屏幕上下两侧预留空间。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:506
+msgid "Display settings"
+msgstr "显示设置"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:508
+msgid "Apply the selected size and padding to Android."
+msgstr "将所选尺寸和内边距应用于 Android。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:531
+msgid "Use automatic sizing without extra padding."
+msgstr "自动调整尺寸，不添加额外内边距。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:574
+msgid "Application"
+msgstr "应用"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:593
+msgid "Treat mouse clicks as screen taps."
+msgstr "将鼠标点击视为屏幕轻触。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:594
+msgid "Let this app detect a Wi-Fi connection."
+msgstr "让此应用检测到 Wi-Fi 连接。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:652
+msgid "Android images"
+msgstr "Android 镜像"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:662
+msgid "Apps and data"
+msgstr "应用和数据"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:672
+msgid "Available space"
+msgstr "可用空间"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:685
+msgid "View storage usage by application."
+msgstr "查看各应用的存储空间用量。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:723
+msgid "Download the system and vendor images again."
+msgstr "重新下载系统和厂商镜像。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:724
+msgid "Repair"
+msgstr "修复"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:726
+msgid "Restore desktop, display and compatibility defaults."
+msgstr "恢复桌面、显示和兼容性的默认设置。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:728
+msgid "Back up your data and create an empty Android profile."
+msgstr "备份数据并创建空白 Android 配置。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:731
+msgid "Remove the system and vendor images but keep Android data."
+msgstr "移除系统和厂商镜像，保留 Android 数据。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:734
+msgid "Save a report with session and image information."
+msgstr "保存包含会话和镜像信息的报告。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:735
+msgid "Export"
+msgstr "导出"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:104
+msgid "Manage Android images, desktop integration and app compatibility."
+msgstr "管理 Android 镜像、桌面集成和应用兼容性。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:150
+msgid "Starting"
+msgstr "正在启动"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:150
+msgid "Stopping"
+msgstr "正在停止"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:115 src/views/sidebar/applications/WaydroidPage.qml:152
+msgid "Restarting"
+msgstr "正在重启"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:154 src/views/sidebar/applications/WaydroidPage.qml:666
+msgid "Opening"
+msgstr "正在打开"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:221
+msgid "Checking"
+msgstr "正在检查"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:244
+msgid "Updating"
+msgstr "正在更新"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:291
+msgid "Saving"
+msgstr "正在保存"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:311
+msgid "Changing"
+msgstr "正在更改"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:311
+msgid "Installing"
+msgstr "正在安装"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:484
+msgid "Applying"
+msgstr "正在应用"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:509 src/views/sidebar/applications/WaydroidPage.qml:703 src/views/sidebar/applications/WaydroidPage.qml:706
+msgid "Resetting"
+msgstr "正在重置"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:701
+msgid "Repairing"
+msgstr "正在修复"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:709
+msgid "Removing"
+msgstr "正在移除"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:711
+msgid "Exporting"
+msgstr "正在导出"
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:378 src/views/sidebar/connectivity/NetworkPage.qml:384
+msgid "Configure IPv4"
+msgstr "配置 IPv4"
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:417 src/views/sidebar/connectivity/NetworkPage.qml:423
+msgid "Configure IPv6"
+msgstr "配置 IPv6"
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:380 src/views/sidebar/connectivity/NetworkPage.qml:419
+msgid "Show addresses, gateway and DNS."
+msgstr "显示地址、网关和 DNS。"
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:460
+msgid "Join when available."
+msgstr "可用时连接。"

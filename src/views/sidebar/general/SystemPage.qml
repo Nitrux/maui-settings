@@ -89,8 +89,10 @@ Maui.ScrollColumn
                 root.trashSaveFailed = true
         }
         root.savedLimits = saved
-        if (root.trashSaveFailed)
+        if (root.trashSaveFailed) {
+            Maui.App.rootComponent.notify("dialog-error", i18n("Trash limit"), i18n("Could not save the Trash limit."))
             return false
+        }
 
         if (root.selectedHostName !== root.savedHostName)
             root.manager.setHostName(root.selectedHostName)
@@ -102,6 +104,11 @@ Maui.ScrollColumn
     Connections
     {
         target: root.manager
+
+        function onErrorMessageChanged() {
+            if (root.manager.errorMessage)
+                Maui.App.rootComponent.notify("dialog-error", passwordDialog.visible ? i18n("Password change failed") : i18n("System"), root.manager.errorMessage)
+        }
 
         function onTrashLocationsLoaded(locations) {
             root.trashLocations = locations
@@ -981,7 +988,6 @@ Maui.ScrollColumn
                 if (oldPin) oldPin.clear()
                 if (newPin) newPin.clear()
                 if (confirmPin) confirmPin.clear()
-                if (status) status.text = ""
             }
 
             Maui.SectionHeader
@@ -1048,8 +1054,7 @@ Maui.ScrollColumn
             Maui.FlexSectionItem {
                 Layout.fillWidth: true
                 label1.text: i18n("Trash limit")
-                label2.text: root.trashSaveFailed ? i18n("Could not save the Trash limit.")
-                                                : i18n("Choose a partition and adjust its Trash limit.")
+                label2.text: i18n("Choose a partition and adjust its Trash limit.")
                 label2.wrapMode: Text.WordWrap
 
                 Button {
@@ -1143,12 +1148,10 @@ Maui.ScrollColumn
             ? i18n("Change Password for %1", passwordUser.currentText) : i18n("Change Password")
         modal: true
         standardButtons: Dialog.Cancel | Dialog.Apply
-        property string feedback: ""
 
         function clearForm() {
             accountPassword.clear()
             confirmPassword.clear()
-            feedback = ""
         }
 
         onOpened: {
@@ -1164,9 +1167,7 @@ Maui.ScrollColumn
                 && accountPassword.length > 0 && accountPassword.text === confirmPassword.text)
         }
         onApplied: {
-            feedback = ""
             root.manager.updateUser(passwordUser.currentText, accountPassword.text, "")
-            feedback = root.manager.errorMessage
         }
         Maui.FlexSectionItem {
             Layout.fillWidth: true
@@ -1274,22 +1275,8 @@ Maui.ScrollColumn
                 Layout.fillWidth: true
             }
         }
-        Maui.FlexSectionItem {
-            leftPadding: 0
-            rightPadding: 0
-            Layout.fillWidth: true
-            visible: passwordDialog.feedback.length > 0
-            flat: false
-            iconSource: "emblem-error"
-            label1.text: i18n("Password change failed")
-            label2.text: passwordDialog.feedback
-            label2.wrapMode: Text.WordWrap
-        }
         Connections {
             target: root.manager
-            function onErrorMessageChanged() {
-                if (passwordDialog.visible) passwordDialog.feedback = root.manager.errorMessage
-            }
             function onOperationSucceeded(message) {
                 if (passwordDialog.visible && message === "User updated.") passwordDialog.close()
             }
@@ -1462,18 +1449,6 @@ Maui.ScrollColumn
                 Accessible.name: fingerField.label1.text
             }
         }
-        Maui.FlexSectionItem {
-            leftPadding: 0
-            rightPadding: 0
-            Layout.fillWidth: true
-            visible: fingerprintDialog.step === "list" && fingerprintDialog.feedback.length > 0
-            flat: false
-            iconSource: "emblem-information"
-            label1.text: i18n("Fingerprints")
-            label2.text: fingerprintDialog.feedback
-            label2.wrapMode: Text.WordWrap
-        }
-
         Maui.GridItemTemplate {
             Layout.fillWidth: true
             visible: fingerprintDialog.step !== "list"
@@ -1533,7 +1508,6 @@ Maui.ScrollColumn
                     if (fingerprintDialog.scanType === "swipe") return i18n("Swipe your finger across the reader, then repeat.")
                     if (fingerprintDialog.scanType === "press") return i18n("Touch the reader, then lift your finger and repeat.")
                     return i18n("Scan your finger again until enrollment is complete.")
-                case "complete": return i18n("Fingerprint added.")
                 default: return ""
                 }
             }
@@ -1563,11 +1537,14 @@ Maui.ScrollColumn
             }
             function onEnrollmentFeedback(message) { fingerprintDialog.feedback = message }
             function onEnrollmentFinished(success, message) {
-                fingerprintDialog.feedback = message
+                fingerprintDialog.feedback = ""
+                if (message || success)
+                    Maui.App.rootComponent.notify(success ? "dialog-ok" : "dialog-error", i18n("Fingerprints"), message || i18n("Fingerprint added."))
                 fingerprintDialog.step = success ? "complete" : "failed"
             }
             function onCredentialMessage(message) {
-                if (fingerprintDialog.visible && fingerprintDialog.step === "list") fingerprintDialog.feedback = message
+                if (fingerprintDialog.visible && fingerprintDialog.step === "list" && message)
+                    Maui.App.rootComponent.notify("dialog-information", i18n("Fingerprints"), message)
             }
         }
     }
@@ -1603,7 +1580,6 @@ Maui.ScrollColumn
                 && (!newPin.visible || (newPin.acceptableInput && newPin.text === confirmPin.text)))
         }
         onApplied: {
-            status.text = ""
             root.manager.manageCredential(credentialCard.operation, oldPin.text, newPin.text)
             oldPin.clear()
             newPin.clear()
@@ -1709,34 +1685,13 @@ Maui.ScrollColumn
             label2.wrapMode: Text.WordWrap
         }
 
-        Maui.FlexSectionItem {
-            leftPadding: 0
-            rightPadding: 0
-            id: status
-            visible: text.length > 0
-            Layout.fillWidth: true
-            flat: false
-            iconSource: "emblem-information"
-            label1.text: i18n("PIN")
-            label2.text: status.text
-            label2.wrapMode: Text.WordWrap
-        }
-
         Connections
         {
             target: root.manager
             function onPinOperationSucceeded() { pinDialog.close() }
-            function onCredentialMessage(message) { if (pinDialog.visible) status.text = message }
+            function onCredentialMessage(message) { if (pinDialog.visible && message) Maui.App.rootComponent.notify("dialog-error", i18n("PIN"), message) }
         }
     }
 
 
-    Label
-    {
-        Layout.fillWidth: true
-        visible: root.manager && root.manager.errorMessage.length > 0
-        text: root.manager ? root.manager.errorMessage : ""
-        color: Maui.Theme.negativeTextColor
-        wrapMode: Text.WordWrap
-    }
 }

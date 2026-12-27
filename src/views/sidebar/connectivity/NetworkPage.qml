@@ -360,49 +360,91 @@ Maui.ScrollColumn
         }
         width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
         height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
-        implicitWidth: Maui.Style.units.gridUnit * 22
+        implicitWidth: Maui.Style.units.gridUnit * 26
         title: i18n("Edit %1", root.selectedSsid)
+        onAboutToShow: {
+            _showIpv4.checked = false
+            _showIpv6.checked = false
+        }
         Maui.FlexSectionItem {
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true; label1.text: i18n("Profile name"); label2.text: i18n("The name shown for this saved NetworkManager connection."); TextField { id: _profileName; Layout.fillWidth: true; placeholderText: i18n("Profile name") } }
+        Maui.SectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            flat: true
+            label1.text: i18n("Configure IPv4")
+            label1.elide: Text.ElideRight
+            label2.text: i18n("Show addresses, gateway and DNS.")
+            label2.wrapMode: Text.Wrap
+            template.content: Switch {
+                id: _showIpv4
+                Accessible.name: i18n("Configure IPv4")
+            }
+        }
         Maui.FlexSectionItem {
+            visible: _showIpv4.checked
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true; label1.text: i18n("IPv4 configuration"); label2.text: i18n("Choose automatic addressing or enter a fixed IPv4 address below."); ComboBox { id: _ipv4Method; Layout.fillWidth: true; model: [i18n("Automatic"), i18n("Automatic (addresses only)"), i18n("Manual")]; displayText: currentText } }
         Maui.FlexSectionItem {
+            visible: _showIpv4.checked
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true; label1.text: i18n("IPv4 addresses"); label2.text: i18n("Enter one or more addresses using address/prefix notation, such as 192.168.1.20/24."); TextField { id: _ipv4Addresses; Layout.fillWidth: true; placeholderText: i18n("IPv4 addresses (address/prefix)") } }
         Maui.FlexSectionItem {
+            visible: _showIpv4.checked
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true; label1.text: i18n("IPv4 gateway"); label2.text: i18n("The router used to reach other networks."); TextField { id: _ipv4Gateway; Layout.fillWidth: true; placeholderText: i18n("IPv4 gateway") } }
         Maui.FlexSectionItem {
+            visible: _showIpv4.checked
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true; label1.text: i18n("IPv4 DNS servers"); label2.text: i18n("Optional name servers, separated by spaces or commas."); TextField { id: _ipv4Dns; Layout.fillWidth: true; placeholderText: i18n("IPv4 DNS servers") } }
         Maui.FlexSectionItem {
+            visible: _showIpv4.checked
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true; label1.text: i18n("IPv4 search domains"); label2.text: i18n("Optional domains used when resolving short host names."); TextField { id: _ipv4SearchDomains; Layout.fillWidth: true; placeholderText: i18n("IPv4 search domains") } }
+        Maui.SectionItem {
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            flat: true
+            label1.text: i18n("Configure IPv6")
+            label1.elide: Text.ElideRight
+            label2.text: i18n("Show addresses, gateway and DNS.")
+            label2.wrapMode: Text.Wrap
+            template.content: Switch {
+                id: _showIpv6
+                Accessible.name: i18n("Configure IPv6")
+            }
+        }
         Maui.FlexSectionItem {
+            visible: _showIpv6.checked
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true; label1.text: i18n("IPv6 configuration"); label2.text: i18n("Choose automatic, manual, or disabled IPv6 addressing."); ComboBox { id: _ipv6Method; Layout.fillWidth: true; model: [i18n("Automatic"), i18n("Automatic (addresses only)"), i18n("Manual"), i18n("Disabled")]; displayText: currentText } }
         Maui.FlexSectionItem {
+            visible: _showIpv6.checked
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true; label1.text: i18n("IPv6 addresses"); label2.text: i18n("Enter IPv6 addresses using address/prefix notation, such as 2001:db8::20/64."); TextField { id: _ipv6Addresses; Layout.fillWidth: true; placeholderText: i18n("IPv6 addresses (address/prefix)") } }
         Maui.FlexSectionItem {
+            visible: _showIpv6.checked
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true; label1.text: i18n("IPv6 gateway"); label2.text: i18n("The IPv6 router used to reach other networks."); TextField { id: _ipv6Gateway; Layout.fillWidth: true; placeholderText: i18n("IPv6 gateway") } }
         Maui.FlexSectionItem {
+            visible: _showIpv6.checked
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true; label1.text: i18n("IPv6 DNS servers"); label2.text: i18n("Optional IPv6 name servers, separated by spaces or commas."); TextField { id: _ipv6Dns; Layout.fillWidth: true; placeholderText: i18n("IPv6 DNS servers") } }
         Maui.FlexSectionItem {
+            visible: _showIpv6.checked
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true; label1.text: i18n("IPv6 search domains"); label2.text: i18n("Optional IPv6 domains used when resolving short host names."); TextField { id: _ipv6SearchDomains; Layout.fillWidth: true; placeholderText: i18n("IPv6 search domains") } }
@@ -415,31 +457,10 @@ Maui.ScrollColumn
             flat: true
             label1.text: i18n("Connect automatically")
             label1.elide: Text.ElideRight
-            label2.text: i18n("Join this network whenever it is available.")
+            label2.text: i18n("Join when available.")
             label2.wrapMode: Text.Wrap
             template.content: Switch
             {
-                property Item wideParent
-                property Item responsiveSectionItem
-                readonly property bool responsiveNarrow: responsiveSectionItem && (Maui.Handy.isMobile || responsiveSectionItem.width < Maui.Style.units.gridUnit * 30)
-
-                function updateResponsiveParent()
-                {
-                    if (!wideParent || !responsiveSectionItem)
-                        return
-
-                    parent = responsiveNarrow ? responsiveSectionItem.contentItem : wideParent
-                }
-
-                onResponsiveNarrowChanged: updateResponsiveParent()
-
-                Component.onCompleted:
-                {
-                    const originalParent = parent
-                    responsiveSectionItem = originalParent.parent.parent.parent
-                    wideParent = originalParent
-                    updateResponsiveParent()
-                }
                 id: _autoConnectSwitch
                 checked: root.selectedAutoConnect
                 onClicked:

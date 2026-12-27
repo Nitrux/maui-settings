@@ -10528,3 +10528,563 @@ msgstr "Ajouter un schéma de couleurs"
 #: src/views/sidebar/appearance/ThemePage.qml:1751
 msgid "Install a KDE color scheme from a .colors file."
 msgstr "Installez un schéma de couleurs KDE à partir d’un fichier .colors."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:84
+msgid "Change Android Image"
+msgstr "Changer l’image Android"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:85
+msgid "Update Android Image"
+msgstr "Mettre à jour l’image Android"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:86
+msgid "Install Android Image"
+msgstr "Installer l’image Android"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:86 src/views/sidebar/applications/WaydroidPage.qml:715
+msgid "Maintenance"
+msgstr "Maintenance"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:89
+msgid "Replace the system image with %1 for all users? Android apps and data may be lost. Back up your data first."
+msgstr "Remplacer l’image système par %1 pour tous les utilisateurs ? Les applications et données Android risquent d’être perdues. Faites d’abord une sauvegarde."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:90
+msgid "Download and apply Android system and vendor updates for all users?"
+msgstr "Télécharger et appliquer les mises à jour du système Android et du fournisseur pour tous les utilisateurs ?"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:91
+msgid "Download both images again for all users? Back up your data first."
+msgstr "Télécharger à nouveau les deux images pour tous les utilisateurs ? Faites d’abord une sauvegarde."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:92
+msgid "Remove both images for all users? Android data will be kept."
+msgstr "Supprimer les deux images pour tous les utilisateurs ? Les données Android seront conservées."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:93
+msgid "Move your Android data to a backup and start with an empty profile?"
+msgstr "Déplacer vos données Android vers une sauvegarde et démarrer avec un profil vide ?"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:94
+msgid "Restore the default desktop, display and compatibility settings?"
+msgstr "Rétablir les paramètres par défaut du bureau, de l’affichage et de la compatibilité ?"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:95
+msgid "Download and install %1 for all users?"
+msgstr "Télécharger et installer %1 pour tous les utilisateurs ?"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:102
+msgid "Waydroid is unavailable"
+msgstr "Waydroid est indisponible"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:103
+msgid "Waydroid requires an installed system running outside a virtual machine."
+msgstr "Waydroid nécessite un système installé hors d’une machine virtuelle."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:104
+msgid "Install Waydroid to manage Android applications."
+msgstr "Installez Waydroid pour gérer les applications Android."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:131
+msgid "Downloading and applying Android images…"
+msgstr "Téléchargement et application des images Android…"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:132
+msgid "Checking Android images…"
+msgstr "Recherche d’images Android…"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:132
+msgid "Reading or applying Waydroid settings…"
+msgstr "Lecture ou application des paramètres de Waydroid…"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:140
+msgid "Saved to %1"
+msgstr "Enregistré dans %1"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:146
+msgid "Restart Waydroid to Apply Changes"
+msgstr "Redémarrer Waydroid pour appliquer les modifications"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:152
+msgid "Retry"
+msgstr "Réessayer"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:173
+msgid "Android Environment"
+msgstr "Environnement Android"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:174
+msgid "Running"
+msgstr "En cours d’exécution"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:175
+msgid "Suspended"
+msgstr "Suspendu"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:176
+msgid "Stopped"
+msgstr "Arrêté"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:176
+msgid "Not initialized"
+msgstr "Non initialisé"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:177
+msgid "Android %1"
+msgstr "Android %1"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:185
+msgid "Start"
+msgstr "Démarrer"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:187 src/views/sidebar/applications/WaydroidPage.qml:188
+msgid "Restart"
+msgstr "Redémarrer"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:189
+msgid "Android Settings"
+msgstr "Paramètres Android"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:192
+msgid "Refresh"
+msgstr "Actualiser"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:234 src/views/sidebar/applications/WaydroidPage.qml:266
+msgid "Android Image"
+msgstr "Image Android"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:235
+msgid "This image is managed externally."
+msgstr "Cette image est gérée en externe."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:236
+msgid "Stop Waydroid before changing or updating the image."
+msgstr "Arrêtez Waydroid avant de changer ou de mettre à jour l’image."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:250
+msgid "Check which images are available for this architecture."
+msgstr "Recherchez les images disponibles pour cette architecture."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:268
+msgid "Android build • %1"
+msgstr "Version d’Android • %1"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:310
+msgid "Preferred image • %1"
+msgstr "Image préférée • %1"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:246
+msgid "Check for Images and Updates"
+msgstr "Rechercher des images et des mises à jour"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:248
+msgid "An Android update is available."
+msgstr "Une mise à jour d’Android est disponible."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:249
+msgid "Android is up to date."
+msgstr "Android est à jour."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:234
+msgid "Update Image"
+msgstr "Mettre à jour l’image"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:331
+msgid "Available build • %1"
+msgstr "Version disponible • %1"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:269
+msgid "Vendor update • %1"
+msgstr "Mise à jour du fournisseur • %1"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:256
+msgid "Set as Preferred Image"
+msgstr "Définir comme image préférée"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:289
+msgid "Includes Google apps and services."
+msgstr "Inclut les applications et services Google."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:290
+msgid "Includes free and open-source applications."
+msgstr "Inclut des applications libres et open source."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:291
+msgid "Standard Android image without Google apps or services."
+msgstr "Image Android standard sans applications ni services Google."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:329
+msgid "Change Image"
+msgstr "Changer d’image"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:329
+msgid "Install Image"
+msgstr "Installer l’image"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:363
+msgid "Restart Waydroid to apply changes to window behavior."
+msgstr "Redémarrez Waydroid pour appliquer les modifications du comportement des fenêtres."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:364
+msgid "Start Waydroid to configure Android windows and input."
+msgstr "Démarrez Waydroid pour configurer les fenêtres et la saisie Android."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:372
+msgid "Start Waydroid at login"
+msgstr "Démarrer Waydroid à la connexion"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:400
+msgid "Open apps in separate windows"
+msgstr "Ouvrir les applications dans des fenêtres séparées"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:401
+msgid "Suspend when idle"
+msgstr "Suspendre en cas d’inactivité"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:402
+msgid "Reverse scrolling"
+msgstr "Inverser le défilement"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:444
+msgid "Set the Android display size and padding in pixels. Restart Waydroid after applying changes."
+msgstr "Définissez la taille et les marges de l’écran Android en pixels. Redémarrez Waydroid après avoir appliqué les modifications."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:445
+msgid "Start Waydroid to configure the display."
+msgstr "Démarrez Waydroid pour configurer l’affichage."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:454
+msgid "Automatic size"
+msgstr "Taille automatique"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:472
+msgid "Horizontal padding"
+msgstr "Marge horizontale"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:473
+msgid "Vertical padding"
+msgstr "Marge verticale"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:529
+msgid "Restore Defaults"
+msgstr "Rétablir les valeurs par défaut"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:561
+msgid "Application Compatibility"
+msgstr "Compatibilité des applications"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:562
+msgid "Start Waydroid to configure individual applications."
+msgstr "Démarrez Waydroid pour configurer chaque application."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:563
+msgid "No applications found."
+msgstr "Aucune application trouvée."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:563
+msgid "Restart the selected app after changing these options."
+msgstr "Redémarrez l’application sélectionnée après avoir modifié ces options."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:593
+msgid "Simulate touch input"
+msgstr "Simuler la saisie tactile"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:594
+msgid "Report a Wi-Fi connection"
+msgstr "Signaler une connexion Wi-Fi"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:609
+msgid "Enabled by an existing wildcard rule."
+msgstr "Activé par une règle existante avec caractère générique."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:610
+msgid "Android’s property length limit has been reached."
+msgstr "La longueur maximale de la propriété Android est atteinte."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:644
+msgid "Only accessible Android files are counted."
+msgstr "Seuls les fichiers Android accessibles sont comptés."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:683
+msgid "Android Storage Settings"
+msgstr "Paramètres de stockage Android"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:716
+msgid "Stop Waydroid before repairing, removing or resetting Android."
+msgstr "Arrêtez Waydroid avant de réparer, supprimer ou réinitialiser Android."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:717
+msgid "Back up your Android data before making changes."
+msgstr "Sauvegardez vos données Android avant toute modification."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:723
+msgid "Repair Images"
+msgstr "Réparer les images"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:726
+msgid "Reset Settings"
+msgstr "Réinitialiser les paramètres"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:728
+msgid "Factory Reset"
+msgstr "Rétablir la configuration d’usine"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:731
+msgid "Remove Images"
+msgstr "Supprimer les images"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:734
+msgid "Export Diagnostics"
+msgstr "Exporter le diagnostic"
+
+#: src/controllers/waydroidcontroller.cpp:19
+msgid "Operation cancelled."
+msgstr "Opération annulée."
+
+#: src/controllers/waydroidcontroller.cpp:21
+msgid "Could not check Android images. Check your connection and try again."
+msgstr "Impossible de vérifier les images Android. Vérifiez votre connexion et réessayez."
+
+#: src/controllers/waydroidcontroller.cpp:23
+msgid "Android did not finish starting. Check the Waydroid container and try again."
+msgstr "Android n’a pas fini de démarrer. Vérifiez le conteneur Waydroid et réessayez."
+
+#: src/controllers/waydroidcontroller.cpp:25
+msgid "Could not read Waydroid settings."
+msgstr "Impossible de lire les paramètres de Waydroid."
+
+#: src/controllers/waydroidcontroller.cpp:26
+msgid "Waydroid could not complete the operation. Refresh its status and try again."
+msgstr "Waydroid n’a pas pu terminer l’opération. Actualisez son état et réessayez."
+
+#: src/views/sidebar/applications/WaydroidItem.qml:5
+msgid "Waydroid"
+msgstr "Waydroid"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:32
+msgid "Free software (FOSS)"
+msgstr "Logiciels libres (FOSS)"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:184
+msgid "Start or stop Android for the current user."
+msgstr "Démarrer ou arrêter Android pour l’utilisateur actuel."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:187
+msgid "Close running apps and restart Android."
+msgstr "Fermer les applications en cours et redémarrer Android."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:189
+msgid "Manage Android accounts, permissions and applications."
+msgstr "Gérer les comptes, les autorisations et les applications Android."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:191
+msgid "Reload the session status and Android settings."
+msgstr "Actualiser l’état de la session et les paramètres Android."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:237
+msgid "Manage the Android image for all users."
+msgstr "Gérer l’image Android pour tous les utilisateurs."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:256
+msgid "Check"
+msgstr "Vérifier"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:277
+msgid "Update"
+msgstr "Mettre à jour"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:287
+msgid "Image type"
+msgstr "Type d’image"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:312
+msgid "Use this image for new installations."
+msgstr "Utiliser cette image pour les nouvelles installations."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:337
+msgid "Change"
+msgstr "Changer"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:337
+msgid "Install"
+msgstr "Installer"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:374
+msgid "Start Android automatically when you sign in."
+msgstr "Démarrer Android automatiquement à la connexion."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:400
+msgid "Give each Android app its own desktop window."
+msgstr "Ouvrir chaque application Android dans sa propre fenêtre sur le bureau."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:401
+msgid "Pause Android when no apps are active."
+msgstr "Suspendre Android quand aucune application n’est active."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:402
+msgid "Invert the scroll direction inside Android apps."
+msgstr "Inverser le sens du défilement dans les applications Android."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:456
+msgid "Match the size of the desktop display."
+msgstr "Adapter la taille à celle de l’écran du bureau."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:470
+msgid "Set the width of the Android display in pixels."
+msgstr "Définir la largeur de l’écran Android en pixels."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:471
+msgid "Set the height of the Android display in pixels."
+msgstr "Définir la hauteur de l’écran Android en pixels."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:472
+msgid "Reserve space along the sides of the display."
+msgstr "Réserver de l’espace sur les côtés de l’écran."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:473
+msgid "Reserve space above and below the display."
+msgstr "Réserver de l’espace en haut et en bas de l’écran."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:506
+msgid "Display settings"
+msgstr "Paramètres d’affichage"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:508
+msgid "Apply the selected size and padding to Android."
+msgstr "Appliquer la taille et les marges sélectionnées à Android."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:531
+msgid "Use automatic sizing without extra padding."
+msgstr "Utiliser la taille automatique sans marges supplémentaires."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:574
+msgid "Application"
+msgstr "Application"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:593
+msgid "Treat mouse clicks as screen taps."
+msgstr "Interpréter les clics comme des pressions sur l’écran."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:594
+msgid "Let this app detect a Wi-Fi connection."
+msgstr "Permettre à cette application de détecter une connexion Wi-Fi."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:652
+msgid "Android images"
+msgstr "Images Android"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:662
+msgid "Apps and data"
+msgstr "Applications et données"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:672
+msgid "Available space"
+msgstr "Espace disponible"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:685
+msgid "View storage usage by application."
+msgstr "Afficher le stockage utilisé par application."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:723
+msgid "Download the system and vendor images again."
+msgstr "Télécharger à nouveau les images système et fournisseur."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:724
+msgid "Repair"
+msgstr "Réparer"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:726
+msgid "Restore desktop, display and compatibility defaults."
+msgstr "Rétablir les paramètres par défaut du bureau, de l’affichage et de la compatibilité."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:728
+msgid "Back up your data and create an empty Android profile."
+msgstr "Sauvegarder vos données et créer un profil Android vide."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:731
+msgid "Remove the system and vendor images but keep Android data."
+msgstr "Supprimer les images système et fournisseur en conservant les données Android."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:734
+msgid "Save a report with session and image information."
+msgstr "Enregistrer un rapport sur la session et l’image."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:735
+msgid "Export"
+msgstr "Exporter"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:104
+msgid "Manage Android images, desktop integration and app compatibility."
+msgstr "Gérez les images Android, l’intégration au bureau et la compatibilité des applications."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:150
+msgid "Starting"
+msgstr "Démarrage"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:150
+msgid "Stopping"
+msgstr "Arrêt en cours"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:115 src/views/sidebar/applications/WaydroidPage.qml:152
+msgid "Restarting"
+msgstr "Redémarrage"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:154 src/views/sidebar/applications/WaydroidPage.qml:666
+msgid "Opening"
+msgstr "Ouverture"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:221
+msgid "Checking"
+msgstr "Recherche"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:244
+msgid "Updating"
+msgstr "Mise à jour"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:291
+msgid "Saving"
+msgstr "Enregistrement"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:311
+msgid "Changing"
+msgstr "Modification"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:311
+msgid "Installing"
+msgstr "Installation"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:484
+msgid "Applying"
+msgstr "Application en cours"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:509 src/views/sidebar/applications/WaydroidPage.qml:703 src/views/sidebar/applications/WaydroidPage.qml:706
+msgid "Resetting"
+msgstr "Réinitialisation"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:701
+msgid "Repairing"
+msgstr "Réparation"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:709
+msgid "Removing"
+msgstr "Suppression"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:711
+msgid "Exporting"
+msgstr "Exportation"
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:378 src/views/sidebar/connectivity/NetworkPage.qml:384
+msgid "Configure IPv4"
+msgstr "Configurer IPv4"
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:417 src/views/sidebar/connectivity/NetworkPage.qml:423
+msgid "Configure IPv6"
+msgstr "Configurer IPv6"
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:380 src/views/sidebar/connectivity/NetworkPage.qml:419
+msgid "Show addresses, gateway and DNS."
+msgstr "Afficher les adresses, la passerelle et le DNS."
+
+#: src/views/sidebar/connectivity/NetworkPage.qml:460
+msgid "Join when available."
+msgstr "Se connecter dès que possible."

@@ -28,6 +28,10 @@
         <file>views/sidebar/applications/DefaultsPage.qml</file>
         <file>views/sidebar/applications/DefaultAppsItem.qml</file>
         <file>views/sidebar/applications/DefaultAppsPage.qml</file>
+        <file>views/sidebar/applications/WaydroidItem.qml</file>
+        <file>views/sidebar/applications/WaydroidPage.qml</file>
+        <file>views/sidebar/applications/ActionBusyIndicator.qml</file>
+        <file>views/sidebar/applications/ActionOperationLabel.qml</file>
         <file>views/sidebar/connectivity/ConnectivityGroup.qml</file>
         <file>views/sidebar/connectivity/BluetoothItem.qml</file>
         <file>views/sidebar/connectivity/BluetoothPage.qml</file>

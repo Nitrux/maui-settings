@@ -51,6 +51,68 @@ Maui.ApplicationWindow
     property string filterQuery: ""
     property var pendingResetPage: null
 
+    readonly property bool checkingWaydroid: waydroidController.busy && waydroidController.action === "check"
+    onCheckingWaydroidChanged: {
+        if (!checkingWaydroid && !waydroidController.error && waydroidController.state.update === false)
+            root.notify("dialog-ok", i18n("Waydroid"), i18n("Android is up to date."))
+    }
+
+    readonly property bool exportingWaydroid: waydroidController.busy && waydroidController.action === "export"
+    onExportingWaydroidChanged: {
+        if (!exportingWaydroid && !waydroidController.error && waydroidController.state.file)
+            root.notify("dialog-ok", i18n("Waydroid"), i18n("Saved to %1", waydroidController.state.file))
+    }
+
+    readonly property var errorController: {
+        switch (currentSection) {
+        case "applications-defaults": return mimeController
+        case "applications-waydroid":
+        case "security-login-autostart": return autostartController
+        case "security-login-environment-variables": return environmentController
+        case "security-login-flatpak-permissions": return flatpakPermissionsController
+        default: return null
+        }
+    }
+    Connections {
+        target: root.errorController
+        function onErrorMessageChanged() { root.showPageError() }
+    }
+    onErrorControllerChanged: Qt.callLater(root.showPageError)
+
+    function showPageError() {
+        if (!errorController || !errorController.errorMessage)
+            return
+        const title = errorController === mimeController ? i18n("Could Not Update Defaults")
+            : errorController === environmentController ? i18n("Could Not Update Environment")
+            : errorController === flatpakPermissionsController ? i18n("Flatpak Permissions")
+            : i18n("Autostart Status")
+        root.notify("dialog-error", title, errorController.errorMessage)
+        errorController.clearError()
+    }
+
+    // Keep the retry action alive if the user leaves the page while the toast is open.
+    property Action retryWaydroidRead: Action {
+        text: i18n("Retry")
+        onTriggered: waydroidController.probe()
+    }
+    readonly property string waydroidError: waydroidController.error
+    property string notifiedWaydroidError: ""
+    onWaydroidErrorChanged: showWaydroidError()
+    onCurrentSectionChanged: showWaydroidError()
+
+    function showWaydroidError()
+    {
+        if (!waydroidError) {
+            notifiedWaydroidError = ""
+            return
+        }
+        if (currentSection !== "applications-waydroid" || waydroidError === notifiedWaydroidError)
+            return
+        notifiedWaydroidError = waydroidError
+        root.notify("dialog-error", i18n("Waydroid"), waydroidError,
+                    waydroidController.state.status ? [] : [retryWaydroidRead])
+    }
+
     function cardColor(card)
     {
         const background = card.Maui.Theme.alternateBackgroundColor
@@ -107,6 +169,8 @@ Maui.ApplicationWindow
             return _defaultsPageLoader.item
         case "applications-default-apps":
             return _defaultAppsPageLoader.item
+        case "applications-waydroid":
+            return _waydroidPageLoader.item
         case "connectivity-network":
             return _networkPageLoader.item
         case "connectivity-bluetooth":
@@ -215,6 +279,8 @@ Maui.ApplicationWindow
             return i18n("MIME Defaults")
         case "applications-default-apps":
             return i18n("Default Applications")
+        case "applications-waydroid":
+            return i18n("Waydroid")
         case "applications-cache":
             return i18n("Cache")
         case "connectivity-bluetooth":
@@ -423,7 +489,7 @@ Maui.ApplicationWindow
                 {
                     id: _settingsActionsLoader
                     asynchronous: false
-                    active: root.currentSection === "general-system" || root.currentSection === "appearance-background" || root.currentSection === "appearance-theme" || root.currentSection === "desktop-valenz" || root.currentSection === "desktop-nudge-osd" || root.currentSection === "desktop-marina" || root.currentSection === "desktop-window-compositor" || root.currentSection === "applications-default-apps" || root.currentSection === "general-accessibility" || root.currentSection === "security-login-greeter" || root.currentSection === "security-login-lock-screen" || root.currentSection === "security-login-logout-menu" || root.currentSection === "security-login-autostart" || root.currentSection === "security-login-environment-variables" || root.currentSection === "security-login-flatpak-permissions" || root.currentSection === "hardware-sound-displays" || root.currentSection === "hardware-sound-input" || root.currentSection === "hardware-sound-performance"
+                    active: root.currentSection === "general-system" || root.currentSection === "appearance-background" || root.currentSection === "appearance-theme" || root.currentSection === "desktop-valenz" || root.currentSection === "desktop-nudge-osd" || root.currentSection === "desktop-marina" || root.currentSection === "desktop-window-compositor" || root.currentSection === "applications-default-apps" || root.currentSection === "applications-waydroid" || root.currentSection === "general-accessibility" || root.currentSection === "security-login-greeter" || root.currentSection === "security-login-lock-screen" || root.currentSection === "security-login-logout-menu" || root.currentSection === "security-login-autostart" || root.currentSection === "security-login-environment-variables" || root.currentSection === "security-login-flatpak-permissions" || root.currentSection === "hardware-sound-displays" || root.currentSection === "hardware-sound-input" || root.currentSection === "hardware-sound-performance"
                     visible: active
 
                     sourceComponent: RowLayout
@@ -709,6 +775,15 @@ Maui.ApplicationWindow
 
                     Loader
                     {
+                        id: _waydroidPageLoader
+                        anchors.fill: parent
+                        active: root.currentSection === "applications-waydroid"
+                        visible: active
+                        source: active ? "views/sidebar/applications/WaydroidPage.qml" : ""
+                    }
+
+                    Loader
+                    {
                         id: _networkPageLoader
                         anchors.fill: parent
                         active: root.currentSection === "connectivity-network" || item
@@ -827,7 +902,7 @@ Maui.ApplicationWindow
                     {
                         anchors.centerIn: parent
                         width: Math.min(parent.width - Maui.Style.contentMargins * 2, 520)
-                        visible: root.currentSection !== "hardware-sound-performance" && root.currentSection !== "general-about" && root.currentSection !== "general-system" && root.currentSection !== "appearance-background" && root.currentSection !== "appearance-theme" && root.currentSection !== "desktop-valenz" && root.currentSection !== "desktop-nudge-osd" && root.currentSection !== "desktop-marina" && root.currentSection !== "desktop-window-compositor" && root.currentSection !== "general-accessibility" && root.currentSection !== "applications-defaults" && root.currentSection !== "applications-default-apps" && root.currentSection !== "connectivity-network" && root.currentSection !== "connectivity-bluetooth" && root.currentSection !== "hardware-sound-audio" && root.currentSection !== "hardware-sound-battery" && root.currentSection !== "hardware-sound-displays" && root.currentSection !== "hardware-sound-input" && root.currentSection !== "security-login-greeter" && root.currentSection !== "security-login-lock-screen" && root.currentSection !== "security-login-logout-menu" && root.currentSection !== "security-login-autostart" && root.currentSection !== "security-login-environment-variables" && root.currentSection !== "security-login-flatpak-permissions"
+                        visible: root.currentSection !== "hardware-sound-performance" && root.currentSection !== "general-about" && root.currentSection !== "general-system" && root.currentSection !== "appearance-background" && root.currentSection !== "appearance-theme" && root.currentSection !== "desktop-valenz" && root.currentSection !== "desktop-nudge-osd" && root.currentSection !== "desktop-marina" && root.currentSection !== "desktop-window-compositor" && root.currentSection !== "general-accessibility" && root.currentSection !== "applications-defaults" && root.currentSection !== "applications-default-apps" && root.currentSection !== "applications-waydroid" && root.currentSection !== "connectivity-network" && root.currentSection !== "connectivity-bluetooth" && root.currentSection !== "hardware-sound-audio" && root.currentSection !== "hardware-sound-battery" && root.currentSection !== "hardware-sound-displays" && root.currentSection !== "hardware-sound-input" && root.currentSection !== "security-login-greeter" && root.currentSection !== "security-login-lock-screen" && root.currentSection !== "security-login-logout-menu" && root.currentSection !== "security-login-autostart" && root.currentSection !== "security-login-environment-variables" && root.currentSection !== "security-login-flatpak-permissions"
                         emoji: "documentinfo"
                         title: root.sectionTitle(root.currentSection)
                         body: i18n("This settings section is not implemented yet.")

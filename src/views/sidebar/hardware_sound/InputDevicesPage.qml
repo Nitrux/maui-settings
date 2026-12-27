@@ -8,6 +8,11 @@ import org.mauikit.filebrowsing as FB
 Maui.ScrollColumn
 {
     id: root
+    readonly property string inputError: inputMethods ? inputMethods.error : ""
+    onInputErrorChanged: {
+        if (inputError)
+            Maui.App.rootComponent.notify("dialog-error", i18n("Input Methods"), inputError)
+    }
     readonly property var info: (typeof hyprlandInfo !== "undefined" && hyprlandInfo) ? hyprlandInfo : null
     readonly property var inputMethods: (typeof inputMethodsController !== "undefined") ? inputMethodsController : null
     readonly property var filteredInputMethods: {
@@ -372,9 +377,9 @@ Maui.ScrollColumn
             {
                 Layout.fillWidth: true
                 flat: true
-                visible: !root.inputMethods || !root.inputMethods.available || root.inputMethods.error.length > 0
+                visible: !root.inputMethods || !root.inputMethods.available
                 label1.text: i18n("Status")
-                label2.text: root.inputMethods && root.inputMethods.error.length ? root.inputMethods.error : i18n("Input methods unavailable")
+                label2.text: i18n("Input methods unavailable")
                 label2.wrapMode: Text.Wrap
             }
             Maui.FlexSectionItem
@@ -1142,18 +1147,6 @@ Maui.ScrollColumn
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true
-            visible: root.inputMethods && root.inputMethods.error.length > 0
-            flat: false
-            iconSource: "emblem-error"
-            label1.text: i18n("Input Methods")
-            label2.text: root.inputMethods ? root.inputMethods.error : ""
-            label2.wrapMode: Text.Wrap
-        }
-        Maui.FlexSectionItem
-        {
-            leftPadding: 0
-            rightPadding: 0
-            Layout.fillWidth: true
             visible: root.filteredInputMethods.length === 0
             flat: true
             label1.text: _inputMethodsDialog.keyboardLayoutsOnly ? i18n("No keyboard layouts found") : i18n("No input methods found")
@@ -1257,18 +1250,6 @@ Maui.ScrollColumn
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true
-            visible: root.inputMethods && root.inputMethods.error.length > 0
-            flat: false
-            iconSource: "emblem-error"
-            label1.text: i18n("Input Methods")
-            label2.text: root.inputMethods ? root.inputMethods.error : ""
-            label2.wrapMode: Text.Wrap
-        }
-        Maui.FlexSectionItem
-        {
-            leftPadding: 0
-            rightPadding: 0
-            Layout.fillWidth: true
             visible: _inputGroupDialog.editing
             enabled: root.inputMethods && root.inputMethods.available && !root.inputMethods.busy
                 && root.inputMethods.group === _inputGroupDialog.originalGroup
@@ -1360,18 +1341,6 @@ Maui.ScrollColumn
         }
         onOpened: pendingOptions = ({})
         onClosed: pendingOptions = ({})
-        Maui.FlexSectionItem
-        {
-            leftPadding: 0
-            rightPadding: 0
-            Layout.fillWidth: true
-            visible: root.inputMethods && root.inputMethods.error.length > 0
-            flat: false
-            iconSource: "emblem-error"
-            label1.text: i18n("Input Methods")
-            label2.text: root.inputMethods ? root.inputMethods.error : ""
-            label2.wrapMode: Text.Wrap
-        }
         Repeater
         {
             model: root.inputMethodOptions

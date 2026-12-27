@@ -18,6 +18,7 @@
 #include <QScopedPointer>
 #include <QStandardPaths>
 #include <QSurfaceFormat>
+#include <QTimer>
 #include <QUrl>
 
 #include <KLocalizedQmlContext>
@@ -44,6 +45,7 @@
 #include "controllers/gtksettingsinfo.h"
 #include "controllers/marinainfo.h"
 #include "controllers/mimecontroller.h"
+#include "controllers/waydroidcontroller.h"
 #include "controllers/nudgeosdinfo.h"
 #include "controllers/networkcontroller.h"
 #include "controllers/qmlgreetcontroller.h"
@@ -310,6 +312,9 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
     KAboutData::setApplicationData(about);
     MauiApp::instance()->setIconName(QStringLiteral("preferences-system"));
 
+    // Keep both Waydroid page data sources alive until the engine destroys its bindings.
+    WaydroidController waydroidController;
+    AutostartController autostartController;
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty(QStringLiteral("settingsSearchIndex"), settingsSearchIndex());
     engine.rootContext()->setContextObject(new KLocalizedQmlContext(&engine));
@@ -366,6 +371,8 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
 
     MarinaInfo marinaInfo;
     engine.rootContext()->setContextProperty(QStringLiteral("marinaInfo"), &marinaInfo);
+
+    engine.rootContext()->setContextProperty(QStringLiteral("waydroidController"), &waydroidController);
 
     MimeController mimeController;
     engine.rootContext()->setContextProperty(QStringLiteral("mimeController"), &mimeController);
@@ -443,7 +450,6 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
     GraphicsModeController graphicsModeController;
     BatteryController batteryController;
     HyprsunsetInfo hyprsunsetInfo;
-    AutostartController autostartController;
     EnvironmentController environmentController;
     FlatpakPermissionsController flatpakPermissionsController;
     DisplaysController displaysController;
@@ -466,5 +472,6 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
     }, Qt::QueuedConnection);
 
     engine.load(url);
+    QTimer::singleShot(0, &waydroidController, &WaydroidController::preload);
     return app.exec();
 }

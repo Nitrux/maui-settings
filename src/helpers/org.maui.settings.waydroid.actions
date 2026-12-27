@@ -1,0 +1,7 @@
+[Domain]
+Name=Waydroid settings
+
+[org.maui.settings.waydroid.manage]
+Name=Manage Android images
+Description=Authentication is required to manage Waydroid images and the system image preference
+Policy=auth_admin

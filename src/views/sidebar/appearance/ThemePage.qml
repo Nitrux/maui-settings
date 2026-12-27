@@ -2554,11 +2554,13 @@ Maui.ScrollColumn
                         onClicked:
                         {
                             const previews = gtk.gtkThemePreviews(gtk.themeIds[_gtkThemeCombo.currentIndex])
+                            if (!previews.length) {
+                                Maui.App.rootComponent.notify("dialog-error", _gtkThemeCombo.currentText,
+                                    i18n("No GTK preview could be rendered. Build the GTK preview helper and ensure the selected toolkit is installed."))
+                                return
+                            }
                             _gtkThemePreviewDialog.previewName = _gtkThemeCombo.currentText
                             _gtkThemePreviewDialog.previews = previews
-                            _gtkThemePreviewDialog.previewStatus = previews.length > 0
-                                ? i18n("Representative GTK widgets rendered with the selected theme.")
-                                : i18n("No GTK preview could be rendered. Build the GTK preview helper and ensure the selected toolkit is installed.")
                             _gtkThemePreviewDialog.open()
                         }
                     }
@@ -3175,7 +3177,6 @@ Maui.ScrollColumn
         template.visible: true
         template.iconVisible: false
         property string previewName
-        property string previewStatus: i18n("Representative GTK widgets rendered with the selected theme.")
         property var previews: []
 
         ColumnLayout
@@ -3187,7 +3188,7 @@ Maui.ScrollColumn
             {
                 Layout.fillWidth: true
                 text1: _gtkThemePreviewDialog.previewName
-                text2: _gtkThemePreviewDialog.previewStatus
+                text2: i18n("Representative GTK widgets rendered with the selected theme.")
             }
 
             Repeater

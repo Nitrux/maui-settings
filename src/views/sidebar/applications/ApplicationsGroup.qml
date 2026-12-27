@@ -20,11 +20,18 @@ Item
         DefaultAppsItem {}
     }
 
+    Component
+    {
+        id: waydroidComponent
+        WaydroidItem {}
+    }
+
     Component.onCompleted:
     {
         items = [
             defaultsComponent.createObject(this),
-            defaultAppsComponent.createObject(this)
+            defaultAppsComponent.createObject(this),
+            waydroidComponent.createObject(this)
         ]
     }
 }
