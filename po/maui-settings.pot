@@ -5934,7 +5934,7 @@ msgid "Android build • %1"
 msgstr ""
 
 #: src/views/sidebar/applications/WaydroidPage.qml:310
-msgid "Preferred image • %1"
+msgid "Available Images"
 msgstr ""
 
 #: src/views/sidebar/applications/WaydroidPage.qml:246

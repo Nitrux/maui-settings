@@ -10663,8 +10663,8 @@ msgid "Android build • %1"
 msgstr "Build Android • %1"
 
 #: src/views/sidebar/applications/WaydroidPage.qml:310
-msgid "Preferred image • %1"
-msgstr "Immagine preferita • %1"
+msgid "Available Images"
+msgstr "Immagini disponibili"
 
 #: src/views/sidebar/applications/WaydroidPage.qml:246
 msgid "Check for Images and Updates"

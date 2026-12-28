@@ -23,7 +23,7 @@ Maui.ScrollColumn
     readonly property int loginIndex: autostartController.commands.indexOf(loginCommand)
     readonly property int controlWidth: Maui.Style.units.gridUnit * 13
     readonly property int spinnerWidth: Maui.Style.units.gridUnit * 7
-    readonly property var imageValues: info.managed ? (info.available || info.variants || []) : []
+    readonly property var imageValues: info.managed ? (info.available || info.variants || []).filter(value => value !== "FOSS" && (!info.installed || value !== info.image)) : []
     readonly property var applications: info.apps || []
     readonly property var selectedApp: applications[apps.currentIndex] || null
     property string selectedPackage: ""
@@ -407,7 +407,7 @@ Maui.ScrollColumn
                 Layout.fillWidth: true
                 flat: true
                 visible: images.count > 0
-                label1.text: i18n("Preferred image • %1", root.imageLabel(root.info.preferred || ""))
+                label1.text: i18n("Available Images")
                 label1.elide: Text.ElideRight
                 label2.text: images.variant === "GAPPS" ? i18n("Includes Google apps and services.")
                     : images.variant === "FOSS" ? i18n("Includes free and open-source applications.")
