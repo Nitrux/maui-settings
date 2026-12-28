@@ -10872,3 +10872,19 @@ msgstr "正在恢复"
 #: src/main.qml:57
 msgid "The Waydroid container service is responding again."
 msgstr "Waydroid 容器服务已恢复响应。"
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:654
+msgid "Discoverable"
+msgstr "可被发现"
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:656
+msgid "Visible to nearby devices as %1."
+msgstr "附近的设备可看到此计算机，名称为 %1。"
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:657
+msgid "Make this computer visible for two minutes."
+msgstr "让此计算机可见两分钟。"
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:310
+msgid "Successfully paired with %1."
+msgstr "已成功与 %1 配对。"

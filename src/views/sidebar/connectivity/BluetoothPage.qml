@@ -5,10 +5,13 @@ import QtQuick.Layouts
 import org.mauikit.controls as Maui
 import org.mauikit.filebrowsing as FB
 
+import "../applications" as Applications
+
 Maui.ScrollColumn
 {
     id: root
     readonly property var controller: (typeof bluetoothController !== "undefined" && bluetoothController) ? bluetoothController : null
+    property var pairingPaths: []
     property string selectedDevicePath: ""
     property string selectedDeviceName: ""
     property bool selectedDeviceTrusted: false
@@ -298,6 +301,15 @@ Maui.ScrollColumn
             }
         }
 
+        function onPairingFinished(devicePath, success, deviceName)
+        {
+            const index = root.pairingPaths.indexOf(devicePath)
+            if (index >= 0)
+                root.pairingPaths = root.pairingPaths.filter((_, i) => i !== index)
+            if (success)
+                Maui.App.rootComponent.notify("preferences-system-bluetooth", i18n("Bluetooth"), i18n("Successfully paired with %1.", deviceName))
+        }
+
         function onErrorMessageChanged()
         {
             if (!root.controller || root.controller.errorMessage.length === 0)
@@ -430,6 +442,24 @@ Maui.ScrollColumn
                     checked: root.controller ? root.controller.powered : false
                     enabled: root.controller && root.controller.available
                     onToggled: if (root.controller) root.controller.powered = checked
+                }
+            }
+
+            Maui.SectionItem
+            {
+                Layout.fillWidth: true
+                flat: true
+                enabled: root.controller && root.controller.powered
+                label1.text: i18n("Discoverable")
+                label2.text: root.controller && root.controller.discoverable
+                             ? i18n("Visible to nearby devices as %1.", root.controller.adapterName)
+                             : i18n("Make this computer visible for two minutes.")
+                label2.wrapMode: Text.Wrap
+                template.content: Switch
+                {
+                    checked: root.controller && root.controller.discoverable
+                    enabled: root.controller && !root.controller.changingDiscoverability
+                    onToggled: root.controller.discoverable = checked
                 }
             }
 
@@ -663,7 +693,13 @@ Maui.ScrollColumn
                     template.content: Button
                     {
                         text: i18n("Pair")
-                        onClicked: root.controller.pairDevice(devicePath)
+                        contentItem: Applications.ActionOperationLabel {
+                            busy: root.pairingPaths.includes(devicePath)
+                        }
+                        onClicked: {
+                            root.pairingPaths = root.pairingPaths.concat(devicePath)
+                            root.controller.pairDevice(devicePath)
+                        }
                     }
                 }
             }

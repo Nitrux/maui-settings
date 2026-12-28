@@ -9,6 +9,8 @@ class BluetoothController : public QAbstractListModel
     Q_PROPERTY(bool available READ available NOTIFY availableChanged)
     Q_PROPERTY(bool powered READ powered WRITE setPowered NOTIFY poweredChanged)
     Q_PROPERTY(bool discovering READ discovering NOTIFY discoveringChanged)
+    Q_PROPERTY(bool discoverable READ discoverable WRITE setDiscoverable NOTIFY discoverableChanged)
+    Q_PROPERTY(bool changingDiscoverability READ changingDiscoverability NOTIFY discoverableChanged)
     Q_PROPERTY(QString adapterName READ adapterName NOTIFY adapterNameChanged)
     Q_PROPERTY(int pairedDeviceCount READ pairedDeviceCount NOTIFY deviceCountsChanged)
     Q_PROPERTY(int availableDeviceCount READ availableDeviceCount NOTIFY deviceCountsChanged)
@@ -46,6 +48,9 @@ public:
     bool powered() const;
     void setPowered(bool powered);
     bool discovering() const;
+    bool discoverable() const;
+    void setDiscoverable(bool enabled);
+    bool changingDiscoverability() const;
     QString adapterName() const;
     int pairedDeviceCount() const;
     int availableDeviceCount() const;
@@ -75,10 +80,12 @@ Q_SIGNALS:
     void availableChanged();
     void poweredChanged();
     void discoveringChanged();
+    void discoverableChanged();
     void adapterNameChanged();
     void deviceCountsChanged();
     void errorMessageChanged();
     void pairingPromptChanged();
+    void pairingFinished(const QString &devicePath, bool success, const QString &deviceName);
 
 private:
     class Private;
@@ -86,7 +93,7 @@ private:
 
     void rebuild();
     void scheduleRebuild();
-    void stopDiscovery(std::function<void()> next = {});
+    void stopDiscovery(std::function<void()> next = {}, std::function<void()> failed = {});
     void watchCall(QObject *call);
     void setPairingPrompt(const QString &deviceName,
                           const QString &deviceAddress,

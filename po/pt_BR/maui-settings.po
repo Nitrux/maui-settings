@@ -11036,3 +11036,19 @@ msgstr "Recuperando"
 #: src/main.qml:57
 msgid "The Waydroid container service is responding again."
 msgstr "O serviço do contêiner do Waydroid voltou a responder."
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:654
+msgid "Discoverable"
+msgstr "Visível"
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:656
+msgid "Visible to nearby devices as %1."
+msgstr "Visível para dispositivos próximos como %1."
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:657
+msgid "Make this computer visible for two minutes."
+msgstr "Tornar este computador visível por dois minutos."
+
+#: src/views/sidebar/connectivity/BluetoothPage.qml:310
+msgid "Successfully paired with %1."
+msgstr "Emparelhamento com %1 concluído."
