@@ -302,6 +302,8 @@ Maui.ScrollColumn
                     { title: i18n("Session"), description: i18n("Start or stop Android for the current user."),
                       button: root.activeSession ? i18n("Stop") : i18n("Start"), show: !!root.info.installed, allowed: !root.sessionUnknown,
                       action: root.activeSession ? "stop" : "start", working: root.activeSession ? i18n("Stopping") : i18n("Starting") },
+                    { title: i18n("Recover Waydroid"), description: i18n("Restart the unresponsive Waydroid container service."),
+                      button: i18n("Recover"), show: !!root.info.canRecover, allowed: true, action: "recover", working: i18n("Recovering") },
                     { title: i18n("Restart"), description: i18n("Close running apps and restart Android."),
                       button: i18n("Restart"), show: root.activeSession || root.stopped, allowed: root.activeSession, action: "restart", working: i18n("Restarting") },
                     { title: i18n("Android Settings"), description: i18n("Manage Android accounts, permissions and applications."),

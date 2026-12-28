@@ -42,6 +42,7 @@ private:
     quint64 m_generation = 0;
     bool m_busy = false;
     bool m_discovering = false;
+    int m_failedManagerProbes = 0;
     bool m_detailsPending = false;
     QString m_action;
     QString m_progress;

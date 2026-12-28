@@ -1,7 +1,6 @@
 #include "waydroid.h"
+#include "waydroidmanager.h"
 #include <QCryptographicHash>
-#include <QDBusConnection>
-#include <QDBusMessage>
 #include <QDBusMetaType>
 #include <QDBusReply>
 #include <QDir>
@@ -84,23 +83,21 @@ QString sessionStatus(const QMap<QString, QString> &session)
     return state == "RUNNING" ? "running" : "unknown";
 }
 
-static QString containerStatus()
+static QString containerStatus(bool *unavailable)
 {
     using Session = QMap<QString, QString>;
     static const auto type = qDBusRegisterMetaType<Session>();
     Q_UNUSED(type)
-    auto message = QDBusMessage::createMethodCall("id.waydro.Container", "/ContainerManager",
-                                                "id.waydro.ContainerManager", "GetSession");
-    message.setAutoStartService(false);
     // This runs on a worker thread. An unreachable service cannot confirm a stop.
     QElapsedTimer timer;
     timer.start();
     qCInfo(waydroidLog) << "GetSession start, timeout 1500 ms";
-    const auto bus = QDBusConnection::systemBus();
-    const auto response = bus.call(message, QDBus::Block, 1500);
+    const auto response = probeManager();
+    if (unavailable)
+        *unavailable = managerUnavailable(response);
     const QDBusReply<Session> reply = response;
     if (!reply.isValid()) {
-        qCInfo(waydroidLog) << "GetSession failed after" << timer.elapsed() << "ms, connected" << bus.isConnected()
+        qCInfo(waydroidLog) << "GetSession failed after" << timer.elapsed() << "ms, connected" << QDBusConnection::systemBus().isConnected()
                             << "signature" << response.signature() << reply.error().name() << reply.error().message();
     } else {
         qCInfo(waydroidLog) << "GetSession completed in" << timer.elapsed() << "ms, empty" << reply.value().isEmpty()
@@ -159,9 +156,9 @@ struct Worker {
     QString base;
     QString vendorUrl;
 
-    QString status() const
+    QString status(bool *unavailable = nullptr) const
     {
-        return paths.session ? paths.session() : containerStatus();
+        return paths.session ? paths.session() : containerStatus(unavailable);
     }
 
     QString run(const QStringList &args)
@@ -264,8 +261,10 @@ struct Worker {
         qCInfo(waydroidLog) << "configuration readable" << QFileInfo(config).isReadable() << "INI status" << cfg.status()
                             << "rootfs" << QFileInfo(paths.work + "/rootfs").isDir() << "system bytes" << system.size()
                             << "vendor bytes" << vendor.size() << "installed" << installed << "local only" << localOnly;
+        bool unavailable = false;
         state = {
-            {"status", !installed ? QStringLiteral("uninitialized") : localOnly ? QStringLiteral("unknown") : status()},
+            {"status", !installed ? QStringLiteral("uninitialized") : localOnly ? QStringLiteral("unknown") : status(&unavailable)},
+            {"managerUnavailable", unavailable},
             {"installed", installed}, {"arch", arch}, {"image", variants.contains(variant) ? variant : QString()},
             {"variants", variants},
             {"preferred", variants.contains(preferred) ? preferred : QStringLiteral("VANILLA")},

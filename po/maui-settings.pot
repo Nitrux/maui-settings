@@ -6364,3 +6364,23 @@ msgstr ""
 #: src/main.qml:57
 msgid "Waydroid images repaired."
 msgstr ""
+
+#: src/views/sidebar/applications/WaydroidPage.qml:305
+msgid "Recover Waydroid"
+msgstr ""
+
+#: src/views/sidebar/applications/WaydroidPage.qml:305
+msgid "Restart the unresponsive Waydroid container service."
+msgstr ""
+
+#: src/views/sidebar/applications/WaydroidPage.qml:306
+msgid "Recover"
+msgstr ""
+
+#: src/views/sidebar/applications/WaydroidPage.qml:306
+msgid "Recovering"
+msgstr ""
+
+#: src/main.qml:57
+msgid "The Waydroid container service is responding again."
+msgstr ""

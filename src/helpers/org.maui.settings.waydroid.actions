@@ -5,3 +5,8 @@ Name=Waydroid settings
 Name=Manage Android images
 Description=Authentication is required to manage Waydroid images and the system image preference
 Policy=auth_admin
+
+[org.maui.settings.waydroid.recover]
+Name=Recover Waydroid
+Description=Authentication is required to restart the Waydroid container service
+Policy=auth_admin

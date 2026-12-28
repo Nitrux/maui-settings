@@ -10852,3 +10852,23 @@ msgstr "恢复缺失的 Waydroid 镜像并保留 Android 应用和数据。"
 #: src/main.qml:57
 msgid "Waydroid images repaired."
 msgstr "Waydroid 镜像已修复。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:305
+msgid "Recover Waydroid"
+msgstr "恢复 Waydroid"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:305
+msgid "Restart the unresponsive Waydroid container service."
+msgstr "重启无响应的 Waydroid 容器服务。"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:306
+msgid "Recover"
+msgstr "恢复"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:306
+msgid "Recovering"
+msgstr "正在恢复"
+
+#: src/main.qml:57
+msgid "The Waydroid container service is responding again."
+msgstr "Waydroid 容器服务已恢复响应。"

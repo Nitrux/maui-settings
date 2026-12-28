@@ -11093,3 +11093,23 @@ msgstr "Ripristina le immagini mancanti di Waydroid e conserva le app e i dati A
 #: src/main.qml:57
 msgid "Waydroid images repaired."
 msgstr "Immagini di Waydroid riparate."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:305
+msgid "Recover Waydroid"
+msgstr "Ripristina Waydroid"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:305
+msgid "Restart the unresponsive Waydroid container service."
+msgstr "Riavvia il servizio del contenitore Waydroid che non risponde."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:306
+msgid "Recover"
+msgstr "Ripristina"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:306
+msgid "Recovering"
+msgstr "Ripristino in corso"
+
+#: src/main.qml:57
+msgid "The Waydroid container service is responding again."
+msgstr "Il servizio del contenitore Waydroid risponde di nuovo."

@@ -114,6 +114,11 @@ void WaydroidController::run(const QString &action, const QStringList &args, boo
             return;
         }
         if (action == "probe") {
+            const bool stalled = status == "freezing" || data.value("managerUnavailable").toBool();
+            m_failedManagerProbes = stalled ? qMin(3, m_failedManagerProbes + 1) : 0;
+            data.remove("canRecover");
+            if (m_failedManagerProbes == 3)
+                data.insert("canRecover", true);
             bool refresh = false;
             for (auto it = data.cbegin(); it != data.cend(); ++it)
                 refresh |= m_state.value(it.key()) != it.value();
@@ -152,6 +157,8 @@ void WaydroidController::finish(QVariantMap data)
     if (m_error == "cancelled")
         m_error = i18n("Operation cancelled.");
     if (m_error.isEmpty()) {
+        if (!data.value("managerUnavailable").toBool())
+            m_failedManagerProbes = 0;
         if (m_action == "display" || m_action == "set" || m_action == "reset")
             m_restart = true;
         if (m_action == "restart" || data.value("status") == "stopped")
@@ -178,12 +185,13 @@ void WaydroidController::finish(QVariantMap data)
 
 void WaydroidController::manage(const QString &variant, const QStringList &args)
 {
-    if (!m_state.value("managed").toBool() || !Waydroid::variants.contains(variant)
-        || (m_action != "prefer" && m_state.value("status") != "stopped" && m_state.value("status") != "uninitialized")) {
+    const bool recover = m_action == "recover";
+    if (!recover && (!m_state.value("managed").toBool() || !Waydroid::variants.contains(variant)
+        || (m_action != "prefer" && m_state.value("status") != "stopped" && m_state.value("status") != "uninitialized"))) {
         finish({{"error", "Invalid image operation"}});
         return;
     }
-    KAuth::Action action("org.maui.settings.waydroid.manage");
+    KAuth::Action action(recover ? "org.maui.settings.waydroid.recover" : "org.maui.settings.waydroid.manage");
     action.setHelperId("org.maui.settings.waydroid");
     action.setArguments({{"operation", m_action}, {"variant", variant}});
     action.setTimeout(3600000);
@@ -229,7 +237,7 @@ void WaydroidController::cancel()
 
 void WaydroidController::request(const QString &action, const QStringList &arguments)
 {
-    if (m_busy)
+    if (m_busy || (action == "recover" && !m_state.value("canRecover").toBool()))
         return;
     qCInfo(waydroidLog) << "request" << action << "generation" << m_generation + 1;
     ++m_generation;
@@ -240,7 +248,9 @@ void WaydroidController::request(const QString &action, const QStringList &argum
     m_error.clear();
     Q_EMIT progressChanged();
     Q_EMIT changed();
-    if (Waydroid::imageActions.contains(action)) {
+    if (action == "recover") {
+        manage({}, {});
+    } else if (Waydroid::imageActions.contains(action)) {
         const bool select = action == "change" || action == "install" || action == "prefer"
             || (action == "repair" && m_state.value("image").toString().isEmpty());
         manage(select ? arguments.value(0) : m_state.value("image").toString(), arguments);

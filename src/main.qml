@@ -51,6 +51,12 @@ Maui.ApplicationWindow
     property string filterQuery: ""
     property var pendingResetPage: null
 
+    readonly property bool recoveringWaydroid: waydroidController.busy && waydroidController.action === "recover"
+    onRecoveringWaydroidChanged: {
+        if (!recoveringWaydroid && !waydroidController.error)
+            root.notify("dialog-ok", i18n("Waydroid"), i18n("The Waydroid container service is responding again."))
+    }
+
     readonly property bool repairingWaydroid: waydroidController.busy && waydroidController.action === "repair"
     onRepairingWaydroidChanged: {
         if (!repairingWaydroid && !waydroidController.error && waydroidController.state.installed)

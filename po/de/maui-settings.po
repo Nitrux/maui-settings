@@ -11160,3 +11160,23 @@ msgstr "Fehlende Waydroid-Abbilder wiederherstellen und Android-Apps und Daten b
 #: src/main.qml:57
 msgid "Waydroid images repaired."
 msgstr "Waydroid-Abbilder wurden repariert."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:305
+msgid "Recover Waydroid"
+msgstr "Waydroid wiederherstellen"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:305
+msgid "Restart the unresponsive Waydroid container service."
+msgstr "Den nicht reagierenden Waydroid-Containerdienst neu starten."
+
+#: src/views/sidebar/applications/WaydroidPage.qml:306
+msgid "Recover"
+msgstr "Wiederherstellen"
+
+#: src/views/sidebar/applications/WaydroidPage.qml:306
+msgid "Recovering"
+msgstr "Wird wiederhergestellt"
+
+#: src/main.qml:57
+msgid "The Waydroid container service is responding again."
+msgstr "Der Waydroid-Containerdienst reagiert wieder."
