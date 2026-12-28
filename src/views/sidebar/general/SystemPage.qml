@@ -51,7 +51,7 @@ Maui.ScrollColumn
     property var selectedLimits: []
     property bool trashSaveFailed: false
     readonly property bool saveAvailable: root.manager && !root.manager.busy
-        && (root.selectedLimits.some((value, index) => value !== root.savedLimits[index])
+        && (root.selectedLimits.some((value, index) => root.limitChanged(index))
             || root.selectedHostName !== root.savedHostName
             || (!automaticTimezoneSwitch.checked && root.selectedDateTime !== root.savedDateTime))
 
@@ -59,6 +59,13 @@ Maui.ScrollColumn
     property var filteredTimezones: manager
         ? manager.timezones.filter((zone) => zone.toLowerCase().indexOf(root.timezoneFilter.toLowerCase()) >= 0)
         : []
+
+    function limitChanged(index)
+    {
+        const selected = root.selectedLimits[index]
+        const saved = root.savedLimits[index]
+        return !saved || selected.percent !== saved.percent || selected.useSizeLimit !== saved.useSizeLimit
+    }
 
     function reloadSettings()
     {
@@ -81,10 +88,11 @@ Maui.ScrollColumn
         const saved = root.savedLimits.slice()
         root.trashSaveFailed = false
         for (let i = 0; i < saved.length; ++i) {
-            if (saved[i] === root.selectedLimits[i])
+            if (!root.limitChanged(i))
                 continue
-            if (root.manager.setTrashLimit(root.trashLocations[i].path, root.selectedLimits[i]))
-                saved[i] = root.selectedLimits[i]
+            const limit = root.selectedLimits[i]
+            if (root.manager.setTrashLimit(root.trashLocations[i].path, limit.percent, limit.useSizeLimit))
+                saved[i] = limit
             else
                 root.trashSaveFailed = true
         }
@@ -112,7 +120,7 @@ Maui.ScrollColumn
 
         function onTrashLocationsLoaded(locations) {
             root.trashLocations = locations
-            root.savedLimits = locations.map(location => location.percent)
+            root.savedLimits = locations.map(location => ({ percent: location.percent, useSizeLimit: location.useSizeLimit }))
             root.selectedLimits = root.savedLimits.slice()
         }
 
@@ -1077,10 +1085,11 @@ Maui.ScrollColumn
             standardButton(Dialog.Ok).text = i18n("Accept")
             standardButton(Dialog.Cancel).text = i18n("Cancel")
         }
-        onAboutToShow: draft = root.selectedLimits.slice()
+        onAboutToShow: draft = root.selectedLimits.map(limit => ({ percent: limit.percent, useSizeLimit: limit.useSizeLimit }))
         onAccepted: root.selectedLimits = draft.slice()
 
         Maui.FlexSectionItem {
+            id: trashPartitionRow
             Layout.fillWidth: true
             wide: false
             flat: true
@@ -1108,6 +1117,23 @@ Maui.ScrollColumn
 
         Maui.FlexSectionItem {
             Layout.fillWidth: true
+            flat: true
+            horizontalPadding: trashPartitionRow.horizontalPadding
+            label1.text: i18n("Enable Trash size limit")
+            label2.text: i18n("When disabled, Trash can use all available space on this partition.")
+            label2.wrapMode: Text.WordWrap
+
+            template.content: Switch {
+                id: trashLimitSwitch
+                checked: trashDialog.draft[trashPartition.currentIndex]?.useSizeLimit ?? true
+                onToggled: trashDialog.draft[trashPartition.currentIndex].useSizeLimit = checked
+            }
+        }
+
+        Maui.FlexSectionItem {
+            enabled: trashLimitSwitch.checked
+            opacity: enabled ? 1 : 0.5
+            Layout.fillWidth: true
             wide: false
             flat: true
             horizontalPadding: 0
@@ -1122,8 +1148,8 @@ Maui.ScrollColumn
                 to: 100
                 stepSize: 1
                 snapMode: Slider.SnapAlways
-                value: trashDialog.draft[trashPartition.currentIndex] ?? from
-                onMoved: trashDialog.draft[trashPartition.currentIndex] = Math.round(value)
+                value: trashDialog.draft[trashPartition.currentIndex]?.percent ?? from
+                onMoved: trashDialog.draft[trashPartition.currentIndex].percent = Math.round(value)
             }
         }
     }

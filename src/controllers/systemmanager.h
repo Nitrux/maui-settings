@@ -43,7 +43,7 @@ public:
 
     Q_INVOKABLE void initialize();
     Q_INVOKABLE void loadTrashLocations();
-    Q_INVOKABLE bool setTrashLimit(const QString &path, int percent);
+    Q_INVOKABLE bool setTrashLimit(const QString &path, double percent, bool enabled = true);
 
     Q_INVOKABLE void setTimezone(const QString &timezone);
     Q_INVOKABLE void setLocale(const QString &locale);

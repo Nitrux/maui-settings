@@ -74,6 +74,7 @@ static QVariantList readTrashLocations()
     const auto addLocation = [&](const QString &path, const QString &label) {
         const auto group = config.group(path);
         locations.append(QVariantMap{{"path", path}, {"label", label},
+                                     {"useSizeLimit", group.readEntry("UseSizeLimit", true)},
                                      {"percent", group.readEntry("Percent", 10.0)}});
     };
 
@@ -121,15 +122,15 @@ void SystemManager::loadTrashLocations()
     watcher->setFuture(QtConcurrent::run(&readTrashLocations));
 }
 
-bool SystemManager::setTrashLimit(const QString &path, int percent)
+bool SystemManager::setTrashLimit(const QString &path, double percent, bool enabled)
 {
     if (path.isEmpty() || percent < 1 || percent > 100)
         return false;
 
     KConfig config(QStringLiteral("ktrashrc"));
     auto group = config.group(path);
-    group.writeEntry("UseSizeLimit", true);
-    group.writeEntry("Percent", double(percent));
+    group.writeEntry("UseSizeLimit", enabled);
+    group.writeEntry("Percent", percent);
     return config.sync();
 }
 
