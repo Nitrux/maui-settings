@@ -16,7 +16,13 @@ Maui.ScrollColumn
                                         && !!info.hasData && !info.image && info.imageBytes === 0
     readonly property bool sessionUnknown: info.status === "unknown"
     readonly property bool stopped: info.status === "stopped"
-    readonly property bool waitingForDetails: !available || sessionUnknown || (activeSession && !ready)
+    // Keep the disabled rows in place until the first complete session snapshot.
+    property bool starting: false
+    onReadyChanged: if (ready) starting = false
+    readonly property bool showInactiveRows: stopped || starting
+    readonly property bool showSettingsRows: ready || showInactiveRows
+    readonly property bool showCompatibilityRows: !!selectedApp || showInactiveRows
+    readonly property bool waitingForDetails: !starting && (!available || sessionUnknown || (activeSession && !ready))
     readonly property bool activeSession: info.status === "running" || info.status === "frozen" || info.status === "freezing"
     readonly property bool ready: activeSession && !!info.apps
     readonly property string loginCommand: autostartController.waydroidCommand
@@ -105,6 +111,7 @@ Maui.ScrollColumn
 
     function request(action, args = [], button = "") {
         requestedButton = button || action
+        starting = action === "start"
         waydroidController.request(action, args)
     }
 
@@ -176,6 +183,8 @@ Maui.ScrollColumn
     Connections {
         target: waydroidController
         function onChanged() {
+            if (!waydroidController.busy && waydroidController.error)
+                root.starting = false
             if (waydroidController.busy || !root.saving)
                 return
             root.saving = false
@@ -298,21 +307,24 @@ Maui.ScrollColumn
             }
 
             Repeater {
-                model: [
+                id: sessionRows
+                model: rows.length
+                readonly property var rows: [
                     { title: i18n("Session"), description: i18n("Start or stop Android for the current user."),
                       button: root.activeSession ? i18n("Stop") : i18n("Start"), show: !!root.info.installed, allowed: !root.sessionUnknown,
                       action: root.activeSession ? "stop" : "start", working: root.activeSession ? i18n("Stopping") : i18n("Starting") },
                     { title: i18n("Recover Waydroid"), description: i18n("Restart the unresponsive Waydroid container service."),
                       button: i18n("Recover"), show: !!root.info.canRecover, allowed: true, action: "recover", working: i18n("Recovering") },
                     { title: i18n("Restart"), description: i18n("Close running apps and restart Android."),
-                      button: i18n("Restart"), show: root.activeSession || root.stopped, allowed: root.activeSession, action: "restart", working: i18n("Restarting") },
+                      button: i18n("Restart"), show: root.activeSession || root.showInactiveRows, allowed: root.activeSession, action: "restart", working: i18n("Restarting") },
                     { title: i18n("Android Settings"), description: i18n("Manage Android accounts, permissions and applications."),
-                      button: i18n("Open"), show: root.activeSession || root.stopped, allowed: root.activeSession, action: "settings", working: i18n("Opening") }
+                      button: i18n("Open"), show: root.activeSession || root.showInactiveRows, allowed: root.activeSession, action: "settings", working: i18n("Opening") }
                 ]
                 delegate: Maui.SectionItem {
                     id: sessionRow
                     enabled: modelData.allowed
-                    required property var modelData
+                    required property int index
+                    readonly property var modelData: sessionRows.rows[index]
                     Layout.fillWidth: true
                     flat: true
                     visible: modelData.show
@@ -494,7 +506,7 @@ Maui.ScrollColumn
                 }
             }
             Repeater {
-                model: (root.ready || root.stopped) ? [
+                model: root.showSettingsRows ? [
                     { key: "multi_windows", title: i18n("Open apps in separate windows"), description: i18n("Give each Android app its own desktop window.") },
                     { key: "suspend", title: i18n("Suspend when idle"), description: i18n("Pause Android when no apps are active.") },
                     { key: "reverse_scrolling", title: i18n("Reverse scrolling"), description: i18n("Invert the scroll direction inside Android apps.") }
@@ -549,7 +561,7 @@ Maui.ScrollColumn
                 id: sizeRow
                 Layout.fillWidth: true
                 flat: true
-                visible: root.ready || root.stopped
+                visible: root.showSettingsRows
                 label1.text: i18n("Automatic size")
                 label1.elide: Text.ElideRight
                 label2.text: i18n("Match the size of the desktop display.")
@@ -569,7 +581,7 @@ Maui.ScrollColumn
             }
 
             Repeater {
-                model: (root.ready || root.stopped) ? [
+                model: root.showSettingsRows ? [
                     { key: "width", title: i18n("Width"), description: i18n("Set the width of the Android display in pixels.") },
                     { key: "height", title: i18n("Height"), description: i18n("Set the height of the Android display in pixels.") },
                     { key: "width_padding", title: i18n("Horizontal padding"), description: i18n("Reserve space along the sides of the display.") },
@@ -604,7 +616,7 @@ Maui.ScrollColumn
                 id: defaultsRow
                 Layout.fillWidth: true
                 flat: true
-                visible: root.ready || root.stopped
+                visible: root.showSettingsRows
                 label1.text: i18n("Restore Defaults")
                 label1.elide: Text.ElideRight
                 label2.text: i18n("Use automatic sizing without extra padding.")
@@ -650,7 +662,7 @@ Maui.ScrollColumn
                 id: appRow
                 Layout.fillWidth: true
                 flat: true
-                visible: apps.count > 0 || root.stopped
+                visible: apps.count > 0 || root.showInactiveRows
                 imageSource: root.selectedApp?.icon || ""
                 iconSizeHint: Maui.Style.iconSizes.medium
                 label1.text: i18n("Application")
@@ -671,7 +683,7 @@ Maui.ScrollColumn
             }
 
             Repeater {
-                model: (root.selectedApp || root.stopped) ? [
+                model: root.showCompatibilityRows ? [
                     { key: "fake_touch", title: i18n("Simulate touch input"), description: i18n("Treat mouse clicks as screen taps.") },
                     { key: "fake_wifi", title: i18n("Report a Wi-Fi connection"), description: i18n("Let this app detect a Wi-Fi connection.") }
                 ] : []
@@ -761,7 +773,7 @@ Maui.ScrollColumn
                 id: storageRow
                 Layout.fillWidth: true
                 flat: true
-                visible: root.activeSession || root.stopped
+                visible: root.activeSession || root.showInactiveRows
                 enabled: root.activeSession
                 label1.text: i18n("Android Storage Settings")
                 label1.elide: Text.ElideRight
@@ -805,7 +817,9 @@ Maui.ScrollColumn
             }
 
             Repeater {
-                model: [
+                id: maintenanceRows
+                model: rows.length
+                readonly property var rows: [
                     { title: i18n("Repair Images"), description: root.recoverable
                           ? i18n("Restore the missing Waydroid images and keep your Android apps and data.")
                           : i18n("Download the system and vendor images again."),
@@ -827,7 +841,8 @@ Maui.ScrollColumn
                     id: maintenanceRow
                     readonly property bool repairing: waydroidController.busy && root.operation === "repair" && modelData.action === "repair"
                     enabled: repairing || (!waydroidController.busy && modelData.allowed)
-                    required property var modelData
+                    required property int index
+                    readonly property var modelData: maintenanceRows.rows[index]
                     Layout.fillWidth: true
                     flat: true
                     visible: modelData.show
