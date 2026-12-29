@@ -28,16 +28,15 @@ $APT_COMMAND install -y --no-install-recommends \
     build-essential \
     clang \
     cmake \
-    extra-cmake-modules \
-    pkg-config \
     curl \
     devscripts \
     equivs \
+    extra-cmake-modules \
     gettext \
     gnupg2 \
+    libarchive-dev \
     libgtk-3-dev \
     libgtk-4-dev \
-    libarchive-dev \
     libkf6auth-dev \
     libkf6bluezqt-dev \
     libkf6calendarcore-dev \
@@ -46,20 +45,22 @@ $APT_COMMAND install -y --no-install-recommends \
     libkf6coreaddons-dev \
     libkf6i18n-dev \
     libkf6kio-dev \
-    libkf6notifications-dev \
-    libkf6windowsystem-dev \
     libkf6modemmanagerqt-dev \
     libkf6networkmanagerqt-dev \
+    libkf6notifications-dev \
+    libkf6windowsystem-dev \
     libpwquality-dev \
-    libxcursor-dev \
-    lintian \
-    qcoro-qt6-dev \
-    qt6-base-dev \
-    qt6-multimedia-dev \
+    libsecret-1-dev \
     libxcb-icccm4-dev \
     libxcb-shape0-dev \
+    libxcursor-dev \
+    lintian \
+    pkg-config \
+    qcoro-qt6-dev \
+    qt6-base-dev \
     qt6-base-dev-tools \
     qt6-declarative-dev \
+    qt6-multimedia-dev \
     qt6-svg-dev \
     qt6-wayland-dev \
     qtkeychain-qt6-dev
