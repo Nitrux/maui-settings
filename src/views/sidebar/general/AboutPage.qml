@@ -24,15 +24,21 @@ Maui.ScrollColumn
     {
         if (name === "MauiKit Frameworks") {
             const libraries = ["Accounts", "Audio", "Archiver", "Calendar", "Documents",
-                               "FileBrowsing", "ImageTools", "TextEditor", "Terminal", "System"]
+                               "FileBrowsing", "ImageTools", "TextEditor", "Terminal", "System",
+                               "Share", "SafeStorage"]
             const versions = info?.frameworkVersions ?? {}
             return libraries.map(library => {
                 const component = componentByName("MauiKit " + library)
-                const version = (component && component.version) || versions[library]
+                const version = versions[library] || (component && component.version)
                 return library + " • " + (version || i18n("Unknown"))
             }).join("\n")
         }
         const component = componentByName(name)
+        if (name === "MauiKit Core" && component) {
+            const hash = (component.description || "").split("/").pop()
+            if (/^[0-9a-fA-F]{4,64}$/.test(hash))
+                return component.version + " (" + hash + ")"
+        }
         return component ? component.version : i18n("Unknown")
     }
 

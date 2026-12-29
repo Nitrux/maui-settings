@@ -314,6 +314,18 @@ qt_add_qml_module(${APP_NAME} URI app.maui.settings
 get_filename_component(MAUIKIT_PACKAGE_DIR "${MauiKit4_DIR}" DIRECTORY)
 target_compile_definitions(${APP_NAME} PRIVATE MAUIKIT_PACKAGE_DIR="${MAUIKIT_PACKAGE_DIR}")
 
+foreach(framework IN ITEMS Accounts Audio Archiver Documents ImageTools TextEditor Terminal Share SafeStorage)
+    find_package(MauiKit${framework}4 QUIET)
+    foreach(namespace IN ITEMS MauiKit4 MauiKit)
+        if(TARGET ${namespace}::${framework})
+            target_link_libraries(${APP_NAME} PRIVATE ${namespace}::${framework})
+            string(TOUPPER "${framework}" framework_upper)
+            target_compile_definitions(${APP_NAME} PRIVATE HAVE_MAUIKIT_${framework_upper})
+            break()
+        endif()
+    endforeach()
+endforeach()
+
 target_link_libraries(${APP_NAME}
     PRIVATE
     PkgConfig::PWQUALITY

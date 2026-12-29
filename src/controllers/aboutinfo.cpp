@@ -1,5 +1,36 @@
 #include "aboutinfo.h"
 
+#include <Maui/Core/System/moduleinfo.h>
+#include <MauiKit4/Calendar/moduleinfo.h>
+#include <MauiKit4/FileBrowsing/moduleinfo.h>
+#ifdef HAVE_MAUIKIT_ACCOUNTS
+#include <MauiKit4/Accounts/moduleinfo.h>
+#endif
+#ifdef HAVE_MAUIKIT_AUDIO
+#include <MauiKit4/Audio/moduleinfo.h>
+#endif
+#ifdef HAVE_MAUIKIT_ARCHIVER
+#include <MauiKit4/Archiver/moduleinfo.h>
+#endif
+#ifdef HAVE_MAUIKIT_DOCUMENTS
+#include <MauiKit4/Documents/moduleinfo.h>
+#endif
+#ifdef HAVE_MAUIKIT_IMAGETOOLS
+#include <MauiKit4/ImageTools/moduleinfo.h>
+#endif
+#ifdef HAVE_MAUIKIT_TEXTEDITOR
+#include <MauiKit4/TextEditor/moduleinfo.h>
+#endif
+#ifdef HAVE_MAUIKIT_TERMINAL
+#include <MauiKit4/Terminal/moduleinfo.h>
+#endif
+#ifdef HAVE_MAUIKIT_SHARE
+#include <MauiKit4/Share/moduleinfo.h>
+#endif
+#ifdef HAVE_MAUIKIT_SAFESTORAGE
+#include <MauiKit4/SafeStorage/moduleinfo.h>
+#endif
+
 #include <QByteArray>
 #include <QDir>
 #include <QFile>
@@ -515,15 +546,55 @@ QVariantMap AboutInfo::frameworkVersions() const
 QVariantMap AboutInfo::readFrameworkVersions()
 {
     QVariantMap versions;
+    const auto addVersion = [&versions](const QString &name, const QString &version, const QString &build) {
+        static const QRegularExpression hashPattern(QStringLiteral("^[0-9a-fA-F]{4,64}$"));
+        const QString hash = build.section(QLatin1Char('/'), -1);
+        if (!version.isEmpty())
+            versions.insert(name, hashPattern.match(hash).hasMatch() ? version + QStringLiteral(" (%1)").arg(hash) : version);
+    };
+    addVersion(QStringLiteral("Calendar"), MauiKitCalendar::versionString(), MauiKitCalendar::buildVersion());
+    addVersion(QStringLiteral("FileBrowsing"), MauiKitFileBrowsing::versionString(), MauiKitFileBrowsing::buildVersion());
+    addVersion(QStringLiteral("System"), MauiKitSystem::versionString(), MauiKitSystem::buildVersion());
+#ifdef HAVE_MAUIKIT_ACCOUNTS
+    addVersion(QStringLiteral("Accounts"), MauiKitAccounts::versionString(), MauiKitAccounts::buildVersion());
+#endif
+#ifdef HAVE_MAUIKIT_AUDIO
+    addVersion(QStringLiteral("Audio"), MauiKitAudio::versionString(), MauiKitAudio::buildVersion());
+#endif
+#ifdef HAVE_MAUIKIT_ARCHIVER
+    addVersion(QStringLiteral("Archiver"), MauiKitArchiver::versionString(), MauiKitArchiver::buildVersion());
+#endif
+#ifdef HAVE_MAUIKIT_DOCUMENTS
+    addVersion(QStringLiteral("Documents"), MauiKitDocuments::versionString(), MauiKitDocuments::buildVersion());
+#endif
+#ifdef HAVE_MAUIKIT_IMAGETOOLS
+    addVersion(QStringLiteral("ImageTools"), MauiKitImageTools::versionString(), MauiKitImageTools::buildVersion());
+#endif
+#ifdef HAVE_MAUIKIT_TEXTEDITOR
+    addVersion(QStringLiteral("TextEditor"), MauiKitTextEditor::versionString(), MauiKitTextEditor::buildVersion());
+#endif
+#ifdef HAVE_MAUIKIT_TERMINAL
+    addVersion(QStringLiteral("Terminal"), MauiKitTerminal::versionString(), MauiKitTerminal::buildVersion());
+#endif
+#ifdef HAVE_MAUIKIT_SHARE
+    addVersion(QStringLiteral("Share"), MauiKitShare::versionString(), MauiKitShare::buildVersion());
+#endif
+#ifdef HAVE_MAUIKIT_SAFESTORAGE
+    addVersion(QStringLiteral("SafeStorage"), MauiKitSafeStorage::versionString(), MauiKitSafeStorage::buildVersion());
+#endif
+
     const QStringList libraries = {QStringLiteral("Accounts"), QStringLiteral("Audio"), QStringLiteral("Archiver"),
                                    QStringLiteral("Calendar"), QStringLiteral("Documents"), QStringLiteral("FileBrowsing"),
                                    QStringLiteral("ImageTools"), QStringLiteral("TextEditor"), QStringLiteral("Terminal"),
-                                   QStringLiteral("System")};
+                                   QStringLiteral("System"), QStringLiteral("Share"), QStringLiteral("SafeStorage")};
     const QStringList directories = {QStringLiteral(MAUIKIT_PACKAGE_DIR),
                                      QLibraryInfo::path(QLibraryInfo::LibrariesPath) + QStringLiteral("/cmake")};
     static const QRegularExpression versionLine(QStringLiteral(R"re((?m)^\s*set\(PACKAGE_VERSION\s+"([^"]+)"\))re"));
     for (const auto &library : libraries)
     {
+        if (versions.contains(library))
+            continue;
+
         QString package = QStringLiteral("MauiKit") + library;
         if (library != QStringLiteral("System"))
             package += QLatin1Char('4');
