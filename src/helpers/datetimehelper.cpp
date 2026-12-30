@@ -174,10 +174,14 @@ bool updateHostname(const QString &hostname, QString *e) {
 
 bool updateLocale(const QString &locale, QString *e) {
     if (!QRegularExpression(QStringLiteral("^[A-Za-z]{1,3}([_.@-][A-Za-z0-9]+)*\\z")).match(locale).hasMatch()) { *e = "Invalid locale."; return false; }
-    QSaveFile file(QString::fromLatin1(localePath));
+    QString path = QString::fromLatin1(localePath);
+    const QFileInfo localeFile(path);
+    if (localeFile.isSymLink() && localeFile.symLinkTarget() == QStringLiteral("/etc/locale.conf"))
+        path = QStringLiteral("/etc/locale.conf");
+    QSaveFile file(path);
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text) || file.write(QByteArray("LANG=") + locale.toUtf8() + QByteArray("\n")) < 0 || !file.commit()) { *e = "Could not update /etc/default/locale."; return false; }
     QString persistenceError;
-    if (!SystemFilePersistence::persist(QString::fromLatin1(localePath), &persistenceError)) { *e = QStringLiteral("Locale changed for this session but could not be persisted: %1").arg(persistenceError); return false; }
+    if (!SystemFilePersistence::persist(path, &persistenceError)) { *e = QStringLiteral("Locale changed for this session but could not be persisted: %1").arg(persistenceError); return false; }
     return true;
 }
 }

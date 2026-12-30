@@ -4835,6 +4835,10 @@ msgstr "Tastatur"
 msgid "Language and Region"
 msgstr "Sprache und Region"
 
+#: src/views/sidebar/general/SystemPage.qml:153
+msgid "Language saved. Log out and log back in to apply the change."
+msgstr "Sprache gespeichert. Melden Sie sich ab und wieder an, um die Änderung zu übernehmen."
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["b603a9a582279cb63958c6e33b3d84bbac5cdfea4e81375490f112e073aacccf",

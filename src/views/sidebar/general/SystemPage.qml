@@ -18,6 +18,7 @@ Maui.ScrollColumn
     property int selectedMinute: new Date().getMinutes()
     property string savedDateTime: ""
     property string selectedHostName: ""
+    property string selectedLocale: ""
     property string savedHostName: ""
     property string originalGroups: ""
     property string editingUsername: ""
@@ -52,6 +53,7 @@ Maui.ScrollColumn
     property bool trashSaveFailed: false
     readonly property bool saveAvailable: root.manager && !root.manager.busy
         && (root.selectedLimits.some((value, index) => root.limitChanged(index))
+            || root.selectedLocale !== root.manager.locale
             || root.selectedHostName !== root.savedHostName
             || (!automaticTimezoneSwitch.checked && root.selectedDateTime !== root.savedDateTime))
 
@@ -74,6 +76,7 @@ Maui.ScrollColumn
         root.selectedHour = now.getHours()
         root.selectedMinute = now.getMinutes()
         root.savedDateTime = root.selectedDateTime
+        root.selectedLocale = root.manager ? root.manager.locale : ""
         root.selectedHostName = root.manager ? root.manager.hostName : ""
         root.savedHostName = root.selectedHostName
         root.selectedLimits = root.savedLimits.slice()
@@ -104,9 +107,17 @@ Maui.ScrollColumn
 
         if (root.selectedHostName !== root.savedHostName)
             root.manager.setHostName(root.selectedHostName)
+        else
+            saveClockAndLocale()
+        return true
+    }
+
+    function saveClockAndLocale()
+    {
         if (!automaticTimezoneSwitch.checked && root.selectedDateTime !== root.savedDateTime)
             root.manager.setDateTime(root.selectedDateTime)
-        return true
+        else if (root.selectedLocale !== root.manager.locale)
+            root.manager.setLocale(root.selectedLocale)
     }
 
     Connections
@@ -127,12 +138,19 @@ Maui.ScrollColumn
         function onOperationSucceeded(message)
         {
             if (message === "System clock updated.")
+            {
                 root.savedDateTime = root.selectedDateTime
+                saveClockAndLocale()
+            }
             else if (message === "Hostname updated.")
             {
                 root.savedHostName = root.selectedHostName
-                if (!automaticTimezoneSwitch.checked && root.selectedDateTime !== root.savedDateTime)
-                    root.manager.setDateTime(root.selectedDateTime)
+                saveClockAndLocale()
+            }
+            else if (message === "Locale updated.")
+            {
+                Maui.App.rootComponent.notify("dialog-information", i18n("System"),
+                    i18n("Language saved. Log out and log back in to apply the change."))
             }
             else if (message === "User updated.") { root.manager.reloadUsers(); editUserDialog.close() }
             else if (message === "User deleted.") { root.manager.reloadUsers(); deleteUserDialog.close() }
@@ -644,9 +662,10 @@ Maui.ScrollColumn
                     Layout.minimumWidth: responsiveNarrow ? 0 : -1
                     Layout.maximumWidth: responsiveNarrow
                         ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 18
-                    model: root.manager ? root.manager.locales : []
-                    currentIndex: Math.max(0, root.manager ? root.manager.locales.indexOf(root.manager.locale) : -1)
-                    onActivated: (index) => { if (root.manager) root.manager.setLocale(model[index]) }
+                    enabled: root.manager && !root.manager.busy
+                    model: root.manager ? root.manager.locales.map(name => root.manager.localeLabel(name)) : []
+                    currentIndex: Math.max(0, root.manager ? root.manager.locales.indexOf(root.selectedLocale) : -1)
+                    onActivated: (index) => { if (root.manager) root.selectedLocale = root.manager.locales[index] }
                 }
             }
         }

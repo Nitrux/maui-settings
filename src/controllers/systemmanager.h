@@ -35,6 +35,7 @@ public:
     QString hostName() const;
     QVariantList users() const;
     QStringList locales() const;
+    Q_INVOKABLE QString localeLabel(const QString &name) const;
     bool automaticLocation() const;
     bool busy() const;
     QString errorMessage() const;

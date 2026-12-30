@@ -14,6 +14,7 @@ extern "C" {
 #include <QFile>
 #include <QFileInfo>
 #include <QGuiApplication>
+#include <QLocale>
 #include <QWindow>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -213,6 +214,22 @@ void SystemManager::initialize()
 
 QString SystemManager::timezone() const { return m_timezone; }
 QStringList SystemManager::timezones() const { return m_timezones; }
+QString SystemManager::localeLabel(const QString &name) const
+{
+    const QLocale locale(name);
+    QString language = locale.nativeLanguageName();
+    if (locale.language() == QLocale::C || language.isEmpty())
+        return name;
+
+    language.replace(0, 1, locale.toUpper(language.left(1)));
+    const QString territory = locale.nativeTerritoryName();
+    if (!territory.isEmpty())
+        language += QStringLiteral(" (%1)").arg(territory);
+    if (name.contains(QLatin1Char('@')))
+        language += QStringLiteral(" — ") + name.section(QLatin1Char('@'), 1);
+    return language;
+}
+
 QString SystemManager::locale() const { return m_locale; }
 QStringList SystemManager::locales() const { return m_locales; }
 QString SystemManager::hostName() const { return m_hostName; }
@@ -596,7 +613,6 @@ void SystemManager::setTimezone(const QString &timezone)
 void SystemManager::setLocale(const QString &locale) {
     if (!m_locales.contains(locale)) { setErrorMessage(QStringLiteral("The selected locale is not available.")); return; }
     execute({{QStringLiteral("operation"), QStringLiteral("locale")}, {QStringLiteral("locale"), locale}}, QStringLiteral("Locale updated."));
-    m_locale = locale; Q_EMIT localeChanged();
 }
 
 void SystemManager::setHostName(const QString &hostName) {
@@ -651,7 +667,7 @@ void SystemManager::execute(const QVariantMap &arguments, const QString &success
     if (QWindow *window = QGuiApplication::focusWindow())
         action.setParentWindow(window);
     KAuth::ExecuteJob *job = action.execute();
-    connect(job, &KJob::result, this, [this, job, successMessage]
+    connect(job, &KJob::result, this, [this, job, successMessage, locale = arguments.value(QStringLiteral("locale")).toString()]
     {
         setBusy(false);
         if (job->error() != 0)
@@ -660,6 +676,10 @@ void SystemManager::execute(const QVariantMap &arguments, const QString &success
                 ? QStringLiteral("Authorization or the privileged clock operation failed.")
                 : job->errorText());
             return;
+        }
+        if (!locale.isEmpty()) {
+            m_locale = locale;
+            Q_EMIT localeChanged();
         }
         Q_EMIT operationSucceeded(successMessage);
     });

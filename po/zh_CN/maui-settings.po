@@ -4655,6 +4655,10 @@ msgstr "键盘"
 msgid "Language and Region"
 msgstr "语言和地区"
 
+#: src/views/sidebar/general/SystemPage.qml:153
+msgid "Language saved. Log out and log back in to apply the change."
+msgstr "语言已保存。请注销并重新登录以应用更改。"
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["5dcb5ecc5fdcbe8fe0d69dd52e6fbd33b18326df25e195a112821a4470fdd85e",
