@@ -10637,6 +10637,10 @@ msgstr "Alterar imagem"
 msgid "Install Image"
 msgstr "Instalar imagem"
 
+#: src/views/sidebar/applications/WaydroidPage.qml:453
+msgid "Download and install the selected Android image for all users."
+msgstr "Baixe e instale a imagem do Android selecionada para todos os usuários."
+
 #: src/views/sidebar/applications/WaydroidPage.qml:363
 msgid "Restart Waydroid to apply changes to window behavior."
 msgstr "Reinicie o Waydroid para aplicar as alterações no comportamento das janelas."

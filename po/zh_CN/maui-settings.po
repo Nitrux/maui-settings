@@ -10473,6 +10473,10 @@ msgstr "更换镜像"
 msgid "Install Image"
 msgstr "安装镜像"
 
+#: src/views/sidebar/applications/WaydroidPage.qml:453
+msgid "Download and install the selected Android image for all users."
+msgstr "为所有用户下载并安装所选的 Android 镜像。"
+
 #: src/views/sidebar/applications/WaydroidPage.qml:363
 msgid "Restart Waydroid to apply changes to window behavior."
 msgstr "重启 Waydroid 以应用窗口行为更改。"
