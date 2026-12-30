@@ -174,6 +174,18 @@ void SystemManager::initialize()
     if (m_locale.isEmpty()) m_locale = qEnvironmentVariable("LANG");
     if (m_locale.isEmpty()) m_locale = QStringLiteral("C.UTF-8");
     if (!m_locales.contains(m_locale)) m_locales.append(m_locale);
+    const QRegularExpression utf8(QStringLiteral("[.]utf-?8(?=@|$)"), QRegularExpression::CaseInsensitiveOption);
+    m_locale.replace(utf8, QStringLiteral(".UTF-8"));
+    for (auto &locale : m_locales)
+        locale.replace(utf8, QStringLiteral(".UTF-8"));
+    m_locales.removeDuplicates();
+    const auto availableLocales = m_locales;
+    for (const auto &locale : availableLocales) {
+        if (!locale.contains(utf8)) continue;
+        const auto unqualified = QString(locale).remove(utf8);
+        m_locales.removeAll(unqualified);
+        if (m_locale == unqualified) m_locale = locale;
+    }
     m_locales.sort(Qt::CaseInsensitive);
     reloadUsers();
 

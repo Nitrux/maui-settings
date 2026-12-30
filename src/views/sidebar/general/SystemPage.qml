@@ -591,11 +591,11 @@ Maui.ScrollColumn
         radius: Maui.Style.radiusV
         border.color: Maui.Theme.backgroundColor
         border.width: 1
-        implicitHeight: _timezoneLayout.implicitHeight + Maui.Style.contentMargins * 2
+        implicitHeight: _localeLayout.implicitHeight + Maui.Style.contentMargins * 2
 
         ColumnLayout
         {
-            id: _timezoneLayout
+            id: _localeLayout
             anchors.fill: parent
             anchors.margins: Maui.Style.contentMargins
             spacing: Maui.Style.space.small
@@ -603,8 +603,9 @@ Maui.ScrollColumn
             Maui.SectionHeader
             {
                 Layout.fillWidth: true
-                text1: i18n("Timezone")
-                text2: i18n("Choose the timezone used by the system clock.")
+                text1: i18n("Language and Region")
+                text2: i18n("Choose the language and formats used for dates, times, and numbers.")
+                label2.wrapMode: Text.Wrap
             }
 
             Maui.SectionItem
@@ -615,6 +616,7 @@ Maui.ScrollColumn
                 label2.text: i18n("Select the system language and regional format.")
                 template.content: ComboBox
                 {
+                    popup.height: Math.min(popup.implicitHeight, Maui.Style.rowHeight * 8)
                     popupScrollBar: true
                     property Item wideParent
                     property Item responsiveSectionItem
@@ -647,6 +649,32 @@ Maui.ScrollColumn
                     onActivated: (index) => { if (root.manager) root.manager.setLocale(model[index]) }
                 }
             }
+        }
+    }
+
+    Rectangle
+    {
+        Layout.fillWidth: true
+        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
+        radius: Maui.Style.radiusV
+        border.color: Maui.Theme.backgroundColor
+        border.width: 1
+        implicitHeight: _dateTimeLayout.implicitHeight + Maui.Style.contentMargins * 2
+
+        ColumnLayout
+        {
+            id: _dateTimeLayout
+            anchors.fill: parent
+            anchors.margins: Maui.Style.contentMargins
+            spacing: Maui.Style.space.small
+
+            Maui.SectionHeader
+            {
+                Layout.fillWidth: true
+                text1: i18n("Date and Time")
+                text2: i18n("Choose the timezone and set the date and time manually when offline.")
+                label2.wrapMode: Text.Wrap
+            }
 
             Maui.SectionItem
             {
@@ -657,6 +685,7 @@ Maui.ScrollColumn
 
                 template.content: ComboBox
                 {
+                    popup.height: Math.min(popup.implicitHeight, Maui.Style.rowHeight * 8)
                     popupScrollBar: true
                     property Item wideParent
                     property Item responsiveSectionItem
@@ -684,7 +713,10 @@ Maui.ScrollColumn
                     Layout.minimumWidth: responsiveNarrow ? 0 : -1
                     Layout.maximumWidth: responsiveNarrow
                         ? Number.POSITIVE_INFINITY : Maui.Style.units.gridUnit * 18
-                    model: root.filteredTimezones
+                    model: root.filteredTimezones.map(zone => {
+                        const parts = zone.replace(/_/g, " ").split("/")
+                        return parts.length > 1 ? parts[0] + " (" + parts.slice(1).join(", ") + ")" : parts[0]
+                    })
                     currentIndex: Math.max(0, root.filteredTimezones.indexOf(
                         root.manager ? root.manager.timezone : ""))
                     onActivated: (index) =>
@@ -734,31 +766,6 @@ Maui.ScrollColumn
                             root.manager.automaticLocation = checked
                     }
                 }
-            }
-        }
-    }
-
-    Rectangle
-    {
-        Layout.fillWidth: true
-        color: Window.window?.cardColor(this) ?? Maui.Theme.alternateBackgroundColor
-        radius: Maui.Style.radiusV
-        border.color: Maui.Theme.backgroundColor
-        border.width: 1
-        implicitHeight: _dateTimeLayout.implicitHeight + Maui.Style.contentMargins * 2
-
-        ColumnLayout
-        {
-            id: _dateTimeLayout
-            anchors.fill: parent
-            anchors.margins: Maui.Style.contentMargins
-            spacing: Maui.Style.space.small
-
-            Maui.SectionHeader
-            {
-                Layout.fillWidth: true
-                text1: i18n("Date and Time")
-                text2: i18n("Set the system date and time manually when offline.")
             }
 
             Maui.SectionItem

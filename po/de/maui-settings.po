@@ -1323,6 +1323,10 @@ msgstr "Helligkeitsstufe"
 msgid "Button"
 msgstr "Button"
 
+#: src/views/sidebar/general/SystemPage.qml:607
+msgid "Choose the language and formats used for dates, times, and numbers."
+msgstr "Wählen Sie die Sprache und die Formate für Datum, Uhrzeit und Zahlen."
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["51e67be2283b91b9cac8ccd1aa84cf1d1ade2c352925e57b755c7d78b74a8b45",
@@ -1784,13 +1788,9 @@ msgstr ""
 msgid "Choose the time."
 msgstr "Wählen Sie die Zeit aus."
 
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["93812dc0b4ed9686e76d5537b5f6d7117ca6f533105ba4499e7083fa4907cdaf",
-# "contextual:4ffc68b75c4b453db5443ed06da3de70d28b89337fc8beb5e415051c28f67ede"]]
-#: src/views/sidebar/general/SystemPage.qml:457
-msgid "Choose the timezone used by the system clock."
-msgstr "Wählen Sie die Zeitzone aus, die von der Systemuhr verwendet wird."
+#: src/views/sidebar/general/SystemPage.qml:675
+msgid "Choose the timezone and set the date and time manually when offline."
+msgstr "Wählen Sie die Zeitzone und stellen Sie Datum und Uhrzeit offline manuell ein."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -2802,7 +2802,7 @@ msgstr "Datum"
 # TolkTolk records:
 # [["5e69bd74217a935b9ede7e00a66cfbcc227422675fa959a295fc5a99ce645976",
 # "contextual:923770537ea554bcf4fbb5c7c90f8394c46a4bdb2d1710e137e1097bda9b9275"]]
-#: src/views/sidebar/general/SystemPage.qml:608
+#: src/views/sidebar/general/SystemPage.qml:674
 msgid "Date and Time"
 msgstr "Datum und Uhrzeit"
 
@@ -4830,6 +4830,10 @@ msgstr "Tastenbelegungen"
 #: src/views/sidebar/hardware_sound/InputDevicesPage.qml:220
 msgid "Keyboard"
 msgstr "Tastatur"
+
+#: src/views/sidebar/general/SystemPage.qml:606
+msgid "Language and Region"
+msgstr "Sprache und Region"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -7875,14 +7879,6 @@ msgstr ""
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["18f0b7aafcb2de21163b966b0eb229b2217363922fc815cbf5989ac36cfa7664",
-# "contextual:97f33930e30e5e0e55e683977fd56abe879e31121cb1502d3697c6adf6cbc426"]]
-#: src/views/sidebar/general/SystemPage.qml:609
-msgid "Set the system date and time manually when offline."
-msgstr "Legen Sie den Systemzeitpunkt manuell fest, wenn Sie offline sind."
-
-# Machine translated by TolkTolk.
-# TolkTolk records:
 # [["5da9437a8216ed0976dd195f1bd4771c85df51e44a0c009d0d5fa30284ced7fd",
 # "contextual:c865c48e383923309bccfeca35fa1ad15470a56f0a74f929aa7050d742cca8a1"]]
 #: src/views/sidebar/hardware_sound/DisplaysPage.qml:357
@@ -8655,14 +8651,6 @@ msgstr "Zeitformat"
 #: src/views/sidebar/appearance/BackgroundPage.qml:644
 msgid "Timeout"
 msgstr "Zeitüberschreitung"
-
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["00507b23a11ba675e9b42d415409e11f6bd21ddc15dd0bfa15243a4d7159a36d",
-# "contextual:91342f9b72a4f9aa44eff9af5c931f59e49d34fec9ec05b69b886181c17a94df"]]
-#: src/views/sidebar/general/SystemPage.qml:456
-msgid "Timezone"
-msgstr "Zeitzone"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:

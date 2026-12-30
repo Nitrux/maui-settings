@@ -1295,6 +1295,10 @@ msgstr "亮度步长"
 msgid "Button"
 msgstr "按钮"
 
+#: src/views/sidebar/general/SystemPage.qml:607
+msgid "Choose the language and formats used for dates, times, and numbers."
+msgstr "选择语言以及日期、时间和数字格式。"
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0415e314c7c0de48092c225bb5560382173401b8958e0c11730c919a59c022f0",
@@ -1713,13 +1717,9 @@ msgstr "选择平铺布局以及窗口周围的间距。"
 msgid "Choose the time."
 msgstr "选择时间。"
 
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["552bc8cc12e07b582ecc30b13b9386fff5b5949d823d432504d7cc09280af71b",
-# "contextual:81c209a05a6526101ba72c46b38d051ce2d5c8272f2386041e31b06341759e4b"]]
-#: src/views/sidebar/general/SystemPage.qml:457
-msgid "Choose the timezone used by the system clock."
-msgstr "选择系统时钟使用的时区。"
+#: src/views/sidebar/general/SystemPage.qml:675
+msgid "Choose the timezone and set the date and time manually when offline."
+msgstr "选择时区，并在离线时手动设置日期和时间。"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -2670,7 +2670,7 @@ msgstr "日期"
 # TolkTolk records:
 # [["75bc054e14a298bf9191d8ee8bf11e7a24cdfdee2334f0026cf414a3b19b2f7a",
 # "contextual:1f9ef3b2ca64b329d22e10af9ab92f33587bae5eb10b9afcaed61f33c6e1288f"]]
-#: src/views/sidebar/general/SystemPage.qml:608
+#: src/views/sidebar/general/SystemPage.qml:674
 msgid "Date and Time"
 msgstr "日期和时间"
 
@@ -4650,6 +4650,10 @@ msgstr "快捷键设置"
 #: src/views/sidebar/hardware_sound/InputDevicesPage.qml:220
 msgid "Keyboard"
 msgstr "键盘"
+
+#: src/views/sidebar/general/SystemPage.qml:606
+msgid "Language and Region"
+msgstr "语言和地区"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -7620,14 +7624,6 @@ msgstr "设置夜间感知亮度百分比。"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["7ef6d563b61363c202ae9fdb1061ee196b5c8fbe76d3b5ba4e0358c68b325e6a",
-# "contextual:3e25ec9ba337e0e9a99f5ac2cf277b23bfe3782bcbcb335297681588671329ed"]]
-#: src/views/sidebar/general/SystemPage.qml:609
-msgid "Set the system date and time manually when offline."
-msgstr "在离线时手动设置系统日期和时间。"
-
-# Machine translated by TolkTolk.
-# TolkTolk records:
 # [["9bb94cd711d38dbeb4a129e846a6153f8adc1de391e457f7e09cd070bf40cf7f",
 # "contextual:71165c87c4553f90813635aca1f2dc414a63b43f785e7d3d62fc912bf82bf651"]]
 #: src/views/sidebar/hardware_sound/DisplaysPage.qml:357
@@ -8375,14 +8371,6 @@ msgstr "时间格式"
 #: src/views/sidebar/appearance/BackgroundPage.qml:644
 msgid "Timeout"
 msgstr "超时"
-
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["b5d72c5c00f2d88ed138f2a833b5a73affb1058f6a9bf7568bc97e229a961266",
-# "contextual:97131cb7474e6ae3456b4d0179ffcdf8a06c94ac651431998b2cabc2eaf528eb"]]
-#: src/views/sidebar/general/SystemPage.qml:456
-msgid "Timezone"
-msgstr "时区"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:

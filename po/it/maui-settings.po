@@ -1321,6 +1321,10 @@ msgstr "Passo di luminosità"
 msgid "Button"
 msgstr "Pulsante"
 
+#: src/views/sidebar/general/SystemPage.qml:607
+msgid "Choose the language and formats used for dates, times, and numbers."
+msgstr "Scegli la lingua e i formati per date, ore e numeri."
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["d750adbe4ce90b27c8f45107e8ffb32b7d7f24834b59c187a1ac45351a773eee",
@@ -1765,13 +1769,9 @@ msgstr "Scegli il layout a mosaico e lo spazio attorno alle finestre."
 msgid "Choose the time."
 msgstr "Scegli l’ora."
 
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["5545c0c1d1a1e4fc02b707959288674a22af8fad2aa523970ea739e70e7bde68",
-# "contextual:984b80b0759e6c0690c6c5328d7df7909dfd1410b101bd899417c47ba2e4b5b8"]]
-#: src/views/sidebar/general/SystemPage.qml:457
-msgid "Choose the timezone used by the system clock."
-msgstr "Scegli l’orario zona utilizzato dall’orologio del sistema."
+#: src/views/sidebar/general/SystemPage.qml:675
+msgid "Choose the timezone and set the date and time manually when offline."
+msgstr "Scegli il fuso orario e imposta manualmente la data e l’ora quando sei offline."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -2764,7 +2764,7 @@ msgstr "Data"
 # TolkTolk records:
 # [["2424856d06c33d147d173c6157911752e969bbcdcdf3c70da2306fc9bbea7e53",
 # "contextual:ffa34e58e3bc68d3027638a712e5d263240338a6664c4274b2b7c0af2fb8037e"]]
-#: src/views/sidebar/general/SystemPage.qml:608
+#: src/views/sidebar/general/SystemPage.qml:674
 msgid "Date and Time"
 msgstr "Data e Ora"
 
@@ -4792,6 +4792,10 @@ msgstr "Associazioni tasto"
 #: src/views/sidebar/hardware_sound/InputDevicesPage.qml:220
 msgid "Keyboard"
 msgstr "Tastiera"
+
+#: src/views/sidebar/general/SystemPage.qml:606
+msgid "Language and Region"
+msgstr "Lingua e area geografica"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -7819,15 +7823,6 @@ msgstr "Imposta la percentuale di luminosità percepita di notte."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["bdde853aa7679b76a3511e4078f3293fd31c573d6b71dfab5d2f67c3e514adce",
-# "contextual:e64a967ef1d01ee8664a9855057038a48c0fd726cc5e9e40d9cc132b6e3b37d7"]]
-#: src/views/sidebar/general/SystemPage.qml:609
-msgid "Set the system date and time manually when offline."
-msgstr ""
-"Imposta manualmente la data e l’ora del sistema quando non sei connesso."
-
-# Machine translated by TolkTolk.
-# TolkTolk records:
 # [["37ff47b1c2c9041e614f8628231e9773271a7c1b8172eb87bc686aed0f5b9220",
 # "contextual:04de60b809fe1e132166da2478276e18e86442d76e355a127bf5acf1de8d4641"]]
 #: src/views/sidebar/hardware_sound/DisplaysPage.qml:357
@@ -8591,14 +8586,6 @@ msgstr "Formato dell'ora"
 #: src/views/sidebar/appearance/BackgroundPage.qml:644
 msgid "Timeout"
 msgstr "Tempo di attesa"
-
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["fb8bc4e335c4ffdbb80606b751ceac9de18679f7d4ebf3d9a13cddc1604fe7f4",
-# "contextual:42e6302945387483e4f93140a2125b7721eac7bd773a2949417607f324f3995c"]]
-#: src/views/sidebar/general/SystemPage.qml:456
-msgid "Timezone"
-msgstr "Fuso orario"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:

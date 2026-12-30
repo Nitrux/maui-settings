@@ -683,6 +683,10 @@ msgstr ""
 msgid "Button"
 msgstr ""
 
+#: src/views/sidebar/general/SystemPage.qml:607
+msgid "Choose the language and formats used for dates, times, and numbers."
+msgstr ""
+
 #: src/views/sidebar/general/AboutPage.qml:231
 msgid "CPU model"
 msgstr ""
@@ -913,8 +917,8 @@ msgstr ""
 msgid "Choose the time."
 msgstr ""
 
-#: src/views/sidebar/general/SystemPage.qml:457
-msgid "Choose the timezone used by the system clock."
+#: src/views/sidebar/general/SystemPage.qml:675
+msgid "Choose the timezone and set the date and time manually when offline."
 msgstr ""
 
 #: src/views/sidebar/hardware_sound/InputDevicesPage.qml:398
@@ -1402,7 +1406,7 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: src/views/sidebar/general/SystemPage.qml:608
+#: src/views/sidebar/general/SystemPage.qml:674
 msgid "Date and Time"
 msgstr ""
 
@@ -2421,6 +2425,10 @@ msgstr ""
 
 #: src/views/sidebar/hardware_sound/InputDevicesPage.qml:220
 msgid "Keyboard"
+msgstr ""
+
+#: src/views/sidebar/general/SystemPage.qml:606
+msgid "Language and Region"
 msgstr ""
 
 #: src/views/sidebar/hardware_sound/BatteryPage.qml:214
@@ -3942,10 +3950,6 @@ msgstr ""
 msgid "Set the nighttime perceived brightness percentage."
 msgstr ""
 
-#: src/views/sidebar/general/SystemPage.qml:609
-msgid "Set the system date and time manually when offline."
-msgstr ""
-
 #: src/views/sidebar/hardware_sound/DisplaysPage.qml:357
 msgid "Set the vertical position in the monitor layout."
 msgstr ""
@@ -4330,10 +4334,6 @@ msgstr ""
 
 #: src/views/sidebar/appearance/BackgroundPage.qml:644
 msgid "Timeout"
-msgstr ""
-
-#: src/views/sidebar/general/SystemPage.qml:456
-msgid "Timezone"
 msgstr ""
 
 #: src/views/sidebar/desktop_shell/WindowCompositorPage.qml:30
