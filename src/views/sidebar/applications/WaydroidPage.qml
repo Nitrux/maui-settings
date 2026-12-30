@@ -446,11 +446,11 @@ Maui.ScrollColumn
                 id: installRow
                 Layout.fillWidth: true
                 flat: true
-                visible: !root.recoverable && (!root.info.installed || !!root.info.available) && images.count > 0
+                enabled: !root.activeSession && !root.recoverable
                 label1.text: root.info.installed ? i18n("Change Image") : i18n("Install Image")
                 label1.elide: Text.ElideRight
                 label2.text: root.info.builds?.[images.variant] ? i18n("Available build • %1", root.buildDate(root.info.builds[images.variant]))
-                    : root.info.installed ? "" : i18n("Download and install the selected Android image for all users.")
+                    : i18n("Download and install the selected Android image for all users.")
                 label2.wrapMode: Text.Wrap
                 template.content: Button {
                     Component.onCompleted: root.responsive(this, installRow)
