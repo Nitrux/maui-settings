@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# MauiKit software MUST be built with CMake and ECM; NEVER use Meson.
+#--  MauiKit software must be built with CMake and ECM; never use Meson.
+
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
