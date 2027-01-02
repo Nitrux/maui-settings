@@ -12,7 +12,9 @@
 #include <functional>
 #include <utility>
 
+#include <QDBusConnection>
 #include <QDBusObjectPath>
+#include <QHash>
 #include <QPointer>
 #include <QRandomGenerator>
 #include <QTimer>
@@ -228,6 +230,7 @@ public:
     QString pairingRequestId;
     bool pairingPromptActive = false;
     bool pairingConfirmationRequired = false;
+    QHash<QString, QTimer *> notificationPairings;
     QTimer *rebuildTimer = nullptr;
 };
 
@@ -235,6 +238,10 @@ BluetoothController::BluetoothController(QObject *parent)
     : QAbstractListModel(parent)
     , d(new Private(this))
 {
+    QDBusConnection::sessionBus().connect({}, QStringLiteral("/org/mauikit/system/bluetooth/pairingagent"),
+                                          QStringLiteral("org.mauikit.system.bluetooth.PairingAgent"),
+                                          QStringLiteral("PairingChanged"), this, SLOT(notificationPairingChanged(QString,bool)));
+
     d->rebuildTimer = new QTimer(this);
     d->rebuildTimer->setSingleShot(true);
     d->rebuildTimer->setInterval(250);
@@ -317,7 +324,9 @@ BluetoothController::BluetoothController(QObject *parent)
         }
         scheduleRebuild();
     });
-    connect(d->manager, &BluezQt::Manager::deviceRemoved, this, [this] {
+    connect(d->manager, &BluezQt::Manager::deviceRemoved, this, [this](BluezQt::DevicePtr device) {
+        if (device)
+            notificationPairingChanged(device->ubi(), false);
         scheduleRebuild();
     });
     connect(d->manager, &BluezQt::Manager::deviceChanged, this, [this] {
@@ -634,6 +643,28 @@ void BluetoothController::setAdapterName(const QString &name)
     watchCall(adapter->setName(trimmedName));
 }
 
+void BluetoothController::notificationPairingChanged(const QString &devicePath, bool active)
+{
+    if (auto *timer = d->notificationPairings.take(devicePath)) {
+        timer->stop();
+        timer->deleteLater();
+        if (!active)
+            Q_EMIT pairingFinished(devicePath, false, {});
+    }
+    if (!active)
+        return;
+
+    auto *timer = new QTimer(this);
+    timer->setSingleShot(true);
+    connect(timer, &QTimer::timeout, this, [this, devicePath] {
+        notificationPairingChanged(devicePath, false);
+    });
+    d->notificationPairings.insert(devicePath, timer);
+    timer->start(120000);
+    Q_EMIT notificationPairingStarted(devicePath);
+    scheduleRebuild();
+}
+
 void BluetoothController::pairDevice(const QString &devicePath)
 {
     clearError();
@@ -755,6 +786,13 @@ void BluetoothController::rebuild()
         const auto battery = device->battery();
         entry.batteryPercentage = battery ? battery->percentage() : -1;
         entry.devicePath = device->ubi();
+        if (entry.paired) {
+            if (auto *timer = d->notificationPairings.take(entry.devicePath)) {
+                timer->stop();
+                timer->deleteLater();
+                Q_EMIT pairingFinished(entry.devicePath, true, entry.name);
+            }
+        }
         entries.append(entry);
     }
 

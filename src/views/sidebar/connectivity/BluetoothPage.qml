@@ -301,6 +301,12 @@ Maui.ScrollColumn
             }
         }
 
+        function onNotificationPairingStarted(devicePath)
+        {
+            if (!root.pairingPaths.includes(devicePath))
+                root.pairingPaths = root.pairingPaths.concat(devicePath)
+        }
+
         function onPairingFinished(devicePath, success, deviceName)
         {
             const index = root.pairingPaths.indexOf(devicePath)

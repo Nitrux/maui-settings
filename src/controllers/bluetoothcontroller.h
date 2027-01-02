@@ -85,7 +85,11 @@ Q_SIGNALS:
     void deviceCountsChanged();
     void errorMessageChanged();
     void pairingPromptChanged();
+    void notificationPairingStarted(const QString &devicePath);
     void pairingFinished(const QString &devicePath, bool success, const QString &deviceName);
+
+private Q_SLOTS:
+    void notificationPairingChanged(const QString &devicePath, bool active);
 
 private:
     class Private;
